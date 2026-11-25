@@ -14,7 +14,7 @@ from .models import Trail
 
 class FoundationTests(TestCase):
     def test_home_and_database_health(self):
-        self.assertContains(self.client.get(reverse("home")), "Weekend Hikes")
+        self.assertContains(self.client.get("/api/v1/origins/"), "Bilbao")
         self.assertEqual(self.client.get(reverse("health")).json(), {"database": "ready"})
 
 
@@ -99,27 +99,22 @@ class OutingTests(TestCase):
         )
 
     def test_nearby_search_uses_the_same_results_for_list_and_map(self):
-        home = reverse("home")
-        params = {"origin": "custom", "latitude": "43.2", "longitude": "-2.9", "radius": 1}
-        response = self.client.get(home, params)
-        self.assertEqual([outing.pk for outing in response.context["outings"]], [self.outing.pk])
-        self.assertEqual(response.context["map_data"]["outings"][0]["start"], [-2.9, 43.2])
-        response = self.client.get(home, {"origin": "Santa Cruz de Tenerife", "radius": 50})
-        self.assertContains(response, "No hikes found within this radius.")
-        self.assertEqual(response.context["map_data"]["outings"], [])
-        response = self.client.get(home, {**params, "latitude": "91"})
-        self.assertIn("latitude", response.context["form"].errors)
+        params = {"lat": 43.2, "lon": -2.9, "radius_km": 1}
+        response = self.client.get("/api/v1/outings/", params).json()
+        mapped = self.client.get("/api/v1/outings/", {**params, "include": "geometry"}).json()
+        self.assertEqual([record["id"] for record in response["results"]], [self.outing.pk])
+        self.assertEqual([record["id"] for record in mapped["results"]], [self.outing.pk])
 
     def test_map_and_gpx_share_the_same_ordered_track(self):
         from xml.etree import ElementTree as ET
 
-        detail = self.client.get(reverse("outing-detail", args=[self.outing.pk]))
+        detail = self.client.get(f"/api/v1/outings/{self.outing.pk}/track/")
         response = self.client.get(reverse("outing-gpx", args=[self.outing.pk]))
         self.assertEqual(response["Content-Type"], "application/gpx+xml")
         self.assertIn("larrabideak.gpx", response["Content-Disposition"])
         points = ET.fromstring(response.content).findall(".//{*}trkpt")
         exported = tuple((float(p.get("lon")), float(p.get("lat"))) for p in points)
-        displayed = detail.context["map_data"]["track"]["coordinates"][0]
+        displayed = tuple(tuple(point) for point in detail.json()["coordinates"][0])
         self.assertEqual(exported, displayed)
         self.assertEqual(exported[0], exported[-1])
         self.assertTrue(all(point.find("{*}ele") is None for point in points))
@@ -136,12 +131,12 @@ class OutingTests(TestCase):
         self.outing.elevation_source = "https://example.com/old-pilot-source"
         self.outing.save()
         detail = reverse("outing-detail", args=[self.outing.pk])
-        self.assertIsNone(self.client.get(detail).context["elevation"]["ascent"])
+        self.assertIsNone(self.client.get(detail).json()["elevation"]["ascent"])
 
         trail = self.outing.trail
         trail.track_ascent_m = 350
         trail.save()
-        elevation = self.client.get(detail).context["elevation"]
+        elevation = self.client.get(detail).json()["elevation"]
         self.assertEqual(elevation["ascent"], 350)
         self.assertEqual(elevation["source"], trail.source_url)
 
@@ -153,11 +148,11 @@ class OutingTests(TestCase):
         self.outing.parking = Point(-2.8, 43.3, srid=4326)
         self.outing.save(update_fields=["parking"])
         detail = self.client.get(reverse("outing-detail", args=[self.outing.pk]))
-        parameters = parse_qs(urlsplit(detail.context["maps_url"]).query)
+        parameters = parse_qs(urlsplit(detail.json()["maps_url"]).query)
         self.assertEqual(parameters["destination"], ["43.2,-2.9"])
         self.assertEqual(parameters["travelmode"], ["driving"])
-        self.assertNotIn("parking", detail.context["map_data"])
-        self.assertNotIn("parking", self.client.get(reverse("home")).context["map_data"]["outings"][0])
+        self.assertNotIn("parking", detail.json())
+        self.assertNotIn("parking", self.client.get("/api/v1/outings/", {"lat":43.2,"lon":-2.9}).json()["results"][0])
 
     def test_active_closure_hides_outing_and_blocks_gpx(self):
         from datetime import timedelta
@@ -172,13 +167,13 @@ class OutingTests(TestCase):
         )
         detail = reverse("outing-detail", args=[self.outing.pk])
         download = reverse("outing-gpx", args=[self.outing.pk])
-        self.assertNotContains(self.client.get(reverse("home")), self.outing.name)
+        self.assertNotContains(self.client.get("/api/v1/outings/", {"lat":43.2,"lon":-2.9}), self.outing.name)
         self.assertContains(self.client.get(detail), notice.summary)
         self.assertEqual(self.client.get(download).status_code, 404)
         notice.starts_on = today - timedelta(days=2)
         notice.ends_on = today - timedelta(days=1)
         notice.save()
-        self.assertContains(self.client.get(reverse("home")), self.outing.name)
+        self.assertContains(self.client.get("/api/v1/outings/", {"lat":43.2,"lon":-2.9}), self.outing.name)
         self.assertEqual(self.client.get(download).status_code, 200)
 
 
@@ -196,7 +191,7 @@ class OutingTests(TestCase):
              "low": 5, "high": 12, "rain_chance": 0, "rain_mm": 0, "gusts": 20}
             for i in range(7)
         ]
-        url = reverse("outing-detail", args=[self.outing.pk])
+        url = f"/api/v1/outings/{self.outing.pk}/weather/"
         forecasts = [{
             "timezone": "Europe/Madrid", "days": days, "hours": [], "elevation": 100,
             "grid_latitude": 43.2, "grid_longitude": -2.9,
@@ -204,8 +199,8 @@ class OutingTests(TestCase):
         with patch("trails.weather.fetch_forecast", return_value=forecasts) as fetch:
             for _ in range(2):
                 response = self.client.get(url)
-                self.assertContains(response, "Peak precipitation chance 0%")
-                self.assertEqual(len(response.context["forecast"]["locations"][0]["days"]), 7)
+                self.assertEqual(response.json()["forecast"]["locations"][0]["days"][0]["rain_chance"], 0)
+                self.assertEqual(len(response.json()["forecast"]["locations"][0]["days"]), 7)
         fetch.assert_called_once()
         self.assertEqual(ForecastSnapshot.objects.get(outing=self.outing).days, days)
 
@@ -235,12 +230,12 @@ class OutingTests(TestCase):
                         "precipitation_mm": 0, "wind": 10, "gusts": 20}]}
             for location in locations
         ]
-        url = reverse("outing-detail", args=[self.outing.pk])
+        url = f"/api/v1/outings/{self.outing.pk}/weather/"
         with patch("trails.weather.fetch_forecast", return_value=forecasts) as fetch:
             self.assertContains(self.client.get(url), "Highest point on route")
             response = self.client.get(url)
-            self.assertContains(response, "00:00 WET")
-            self.assertEqual(len(response.context["forecast"]["locations"]), 2)
+            self.assertTrue(response.json()["forecast"]["locations"][0]["days"][0]["hours"][0]["time"].endswith(("+00:00", "Z")))
+            self.assertEqual(len(response.json()["forecast"]["locations"]), 2)
         fetch.assert_called_once()
         snapshot = ForecastSnapshot.objects.get(outing=self.outing)
         self.assertEqual(snapshot.forecasts, forecasts)
@@ -248,12 +243,37 @@ class OutingTests(TestCase):
         snapshot.attempted_at = snapshot.fetched_at
         snapshot.save()
         with patch("trails.weather.fetch_forecast", side_effect=OSError):
-            self.assertContains(self.client.get(url), "Showing the last available forecast")
+            self.assertEqual(self.client.get(url).json()["status"], "stale")
 
         trail.track_point_elevations_m = []
         trail.save()
         with patch("trails.weather.fetch_forecast", side_effect=OSError):
-            self.assertContains(self.client.get(url), "Forecast currently unavailable")
+            self.assertEqual(self.client.get(url).json()["status"], "unavailable")
+
+    def test_read_api_search_validation_and_metadata_do_not_fetch_weather(self):
+        from unittest.mock import patch
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        query = {"lat": 43.2, "lon": -2.9, "radius_km": 1}
+        with patch("trails.weather.fetch_forecast") as provider:
+            with CaptureQueriesContext(connection) as queries:
+                response = self.client.get("/api/v1/outings/", query)
+            self.assertEqual(response.status_code, 200)
+            self.assertLessEqual(len(queries), 5)
+            result = response.json()
+            self.assertEqual(result["results"][0]["id"], self.outing.pk)
+            self.assertNotIn("geometry", result["results"][0])
+            geometry = self.client.get("/api/v1/outings/", {**query, "include": "geometry"}).json()
+            self.assertEqual(geometry["results"][0]["id"], result["results"][0]["id"])
+            detail = self.client.get(f"/api/v1/outings/{self.outing.pk}/").json()
+            self.assertEqual(detail["gpx_url"], f"/outings/{self.outing.pk}/track.gpx")
+            provider.assert_not_called()
+        self.assertEqual(self.client.get("/api/v1/outings/", {"lat": 91, "lon": 1}).status_code, 400)
+        self.assertEqual(self.client.get("/api/v1/outings/", {"lat": 1}).status_code, 400)
+        self.assertEqual(self.client.get("/api/v1/outings/", {**query, "page": 99}).status_code, 400)
+        self.assertEqual(self.client.get("/api/v1/outings/999999/").status_code, 404)
+        self.assertEqual(self.client.get("/api/v1/outings/", {"lat": 0, "lon": 0}).json()["count"], 0)
 
 
 class CatalogueMetadataTests(TestCase):

@@ -14,7 +14,7 @@ INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "django.contrib.gis",
-    "trails",
+    "rest_framework", "drf_spectacular", "trails",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -48,6 +48,12 @@ for setting in ("GDAL_LIBRARY_PATH", "GEOS_LIBRARY_PATH"):
 TIME_ZONE = "Europe/Madrid"
 USE_TZ = True
 STATIC_URL = "/static/"
+STATIC_ROOT = os.environ.get("DJANGO_STATIC_ROOT", "staticfiles")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 OPEN_METEO_ENABLED = os.environ.get("OPEN_METEO_ENABLED", "1") == "1"
+
+REST_FRAMEWORK = {"DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema"}
+SPECTACULAR_SETTINGS = {"TITLE": "Weekend Hikes API", "VERSION": "1.0.0"}
+
+CSRF_TRUSTED_ORIGINS = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:4321,http://127.0.0.1:4321" if DEBUG else "").split(",")

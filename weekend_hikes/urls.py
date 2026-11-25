@@ -3,6 +3,8 @@ from django.http import JsonResponse
 from django.db import connection, DatabaseError
 from django.urls import path
 from trails import views
+from trails.api import views as api
+from drf_spectacular.views import SpectacularAPIView
 
 
 def health(request):
@@ -16,8 +18,12 @@ def health(request):
 
 
 urlpatterns = [
-    path("", views.home, name="home"),
-    path("outings/<int:pk>/", views.detail, name="outing-detail"),
+    path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
+    path("api/v1/origins/", api.origins),
+    path("api/v1/outings/", api.search),
+    path("api/v1/outings/<int:pk>/", api.detail, name="outing-detail"),
+    path("api/v1/outings/<int:pk>/track/", api.track),
+    path("api/v1/outings/<int:pk>/weather/", api.weather),
     path("outings/<int:pk>/track.gpx", views.gpx, name="outing-gpx"),
     path("health/", health, name="health"),
     path("admin/", admin.site.urls),
