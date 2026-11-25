@@ -8,3 +8,8 @@ __pycache__/
 staticfiles/
 
 .local/
+frontend/node_modules/
+frontend/dist/
+frontend/.astro/
+frontend/playwright-report/
+frontend/test-results/

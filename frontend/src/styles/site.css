@@ -1,0 +1,254 @@
+:root {
+  color-scheme: light;
+  color: #202b24;
+  background: #f5f7f2;
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+}
+header,
+main {
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+header {
+  background: #e2eddf;
+  font-weight: 700;
+}
+main {
+  max-width: 65rem;
+  margin: auto;
+}
+a {
+  color: #164c31;
+}
+a:focus-visible {
+  outline: 3px solid #965500;
+  outline-offset: 4px;
+}
+h1 {
+  line-height: 1.1;
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+.nearby-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.75rem 1rem;
+}
+.nearby-search label {
+  display: block;
+}
+.nearby-search input,
+.nearby-search select {
+  max-width: 100%;
+  font: inherit;
+}
+.nearby-search button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.nearby-search details p {
+  margin-block: 0.5rem;
+}
+.nearby-search details input {
+  width: 10rem;
+}
+.outings {
+  padding-inline-start: 1.2rem;
+}
+.button {
+  display: inline-block;
+  background: #164c31;
+  color: white;
+  padding: 0.7rem 1rem;
+  border-radius: 0.4rem;
+}
+.notice {
+  padding: 0.75rem;
+  background: #ffe6b8;
+}
+#route-map {
+  margin-top: 1rem;
+  min-height: 22rem;
+  background: #e2eddf;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.lede {
+  max-width: 65ch;
+}
+.route-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+.route-facts > div {
+  background: #e8efe5;
+  padding: 0.75rem 1rem;
+  border-radius: 0.4rem;
+}
+.route-facts dt {
+  color: #445649;
+  font-size: 0.9rem;
+}
+.route-facts dd {
+  margin: 0.15rem 0 0;
+  font-weight: 650;
+}
+.map-panel {
+  margin-block: 1rem 1.5rem;
+}
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.map-toolbar select {
+  font: inherit;
+  color: inherit;
+  padding: 0.3rem 0.5rem;
+}
+.map-panel #route-map {
+  margin-top: 0.5rem;
+}
+.route-start {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #215a38;
+  box-shadow: 0 0 0 1px #215a38;
+  cursor: pointer;
+}
+.maptoolkit-logo img {
+  display: block;
+  height: 24px;
+  width: auto;
+}
+.maptoolkit-logo[hidden] {
+  display: none;
+}
+.weather-locations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1.5rem;
+}
+.weather-location {
+  min-width: 0;
+}
+.weather-day {
+  border-top: 1px solid #c4d2c2;
+  padding-block: 0.8rem;
+}
+.weather-day summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.hourly-scroll {
+  overflow-x: auto;
+}
+.hourly-weather {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.hourly-weather caption {
+  text-align: left;
+}
+.hourly-weather th,
+.hourly-weather td {
+  padding: 0.4rem;
+  text-align: right;
+  border-bottom: 1px solid #dce5d9;
+}
+.hourly-weather th:first-child {
+  white-space: nowrap;
+  text-align: left;
+}
+.map-canvas {
+  height: 24rem;
+  border-radius: 0.5rem;
+  margin-block: 1rem;
+  overflow: hidden;
+}
+select,
+input,
+button {
+  font: inherit;
+  max-width: 100%;
+}
+.outings {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.outings li {
+  background: #fff;
+  padding: 1rem 1.25rem;
+  border: 1px solid #dce5d9;
+  border-radius: 0.5rem;
+}
+.outings li > a {
+  font-size: 1.12rem;
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.outings li p {
+  margin-bottom: 0;
+}
+.nearby-search {
+  padding: 1rem;
+  background: #e8efe5;
+  border-radius: 0.5rem;
+}
+.nearby-search input,
+.nearby-search select {
+  box-sizing: border-box;
+  padding: 0.4rem;
+  border: 1px solid #82947e;
+  border-radius: 0.25rem;
+}
+.nearby-search label {
+  min-width: 0;
+}
+.nearby-search input {
+  width: 100%;
+}
+[data-map] {
+  margin-block: 1.5rem;
+}
+[data-map] > label {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-map] select {
+  padding: 0.35rem;
+}
+nav[aria-label="Result pages"] {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+:focus-visible {
+  outline: 3px solid #965500;
+  outline-offset: 3px;
+}
+@media (max-width: 500px) {
+  .nearby-search > label {
+    width: 100%;
+  }
+  h1 {
+    overflow-wrap: anywhere;
+  }
+}

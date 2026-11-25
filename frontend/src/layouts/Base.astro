@@ -1,0 +1,21 @@
+---
+import "../styles/site.css";
+const { title = "Weekend Hikes" } = Astro.props;
+Astro.response.headers.set("Cache-Control", "no-store");
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <a href="/">Weekend Hikes</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

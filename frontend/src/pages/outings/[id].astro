@@ -1,0 +1,136 @@
+---
+import Base from "../../layouts/Base.astro";
+import { api } from "../../server/django-api";
+let outing: any;
+let error = "";
+try {
+  const r = await api(
+    "/api/v1/outings/" + encodeURIComponent(Astro.params.id || "") + "/",
+  );
+  if (r.status === 404) {
+    Astro.response.status = 404;
+    error = "Hike not found.";
+  } else if (!r.ok) throw Error();
+  else outing = await r.json();
+} catch (failure) {
+  console.error(
+    "Django detail request failed",
+    failure instanceof Error ? failure.name : "Unknown error",
+  );
+  Astro.response.status = 503;
+  error = "The hike service is unavailable. Please try again.";
+}
+const measurement = (value: any, suffix = " m") =>
+  value == null ? "Unknown" : String(value) + suffix;
+---
+
+<Base title={outing?.name || error}>
+  {error && <p role="alert">{error}</p>}
+  {outing && (
+    <>
+      <h1>{outing.name}</h1>
+      <p>
+        <strong>{outing.route_code}</strong> · {outing.province} ·{" "}
+        {outing.community}
+      </p>
+      <dl class="route-facts">
+        <div>
+          <dt>Walking distance</dt>
+          <dd>{(outing.walking_distance_m / 1000).toFixed(2)} km</dd>
+        </div>
+        {outing.circular && (
+          <div>
+            <dt>Route type</dt>
+            <dd>Circular</dd>
+          </div>
+        )}
+        <div>
+          <dt>Ascent / descent (calculated)</dt>
+          <dd>
+            {measurement(outing.elevation.ascent)} /{" "}
+            {measurement(outing.elevation.descent)}
+          </dd>
+        </div>
+        <div>
+          <dt>Elevation range</dt>
+          <dd>
+            {measurement(outing.elevation.low)} –{" "}
+            {measurement(outing.elevation.high)}
+          </dd>
+        </div>
+        <div>
+          <dt>Difficulty</dt>
+          <dd>{outing.difficulty || "Unknown"}</dd>
+        </div>
+        <div>
+          <dt>Surface</dt>
+          <dd>{outing.surface || "Unknown"}</dd>
+        </div>
+        {outing.duration && (
+          <div>
+            <dt>Guide walking time</dt>
+            <dd>{outing.duration}</dd>
+          </div>
+        )}
+      </dl>
+      {outing.notices.map((n: any) => (
+        <p class="notice">
+          {n.summary} <a href={n.source_url}>Official notice</a>
+        </p>
+      ))}
+      {!outing.notices.length && (
+        <a class="button" href={outing.gpx_url}>
+          Download GPX
+        </a>
+      )}
+      <section
+        data-map
+        data-endpoint={"/api/v1/outings/" + outing.id + "/track/"}
+        data-detail={JSON.stringify(outing)}
+      >
+        <label>
+          Map layer{" "}
+          <select data-layer>
+            <option value="terrain">Terrain · Maptoolkit Hiking</option>
+            <option value="normal">Normal</option>
+            <option value="satellite">Satellite</option>
+          </select>
+        </label>
+        <div class="map-canvas"></div>
+        <p data-map-status></p>
+        <noscript>Enable JavaScript to view the map.</noscript>
+      </section>
+      <section data-weather={"/api/v1/outings/" + outing.id + "/weather/"}>
+        <h2>Seven-day weather forecast</h2>
+        <p data-weather-status role="status">
+          Loading weather…
+        </p>
+        <div data-weather-content></div>
+        <button data-weather-retry hidden>
+          Retry weather
+        </button>
+        <noscript>Enable JavaScript to load forecasts.</noscript>
+      </section>
+      <h2>Getting there</h2>
+      <p>
+        Trailhead {outing.trailhead.latitude.toFixed(5)},{" "}
+        {outing.trailhead.longitude.toFixed(5)}
+      </p>
+      <p>
+        <a href={outing.maps_url}>
+          Google Maps driving directions to trailhead
+        </a>{" "}
+        <a href={outing.osm_url}>(OSM)</a>
+      </p>
+      <h2>Trail sources</h2>
+      <p>
+        {outing.source.id} · {outing.source.edited_on}
+      </p>
+      <a href={outing.source.url}>{outing.source.attribution}</a>
+    </>
+  )}
+</Base>
+<script>
+  import "../../scripts/maps";
+  import "../../scripts/weather";
+</script>

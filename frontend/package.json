@@ -1,0 +1,39 @@
+{
+  "name": "weekend-hikes-frontend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "types:generate": "openapi-typescript ../.local/openapi.yaml -o src/api/types.generated.ts && prettier --write src/api/types.generated.ts",
+    "types:check": "openapi-typescript ../.local/openapi.yaml -o ../.local/types.check.ts && prettier --write ../.local/types.check.ts && diff -u src/api/types.generated.ts ../.local/types.check.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.1.14",
+    "astro": "7.4.13",
+    "maplibre-gl": "6.19.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.10",
+    "eslint": "10.15.0",
+    "eslint-plugin-astro": "3.2.1",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
