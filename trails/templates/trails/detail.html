@@ -46,8 +46,7 @@
 {% else %}<p>Forecast currently unavailable.</p>{% endif %}
 <h2>Getting there</h2>
 <p>Walking start {{ outing.walking_start.y|floatformat:5 }}, {{ outing.walking_start.x|floatformat:5 }}.</p>
-<p><a href="{{ maps_url }}">{% if outing.parking %}Google Maps directions to parking{% else %}Google Maps walking directions to trailhead{% endif %}</a> · <a href="{{ osm_url }}">Walking start on OpenStreetMap</a></p>
-{% if outing.parking_source %}<p><a href="{{ outing.parking_source }}">Parking information</a></p>{% else %}<p>Parking pin unverified.</p>{% endif %}
+<p><a href="{{ maps_url }}">Google Maps driving directions to trailhead</a> <a href="{{ osm_url }}">(OSM)</a></p>
 <h2>Trail sources</h2>
 <p>{{ outing.trail.name }} · {{ outing.trail.get_category_display }}<br>
 <small>Record {{ outing.trail.source_id }}{% if outing.trail.source_date %} · source edit {{ outing.trail.source_date|date:"j M Y" }}{% endif %}</small></p>

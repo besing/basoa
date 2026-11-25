@@ -42,6 +42,7 @@ class ImportTests(TestCase):
         ))
         self.assertEqual((trail.track_ascent_m, trail.track_descent_m), (25, 10))
         self.assertEqual((trail.track_elevation_min_m, trail.track_elevation_max_m), (100, 205))
+        self.assertEqual(trail.track_point_elevations_m, [[100, 120, 110], [200, 205]])
 
     def test_repeat_import_and_duplicate_rejection(self):
         feature = {
@@ -109,6 +110,14 @@ class OutingTests(TestCase):
         displayed = detail.context["map_data"]["track"]["coordinates"][0]
         self.assertEqual(exported, displayed)
         self.assertEqual(exported[0], exported[-1])
+        self.assertTrue(all(point.find("{*}ele") is None for point in points))
+
+        trail = self.outing.trail
+        trail.track_point_elevations_m = [[100.25, 120, 110]]
+        trail.save()
+        response = self.client.get(reverse("outing-gpx", args=[self.outing.pk]))
+        elevations = ET.fromstring(response.content).findall(".//{*}trkpt/{*}ele")
+        self.assertEqual([element.text for element in elevations], ["100.25", "120", "110"])
 
     def test_catalogue_outing_uses_only_imported_elevation(self):
         self.outing.ascent_m = 376
@@ -123,6 +132,20 @@ class OutingTests(TestCase):
         elevation = self.client.get(detail).context["elevation"]
         self.assertEqual(elevation["ascent"], 350)
         self.assertEqual(elevation["source"], trail.source_url)
+
+    def test_directions_and_maps_use_trailhead_when_parking_exists(self):
+        from urllib.parse import parse_qs, urlsplit
+
+        from django.contrib.gis.geos import Point
+
+        self.outing.parking = Point(-2.8, 43.3, srid=4326)
+        self.outing.save(update_fields=["parking"])
+        detail = self.client.get(reverse("outing-detail", args=[self.outing.pk]))
+        parameters = parse_qs(urlsplit(detail.context["maps_url"]).query)
+        self.assertEqual(parameters["destination"], ["43.2,-2.9"])
+        self.assertEqual(parameters["travelmode"], ["driving"])
+        self.assertNotIn("parking", detail.context["map_data"])
+        self.assertNotIn("parking", self.client.get(reverse("home")).context["map_data"]["outings"][0])
 
     def test_active_closure_hides_outing_and_blocks_gpx(self):
         from datetime import timedelta

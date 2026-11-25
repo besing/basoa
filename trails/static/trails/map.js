@@ -50,12 +50,7 @@ function initMap() {
       new maplibregl.Marker({ element: marker }).setLngLat(outing.start).addTo(map);
     } else {
       new maplibregl.Marker({ color: "#215a38" }).setLngLat(outing.start)
-        .setPopup(new maplibregl.Popup().setText("Walking start")).addTo(map);
-      if (outing.parking) {
-        bounds.extend(outing.parking);
-        new maplibregl.Marker({ color: "#384c9c" }).setLngLat(outing.parking)
-          .setPopup(new maplibregl.Popup().setText("Parking")).addTo(map);
-      }
+        .setPopup(new maplibregl.Popup().setText("Trailhead")).addTo(map);
     }
   }
   map.on("style.load", () => {

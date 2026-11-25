@@ -1,3 +1,4 @@
+from decimal import Decimal
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
@@ -44,7 +45,6 @@ def outing_map_data(outing):
     return {
         "track": {"type": "MultiLineString", "coordinates": outing.geometry.coords},
         "start": list(outing.walking_start.coords),
-        "parking": list(outing.parking.coords) if outing.parking else None,
     }
 
 
@@ -55,10 +55,10 @@ def get_outing(pk):
 @require_safe
 def detail(request, pk):
     outing = get_outing(pk)
-    destination = outing.parking or outing.walking_start
+    destination = outing.walking_start
     maps_parameters = urlencode({
         "api": 1, "destination": f"{destination.y},{destination.x}",
-        "travelmode": "driving" if outing.parking else "walking",
+        "travelmode": "driving",
     })
     use_track_elevation = outing.geometry == outing.trail.geometry
     elevation = {
@@ -97,10 +97,14 @@ def gpx(request, pk):
     ET.SubElement(metadata, "link", {"href": outing.trail.source_url})
     track = ET.SubElement(root, "trk")
     ET.SubElement(track, "name").text = outing.name
-    for line in outing.geometry:
+    elevations = outing.trail.track_point_elevations_m if outing.geometry == outing.trail.geometry else []
+    for index, line in enumerate(outing.geometry):
         segment = ET.SubElement(track, "trkseg")
-        for lon, lat in line.coords:
-            ET.SubElement(segment, "trkpt", {"lat": str(lat), "lon": str(lon)})
+        heights = elevations[index] if index < len(elevations) else []
+        for point_index, (lon, lat) in enumerate(line.coords):
+            point = ET.SubElement(segment, "trkpt", {"lat": str(lat), "lon": str(lon)})
+            if len(heights) == len(line):
+                ET.SubElement(point, "ele").text = format(Decimal(str(heights[point_index])), "f")
     response = HttpResponse(ET.tostring(root, encoding="utf-8", xml_declaration=True),
                             content_type="application/gpx+xml")
     filename = f"{slugify(outing.name) or 'hike'}.gpx"

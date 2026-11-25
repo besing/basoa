@@ -22,6 +22,7 @@ class Trail(models.Model):
     track_descent_m = models.PositiveIntegerField(null=True, blank=True)
     track_elevation_min_m = models.IntegerField(null=True, blank=True)
     track_elevation_max_m = models.IntegerField(null=True, blank=True)
+    track_point_elevations_m = models.JSONField(default=list, blank=True)
     source_url = models.URLField()
     source_date = models.DateField(null=True, blank=True)
     attribution = models.CharField(max_length=250)

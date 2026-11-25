@@ -19,21 +19,26 @@ ELEVATION_FIELDS = (
 )
 
 
-def elevation_summary(lines):
-    ascent = descent = 0
-    elevations = []
+def point_elevations(lines):
+    segments = []
     for line in lines:
         heights = [point[2] for point in line if len(point) == 3]
         if len(heights) != len(line) or any(not -200 <= z <= 4000 for z in heights):
-            return (None,) * len(ELEVATION_FIELDS)
-        elevations.extend(heights)
+            return []
+        segments.append(heights)
+    return segments if any(any(heights) for heights in segments) else []
+
+
+def elevation_summary(segments):
+    if not segments:
+        return (None,) * len(ELEVATION_FIELDS)
+    ascent = descent = 0
+    for heights in segments:
         for previous, current in zip(heights, heights[1:]):
             delta = current - previous
             ascent += max(0, delta)
             descent += max(0, -delta)
-    if not any(elevations):
-        return (None,) * len(ELEVATION_FIELDS)
-    return round(ascent), round(descent), round(min(elevations)), round(max(elevations))
+    return round(ascent), round(descent), round(min(map(min, segments))), round(max(map(max, segments)))
 
 
 def source_date(value):
@@ -78,7 +83,8 @@ class Command(BaseCommand):
                 rows, batch_size=250, update_conflicts=True, unique_fields=["source_id"],
                 update_fields=[
                     "name", "category", "geometry", "published_length_m", "route_code",
-                    "source_url", "source_date", "attribution", *ELEVATION_FIELDS,
+                    "source_url", "source_date", "attribution", "track_point_elevations_m",
+                    *ELEVATION_FIELDS,
                 ],
             )
         self.stdout.write(self.style.SUCCESS(f"Upserted {len(rows)} records."))
@@ -124,13 +130,15 @@ class Command(BaseCommand):
                 if length is not None and (not isfinite(length) or length <= 0):
                     raise CommandError(f"{identifier}: invalid published length.")
                 seen.add(identifier)
+                elevations = point_elevations(lines)
                 rows.append(Trail(
                     source_id=identifier, route_code=route_code(identifier),
                     name=name, category=category, geometry=geometry,
                     published_length_m=round(length * 1000) if length is not None else None,
                     source_url=source_url, source_date=source_date(values.get("fecha_edi")),
                     attribution="Derived from Senderos FEDME · CC BY 4.0 FEDME",
-                    **dict(zip(ELEVATION_FIELDS, elevation_summary(lines))),
+                    track_point_elevations_m=elevations,
+                    **dict(zip(ELEVATION_FIELDS, elevation_summary(elevations))),
                 ))
         if not rows:
             raise CommandError("The dataset contains no trail records.")
