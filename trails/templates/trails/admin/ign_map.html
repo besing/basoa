@@ -1,0 +1,21 @@
+{% extends "gis/openlayers-osm.html" %}
+
+{% block base_layer %}
+var base_layer = new ol.layer.Group({
+    layers: [
+        new ol.layer.Tile({
+            source: new ol.source.XYZ({
+                url: "https://tms-pnoa-ma.idee.es/1.0.0/pnoa-ma/{z}/{x}/{-y}.jpeg",
+                attributions: "© PNOA · Instituto Geográfico Nacional de España",
+                maxZoom: 19
+            })
+        }),
+        new ol.layer.Tile({
+            source: new ol.source.XYZ({
+                url: "https://tms-ign-base.idee.es/1.0.0/IGNBaseOrto/{z}/{x}/{-y}.png",
+                maxZoom: 19
+            })
+        })
+    ]
+});
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "trails/base.html" %}
+{% block head %}{% if outings %}{% include "trails/map_assets.html" %}{% endif %}{% endblock %}
+{% block content %}
+<h1>Day hikes near Bilbao</h1>
+{% if outings %}
+{% include "trails/map.html" with map_label="Overview of the listed walking routes" %}
+{% endif %}
+<ul class="outings">
+{% for outing in outings %}
+  <li><a href="{% url 'outing-detail' outing.pk %}">{{ outing.name }}</a>
+    <p>{{ outing.trail.route_code }} · {{ outing.walking_length_km|floatformat:2 }} km</p>
+    <p>{{ outing.description|default:outing.return_plan }}</p>
+    {% if outing.duration_label %}<p>{{ outing.duration_label }} walking time in the route guide</p>{% endif %}
+  </li>
+{% empty %}
+  <li>No pilot outings are available yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

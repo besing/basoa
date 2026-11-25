@@ -1,0 +1,60 @@
+{% extends "trails/base.html" %}
+{% block title %}{{ outing.name }} · Weekend Hikes{% endblock %}
+{% block head %}
+{% include "trails/map_assets.html" %}
+{% endblock %}
+{% block content %}
+<h1>{{ outing.name }}</h1>
+<p>{% if outing.trail.route_code %}<strong>{{ outing.trail.route_code }}</strong>{% endif %}
+{% if outing.trail.start_province %} · {{ outing.trail.start_province.name }} · {{ outing.trail.start_province.community }}{% endif %}</p>
+{% if outing.description %}<p class="lede">{{ outing.description }}</p>{% endif %}
+<p>{{ outing.return_plan }}</p>
+<dl class="route-facts">
+  <div><dt>Walking distance</dt><dd>{{ distance_km|floatformat:2 }} km</dd></div>
+  {% if loop %}<div><dt>Route type</dt><dd>Circular</dd></div>{% endif %}
+  {% if outing.duration_label %}<div><dt>Guide walking time</dt><dd>{{ outing.duration_label }}</dd></div>{% endif %}
+  <div><dt>Ascent / descent{% if elevation.source %} (estimated){% endif %}</dt>
+    <dd>{% if elevation.ascent != None and elevation.descent != None %}+{{ elevation.ascent }} m / −{{ elevation.descent }} m{% else %}Unknown{% endif %}</dd></div>
+  {% if elevation.low != None and elevation.high != None %}
+  <div><dt>Elevation range (estimated)</dt><dd>{{ elevation.low }}–{{ elevation.high }} m</dd></div>
+  {% endif %}
+  <div><dt>Difficulty{% if outing.guide_url %} (guide){% endif %}</dt><dd>{{ outing.difficulty|default:"Unknown" }}</dd></div>
+  <div><dt>Surface{% if outing.guide_url %} (guide){% endif %}</dt><dd>{{ outing.surface|default:"Unknown" }}</dd></div>
+</dl>
+{% for notice in notices %}
+<p class="notice">{{ notice.summary }} <a href="{{ notice.source_url }}">Official notice</a></p>
+{% empty %}
+<p>Current access unverified.</p>
+<a class="button" href="{% url 'outing-gpx' outing.pk %}">Download GPX</a>
+{% endfor %}
+{% include "trails/map.html" with map_label="Map of the walking route" %}
+<h2>Seven-day trailhead forecast</h2>
+{% if forecast %}
+<p>Daily forecast at the walking start. Retrieved {{ forecast.fetched_at|date:"j M Y, H:i T" }}.
+{% if forecast.stale %}Showing the last available forecast.{% endif %}
+<a href="https://open-meteo.com/">Weather by Open-Meteo</a>.</p>
+<dl class="route-facts">
+  {% for day in forecast.days %}
+  <div><dt>{{ day.date|date:"D j M" }}</dt>
+    <dd>{{ day.low|default_if_none:"—" }} to {{ day.high|default_if_none:"—" }} °C</dd>
+    <dd>Peak precipitation chance {{ day.rain_chance|default_if_none:"—" }}%</dd>
+    <dd>Rain {{ day.rain_mm|default_if_none:"—" }} mm</dd>
+    <dd>Peak gusts {{ day.gusts|default_if_none:"—" }} km/h</dd>
+  </div>
+  {% endfor %}
+</dl>
+{% else %}<p>Forecast currently unavailable.</p>{% endif %}
+<h2>Getting there</h2>
+<p>Walking start {{ outing.walking_start.y|floatformat:5 }}, {{ outing.walking_start.x|floatformat:5 }}.</p>
+<p><a href="{{ maps_url }}">{% if outing.parking %}Google Maps directions to parking{% else %}Google Maps walking directions to trailhead{% endif %}</a> · <a href="{{ osm_url }}">Walking start on OpenStreetMap</a></p>
+{% if outing.parking_source %}<p><a href="{{ outing.parking_source }}">Parking information</a></p>{% else %}<p>Parking pin unverified.</p>{% endif %}
+<h2>Trail sources</h2>
+<p>{{ outing.trail.name }} · {{ outing.trail.get_category_display }}<br>
+<small>Record {{ outing.trail.source_id }}{% if outing.trail.source_date %} · source edit {{ outing.trail.source_date|date:"j M Y" }}{% endif %}</small></p>
+<ul>
+  <li><a href="{{ outing.trail.source_url }}">{{ outing.trail.attribution }}</a></li>
+  {% if outing.registry_url %}<li><a href="{{ outing.registry_url }}">Bizkaia federation register</a></li>{% endif %}
+  {% if outing.guide_url %}<li><a href="{{ outing.guide_url }}">Route guide and terrain description</a></li>{% endif %}
+  {% if elevation.source %}<li><a href="{{ elevation.source }}">FEDME track elevations</a>. Ascent and descent sum elevation gains and losses between recorded points. Sampling and elevation noise can change the totals.</li>{% endif %}
+</ul>
+{% endblock %}

@@ -1,0 +1,12 @@
+<div class="map-panel">
+  <div class="map-toolbar">
+    <label for="basemap">Map layer</label>
+    <select id="basemap" aria-controls="route-map" disabled>
+      <option value="normal">Normal</option>
+      <option value="terrain">Terrain</option>
+      <option value="satellite">Satellite</option>
+    </select>
+  </div>
+  <div id="route-map" role="region" aria-label="{{ map_label }}"></div>
+</div>
+{{ map_data|json_script:"route-data" }}

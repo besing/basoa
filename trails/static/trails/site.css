@@ -1,0 +1,22 @@
+:root { color-scheme: light; color: #202b24; background: #f5f7f2; font: 1rem/1.55 system-ui, sans-serif; }
+body { margin: 0; }
+header, main { padding: 1rem clamp(1rem, 5vw, 4rem); }
+header { background: #e2eddf; font-weight: 700; }
+main { max-width: 65rem; margin: auto; }
+a { color: #164c31; }
+a:focus-visible { outline: 3px solid #965500; outline-offset: 4px; }
+h1 { line-height: 1.1; font-size: clamp(2rem, 6vw, 4rem); }
+.outings { padding-inline-start: 1.2rem; }
+.button { display: inline-block; background: #164c31; color: white; padding: .7rem 1rem; border-radius: .4rem; }
+.notice { padding: .75rem; background: #ffe6b8; }
+#route-map { margin-top: 1rem; min-height: 22rem; background: #e2eddf; border-radius: .5rem; overflow: hidden; }
+.lede { max-width: 65ch; }
+.route-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; }
+.route-facts > div { background: #e8efe5; padding: .75rem 1rem; border-radius: .4rem; }
+.route-facts dt { color: #445649; font-size: .9rem; }
+.route-facts dd { margin: .15rem 0 0; font-weight: 650; }
+.map-panel { margin-block: 1rem 1.5rem; }
+.map-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; }
+.map-toolbar select { font: inherit; color: inherit; padding: .3rem .5rem; }
+.map-panel #route-map { margin-top: .5rem; }
+.route-start { width: 1rem; height: 1rem; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #215a38; box-shadow: 0 0 0 1px #215a38; cursor: pointer; }

@@ -1,0 +1,143 @@
+import json
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from .models import Trail
+
+
+class FoundationTests(TestCase):
+    def test_home_and_database_health(self):
+        self.assertContains(self.client.get(reverse("home")), "Weekend Hikes")
+        self.assertEqual(self.client.get(reverse("health")).json(), {"database": "ready"})
+
+
+class ImportTests(TestCase):
+    def test_repeat_import_and_duplicate_rejection(self):
+        feature = {
+            "type": "Feature",
+            "properties": {
+                "id": "PRBI0001_00E000_0", "nombre": "Example trail",
+                "Tipo": "PR", "longitud": 1.0, "fecha_edi": "20260331",
+            },
+            "geometry": {
+                "type": "LineString", "coordinates": [[-2.9, 43.2], [-2.89, 43.2]],
+            },
+        }
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "trails.geojson"
+            path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]}))
+            call_command("import_fedme", str(path), dry_run=True, stdout=StringIO())
+            self.assertFalse(Trail.objects.exists())
+            call_command("import_fedme", str(path), stdout=StringIO())
+            original = Trail.objects.get()
+
+            feature["properties"]["nombre"] = "Updated trail"
+            path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]}))
+            call_command("import_fedme", str(path), stdout=StringIO())
+            updated = Trail.objects.get()
+            self.assertEqual(updated.pk, original.pk)
+            self.assertEqual(updated.name, "Updated trail")
+            self.assertEqual(updated.published_length_m, 1000)
+
+            feature["properties"]["nombre"] = "Rejected trail"
+            path.write_text(json.dumps({"type": "FeatureCollection", "features": [feature, feature]}))
+            with self.assertRaisesMessage(CommandError, "invalid or duplicate trail metadata"):
+                call_command("import_fedme", str(path), stdout=StringIO())
+            self.assertEqual(Trail.objects.get().name, "Updated trail")
+
+
+@override_settings(OPEN_METEO_ENABLED=False)
+class OutingTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        from django.contrib.gis.geos import LineString, MultiLineString, Point
+        from .models import Outing
+
+        cls.points = ((-2.9, 43.2), (-2.89, 43.2), (-2.9, 43.2))
+        geometry = MultiLineString(LineString(cls.points), srid=4326)
+        trail = Trail.objects.create(
+            source_id="PRBI0254_00E000_0", name="Pilot trail", category="PR",
+            geometry=geometry, source_url="https://example.com/trail", attribution="FEDME",
+        )
+        cls.outing = Outing.objects.create(
+            trail=trail, name="Larrabideak", geometry=geometry,
+            walking_start=Point(*cls.points[0], srid=4326),
+            walking_length_m=1600, return_plan="Return along the loop.",
+        )
+
+    def test_map_and_gpx_share_the_same_ordered_track(self):
+        from xml.etree import ElementTree as ET
+
+        detail = self.client.get(reverse("outing-detail", args=[self.outing.pk]))
+        response = self.client.get(reverse("outing-gpx", args=[self.outing.pk]))
+        self.assertEqual(response["Content-Type"], "application/gpx+xml")
+        self.assertIn("larrabideak.gpx", response["Content-Disposition"])
+        points = ET.fromstring(response.content).findall(".//{*}trkpt")
+        exported = tuple((float(p.get("lon")), float(p.get("lat"))) for p in points)
+        displayed = detail.context["map_data"]["track"]["coordinates"][0]
+        self.assertEqual(exported, displayed)
+        self.assertEqual(exported[0], exported[-1])
+
+    def test_active_closure_hides_outing_and_blocks_gpx(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+        from .models import AccessNotice
+
+        today = timezone.localdate()
+        notice = AccessNotice.objects.create(
+            trail=self.outing.trail, authority="Park authority", source_url="https://example.com/closure",
+            summary="Closed for works.", starts_on=today, checked_on=today,
+        )
+        detail = reverse("outing-detail", args=[self.outing.pk])
+        download = reverse("outing-gpx", args=[self.outing.pk])
+        self.assertNotContains(self.client.get(reverse("home")), self.outing.name)
+        self.assertContains(self.client.get(detail), notice.summary)
+        self.assertEqual(self.client.get(download).status_code, 404)
+        notice.starts_on = today - timedelta(days=2)
+        notice.ends_on = today - timedelta(days=1)
+        notice.save()
+        self.assertContains(self.client.get(reverse("home")), self.outing.name)
+        self.assertEqual(self.client.get(download).status_code, 200)
+
+
+    @override_settings(OPEN_METEO_ENABLED=True)
+    def test_detail_persists_and_reuses_forecast(self):
+        from datetime import timedelta
+        from unittest.mock import patch
+
+        from django.utils import timezone
+        from .models import ForecastSnapshot
+
+        today = timezone.localdate()
+        days = [
+            {"date": (today + timedelta(days=i)).isoformat(),
+             "low": 5, "high": 12, "rain_chance": 0, "rain_mm": 0, "gusts": 20}
+            for i in range(7)
+        ]
+        url = reverse("outing-detail", args=[self.outing.pk])
+        with patch("trails.weather.fetch_forecast", return_value=("Europe/Madrid", days)) as fetch:
+            for _ in range(2):
+                response = self.client.get(url)
+                self.assertContains(response, "Peak precipitation chance 0%")
+                self.assertEqual(len(response.context["forecast"]["days"]), 7)
+        fetch.assert_called_once()
+        self.assertEqual(ForecastSnapshot.objects.get(outing=self.outing).days, days)
+
+
+class CatalogueMetadataTests(TestCase):
+    def test_fedme_codes_distinguish_route_from_stage_and_variant(self):
+        from .catalogue import route_code
+
+        self.assertEqual(route_code("GRXX0131_00E010_0"), "GR 131")
+        self.assertEqual(route_code("PRBI0016_00E000_0"), "PR-BI 16")
+        self.assertEqual(route_code("SLXC0110_02E000_0"), "SL-C 110.2")
+        self.assertEqual(route_code("PRHU0114_0BE000_0"), "PR-HU 114.B")
+        self.assertEqual(route_code("unknown"), "")
