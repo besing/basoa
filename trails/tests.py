@@ -1,3 +1,4 @@
+import gzip
 import json
 from io import StringIO
 from pathlib import Path
@@ -18,6 +19,30 @@ class FoundationTests(TestCase):
 
 
 class ImportTests(TestCase):
+    def test_compressed_3d_import_preserves_xy_and_calculates_elevation(self):
+        lines = [
+            [[-2.9, 43.2, 100], [-2.89, 43.2, 120], [-2.88, 43.2, 110]],
+            [[-2.87, 43.2, 200], [-2.86, 43.2, 205]],
+            [[-2.85, 43.2, 300], [-2.85, 43.2, 400]],
+        ]
+        feature = {
+            "type": "Feature",
+            "properties": {"id": "PRBI0001_00E000_0", "nombre": "Example trail", "Tipo": "PR"},
+            "geometry": {"type": "MultiLineString", "coordinates": lines},
+        }
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "trails.geojson.gz"
+            with gzip.open(path, "wt", encoding="utf-8") as snapshot:
+                json.dump({"type": "FeatureCollection", "features": [feature]}, snapshot)
+            call_command("import_fedme", str(path), stdout=StringIO())
+
+        trail = Trail.objects.get()
+        self.assertEqual(trail.geometry.coords, tuple(
+            tuple(tuple(point[:2]) for point in line) for line in lines[:2]
+        ))
+        self.assertEqual((trail.track_ascent_m, trail.track_descent_m), (25, 10))
+        self.assertEqual((trail.track_elevation_min_m, trail.track_elevation_max_m), (100, 205))
+
     def test_repeat_import_and_duplicate_rejection(self):
         feature = {
             "type": "Feature",
@@ -84,6 +109,20 @@ class OutingTests(TestCase):
         displayed = detail.context["map_data"]["track"]["coordinates"][0]
         self.assertEqual(exported, displayed)
         self.assertEqual(exported[0], exported[-1])
+
+    def test_catalogue_outing_uses_only_imported_elevation(self):
+        self.outing.ascent_m = 376
+        self.outing.elevation_source = "https://example.com/old-pilot-source"
+        self.outing.save()
+        detail = reverse("outing-detail", args=[self.outing.pk])
+        self.assertIsNone(self.client.get(detail).context["elevation"]["ascent"])
+
+        trail = self.outing.trail
+        trail.track_ascent_m = 350
+        trail.save()
+        elevation = self.client.get(detail).context["elevation"]
+        self.assertEqual(elevation["ascent"], 350)
+        self.assertEqual(elevation["source"], trail.source_url)
 
     def test_active_closure_hides_outing_and_blocks_gpx(self):
         from datetime import timedelta

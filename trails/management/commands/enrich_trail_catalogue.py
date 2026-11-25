@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 
@@ -9,17 +10,22 @@ from trails.catalogue import route_code
 from trails.models import Province, Trail
 
 
+def read_features(path):
+    open_snapshot = gzip.open if path.suffix == ".gz" else open
+    with open_snapshot(path, "rt", encoding="utf-8") as snapshot:
+        return json.load(snapshot)["features"]
+
+
 class Command(BaseCommand):
     help = "Load one IGN province snapshot and enrich the complete FEDME catalogue."
 
     def add_arguments(self, parser):
         parser.add_argument("boundaries", type=Path)
-        parser.add_argument("--elevations", type=Path, help="Matching FEDME ArcGIS snapshot with Z coordinates.")
 
     @transaction.atomic
     def handle(self, *args, **options):
         try:
-            features = json.loads(options["boundaries"].read_text())["features"]
+            features = read_features(options["boundaries"])
             provinces = []
             for feature in features:
                 props = feature["properties"]
@@ -65,59 +71,7 @@ class Command(BaseCommand):
                     ORDER BY province.code LIMIT 1
                 )
             """)
-        if options["elevations"]:
-            self.store_elevations(options["elevations"])
         covered = Trail.objects.filter(start_province__isnull=False).count()
         total = Trail.objects.count()
         self.stdout.write(f"Assigned start province and community for {covered}/{total} trails.")
         self.stdout.write(f"Stored route codes for {Trail.objects.exclude(route_code='').count()}/{total} trails.")
-
-    def store_elevations(self, filename):
-        fields = ["track_ascent_m", "track_descent_m", "track_elevation_min_m", "track_elevation_max_m"]
-        try:
-            features = json.loads(filename.read_text())["features"]
-            paths = {
-                f["properties"]["id"].strip().upper().replace("-", "_"): f["geometry"]["coordinates"]
-                for f in features
-            }
-        except (KeyError, OSError, TypeError, ValueError) as error:
-            raise CommandError(f"Invalid elevation snapshot: {error}") from error
-        updates = []
-        covered = 0
-        for trail in Trail.objects.only("id", "source_id", "geometry").iterator(chunk_size=200):
-            values = elevation_summary(trail.geometry.coords, paths.get(trail.source_id, []))
-            if values:
-                covered += 1
-            for field, value in zip(fields, values or (None,) * len(fields)):
-                setattr(trail, field, value)
-            updates.append(trail)
-            if len(updates) == 500:
-                Trail.objects.bulk_update(updates, fields)
-                updates.clear()
-        Trail.objects.bulk_update(updates, fields)
-        self.stdout.write(f"Stored matching track elevations for {covered}/{Trail.objects.count()} trails.")
-
-
-def elevation_summary(displayed, source):
-    source = [line for line in source if len({tuple(point[:2]) for point in line}) > 1]
-    if len(displayed) != len(source) or not source:
-        return None
-    ascent = descent = 0
-    elevations = []
-    for xy, xyz in zip(displayed, source):
-        if len(xy) != len(xyz):
-            return None
-        for (lon, lat), point in zip(xy, xyz):
-            if (
-                len(point) != 3 or not -200 <= point[2] <= 4000
-                or abs(lon - point[0]) > 1e-9 or abs(lat - point[1]) > 1e-9
-            ):
-                return None
-            elevations.append(point[2])
-        for previous, current in zip(xyz, xyz[1:]):
-            delta = current[2] - previous[2]
-            ascent += max(0, delta)
-            descent += max(0, -delta)
-    if not any(elevations):
-        return None
-    return round(ascent), round(descent), round(min(elevations)), round(max(elevations))

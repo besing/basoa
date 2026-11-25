@@ -3,14 +3,14 @@ from django.contrib.gis.geos import Point
 from django.core.management.base import BaseCommand, CommandError
 from django.db import connection, transaction
 
-from trails.management.commands.load_bilbao_pilot import PILOT_LOOPS, REGISTRY_URL
 from trails.models import Outing, Trail
 from trails.views import active_notices
 
 BILBAO = (-2.935, 43.263)
+REGISTRY_URL = "https://bmf-fvm.org/senderos/senderos-pr/"
 # PR-BI 33 has a published closure. The PR-BI 34 and 220 tracks
 # differ materially in length from the itineraries in the federation register.
-EXCLUDED_IDS = [*PILOT_LOOPS, "PRBI0033_00E000_0", "PRBI0034_00E000_0", "PRBI0220_00E000_0"]
+EXCLUDED_IDS = ["PRBI0033_00E000_0", "PRBI0034_00E000_0", "PRBI0220_00E000_0"]
 
 
 class Command(BaseCommand):

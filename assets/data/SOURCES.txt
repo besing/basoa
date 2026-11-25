@@ -1,0 +1,13 @@
+Bundled snapshots for bootstrap_catalogue
+
+fedme-track-elevations.geojson.gz
+© Federación Española de Deportes de Montaña y Escalada (FEDME), CC BY 4.0.
+Source: https://services1.arcgis.com/nCKYwcSONQTkPA4K/ArcGIS/rest/services/SenderosFEDME/FeatureServer/0
+License: https://creativecommons.org/licenses/by/4.0/
+2026-11-24 ArcGIS snapshot with the route catalogue and 3D coordinates.
+The importer stores 2D tracks and calculates elevation totals from usable Z values.
+
+ign-provinces.geojson.gz
+© Instituto Geográfico Nacional de España (IGN).
+Source: https://centrodedescargas.cnig.es/CentroDescargas/limites-municipales-provinciales-autonomicos
+The province boundary snapshot is distributed under IGN terms compatible with CC BY 4.0.

@@ -60,16 +60,16 @@ def detail(request, pk):
         "api": 1, "destination": f"{destination.y},{destination.x}",
         "travelmode": "driving" if outing.parking else "walking",
     })
-    use_track_elevation = (
-        outing.geometry == outing.trail.geometry and outing.trail.track_ascent_m is not None
-    )
+    use_track_elevation = outing.geometry == outing.trail.geometry
     elevation = {
         "ascent": outing.trail.track_ascent_m if use_track_elevation else outing.ascent_m,
         "descent": outing.trail.track_descent_m if use_track_elevation else outing.descent_m,
         "low": outing.trail.track_elevation_min_m if use_track_elevation else outing.elevation_min_m,
         "high": outing.trail.track_elevation_max_m if use_track_elevation else outing.elevation_max_m,
-        "source": (outing.elevation_source or outing.trail.source_url) if use_track_elevation else outing.elevation_source,
+        "source": outing.elevation_source,
     }
+    if use_track_elevation:
+        elevation["source"] = outing.trail.source_url if elevation["ascent"] is not None else ""
     return render(request, "trails/detail.html", {
         "outing": outing,
         "elevation": elevation,

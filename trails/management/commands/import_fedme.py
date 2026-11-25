@@ -14,6 +14,26 @@ from trails.catalogue import route_code
 from trails.models import Trail
 
 SOURCE_URL = "https://centrodedescargas.cnig.es/CentroDescargas/senderos-fedme"
+ELEVATION_FIELDS = (
+    "track_ascent_m", "track_descent_m", "track_elevation_min_m", "track_elevation_max_m",
+)
+
+
+def elevation_summary(lines):
+    ascent = descent = 0
+    elevations = []
+    for line in lines:
+        heights = [point[2] for point in line if len(point) == 3]
+        if len(heights) != len(line) or any(not -200 <= z <= 4000 for z in heights):
+            return (None,) * len(ELEVATION_FIELDS)
+        elevations.extend(heights)
+        for previous, current in zip(heights, heights[1:]):
+            delta = current - previous
+            ascent += max(0, delta)
+            descent += max(0, -delta)
+    if not any(elevations):
+        return (None,) * len(ELEVATION_FIELDS)
+    return round(ascent), round(descent), round(min(elevations)), round(max(elevations))
 
 
 def source_date(value):
@@ -25,7 +45,7 @@ def source_date(value):
 
 
 class Command(BaseCommand):
-    help = "Validate and upsert a FEDME shapefile or zipped shapefile snapshot."
+    help = "Validate and upsert a FEDME GeoJSON or shapefile snapshot, using Z coordinates where available."
 
     def add_arguments(self, parser):
         parser.add_argument("archive", type=Path)
@@ -36,7 +56,8 @@ class Command(BaseCommand):
         path = options["archive"].resolve()
         if not path.is_file():
             raise CommandError(f"File does not exist: {path}")
-        dataset_path = f"/vsizip/{path}" if path.suffix.lower() == ".zip" else str(path)
+        prefixes = {".zip": "/vsizip/", ".gz": "/vsigzip/"}
+        dataset_path = f"{prefixes.get(path.suffix.lower(), '')}{path}"
         source_url = options["source_url"]
         try:
             URLValidator(schemes=["http", "https"])(source_url)
@@ -57,7 +78,7 @@ class Command(BaseCommand):
                 rows, batch_size=250, update_conflicts=True, unique_fields=["source_id"],
                 update_fields=[
                     "name", "category", "geometry", "published_length_m", "route_code",
-                    "source_url", "source_date", "attribution",
+                    "source_url", "source_date", "attribution", *ELEVATION_FIELDS,
                 ],
             )
         self.stdout.write(self.style.SUCCESS(f"Upserted {len(rows)} records."))
@@ -86,16 +107,15 @@ class Command(BaseCommand):
                 linework = geom.geos
                 if linework.geom_type == "LineString":
                     linework = MultiLineString(linework, srid=4326)
-                if (
-                    linework.geom_type != "MultiLineString" or linework.empty
-                    or not linework.valid or not linework.length
-                ):
+                if linework.geom_type != "MultiLineString" or linework.empty:
                     raise CommandError(f"{identifier}: invalid line geometry.")
-                # The catalogue is 2D. Elevation needs a separately validated profile.
-                geometry = MultiLineString(
-                    *(LineString(tuple(point[:2] for point in line.coords)) for line in linework),
-                    srid=4326,
-                )
+                # Drop collapsed components before calculating statistics or storing the 2D track.
+                lines = [line for line in linework.coords if len({point[:2] for point in line}) > 1]
+                geometry = MultiLineString(*(
+                    LineString([point[:2] for point in line]) for line in lines
+                ), srid=4326)
+                if geometry.empty or not geometry.valid:
+                    raise CommandError(f"{identifier}: invalid line geometry.")
                 west, south, east, north = geometry.extent
                 if not (-180 <= west <= east <= 180 and -90 <= south <= north <= 90):
                     raise CommandError(f"{identifier}: coordinates outside WGS84 bounds.")
@@ -110,6 +130,7 @@ class Command(BaseCommand):
                     published_length_m=round(length * 1000) if length is not None else None,
                     source_url=source_url, source_date=source_date(values.get("fecha_edi")),
                     attribution="Derived from Senderos FEDME · CC BY 4.0 FEDME",
+                    **dict(zip(ELEVATION_FIELDS, elevation_summary(lines))),
                 ))
         if not rows:
             raise CommandError("The dataset contains no trail records.")
