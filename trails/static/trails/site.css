@@ -6,6 +6,12 @@ main { max-width: 65rem; margin: auto; }
 a { color: #164c31; }
 a:focus-visible { outline: 3px solid #965500; outline-offset: 4px; }
 h1 { line-height: 1.1; font-size: clamp(2rem, 6vw, 4rem); }
+.nearby-search { display: flex; flex-wrap: wrap; align-items: start; gap: .75rem 1rem; }
+.nearby-search label { display: block; }
+.nearby-search input, .nearby-search select { max-width: 100%; font: inherit; }
+.nearby-search button { border: 0; font: inherit; cursor: pointer; }
+.nearby-search details p { margin-block: .5rem; }
+.nearby-search details input { width: 10rem; }
 .outings { padding-inline-start: 1.2rem; }
 .button { display: inline-block; background: #164c31; color: white; padding: .7rem 1rem; border-radius: .4rem; }
 .notice { padding: .75rem; background: #ffe6b8; }

@@ -98,6 +98,18 @@ class OutingTests(TestCase):
             walking_length_m=1600, return_plan="Return along the loop.",
         )
 
+    def test_nearby_search_uses_the_same_results_for_list_and_map(self):
+        home = reverse("home")
+        params = {"origin": "custom", "latitude": "43.2", "longitude": "-2.9", "radius": 1}
+        response = self.client.get(home, params)
+        self.assertEqual([outing.pk for outing in response.context["outings"]], [self.outing.pk])
+        self.assertEqual(response.context["map_data"]["outings"][0]["start"], [-2.9, 43.2])
+        response = self.client.get(home, {"origin": "Santa Cruz de Tenerife", "radius": 50})
+        self.assertContains(response, "No hikes found within this radius.")
+        self.assertEqual(response.context["map_data"]["outings"], [])
+        response = self.client.get(home, {**params, "latitude": "91"})
+        self.assertIn("latitude", response.context["form"].errors)
+
     def test_map_and_gpx_share_the_same_ordered_track(self):
         from xml.etree import ElementTree as ET
 

@@ -10,7 +10,7 @@ FEDME_SOURCE = "https://services1.arcgis.com/nCKYwcSONQTkPA4K/ArcGIS/rest/servic
 
 
 class Command(BaseCommand):
-    help = "Migrate the database and load the bundled FEDME catalogue and Bilbao outings."
+    help = "Migrate the database and load the bundled FEDME catalogue and eligible outings."
 
     def handle(self, *args, **options):
         call_command("migrate", interactive=False, stdout=self.stdout)
@@ -26,4 +26,4 @@ class Command(BaseCommand):
                 str(DATA_DIRECTORY / "ign-provinces.geojson.gz"),
                 stdout=self.stdout,
             )
-            call_command("add_bilbao_loops", limit=10, stdout=self.stdout)
+            call_command("add_bilbao_loops", "--nationwide", stdout=self.stdout)

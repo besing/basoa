@@ -7,8 +7,7 @@
 <h1>{{ outing.name }}</h1>
 <p>{% if outing.trail.route_code %}<strong>{{ outing.trail.route_code }}</strong>{% endif %}
 {% if outing.trail.start_province %} · {{ outing.trail.start_province.name }} · {{ outing.trail.start_province.community }}{% endif %}</p>
-{% if outing.description %}<p class="lede">{{ outing.description }}</p>{% endif %}
-<p>{{ outing.return_plan }}</p>
+{% if not loop and outing.return_plan %}<p>{{ outing.return_plan }}</p>{% endif %}
 <dl class="route-facts">
   <div><dt>Walking distance</dt><dd>{{ distance_km|floatformat:2 }} km</dd></div>
   {% if loop %}<div><dt>Route type</dt><dd>Circular</dd></div>{% endif %}
@@ -24,7 +23,6 @@
 {% for notice in notices %}
 <p class="notice">{{ notice.summary }} <a href="{{ notice.source_url }}">Official notice</a></p>
 {% empty %}
-<p>Current access unverified.</p>
 <a class="button" href="{% url 'outing-gpx' outing.pk %}">Download GPX</a>
 {% endfor %}
 {% include "trails/map.html" with map_label="Map of the walking route" %}

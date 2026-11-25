@@ -1,19 +1,38 @@
 {% extends "trails/base.html" %}
 {% block head %}{% if outings %}{% include "trails/map_assets.html" %}{% endif %}{% endblock %}
 {% block content %}
-<h1>Day hikes near Bilbao</h1>
+<h1>Find day hikes</h1>
+<form method="get" class="nearby-search">
+  {{ form.non_field_errors }}
+  {{ form.origin.as_field_group }}
+  {{ form.radius.as_field_group }}
+  <details{% if form.origin.value == "custom" %} open{% endif %}>
+    <summary>Custom coordinates</summary>
+    <p>Select Custom coordinates as your origin and enter latitude and longitude.</p>
+    {{ form.latitude.as_field_group }}
+    {{ form.longitude.as_field_group }}
+  </details>
+  <button class="button" type="submit">Find hikes</button>
+</form>
 {% if outings %}
+<p>{{ page.paginator.count }} hike{{ page.paginator.count|pluralize }} found.</p>
 {% include "trails/map.html" with map_label="Overview of the listed walking routes" %}
 {% endif %}
 <ul class="outings">
 {% for outing in outings %}
   <li><a href="{% url 'outing-detail' outing.pk %}">{{ outing.name }}</a>
-    <p>{{ outing.trail.route_code }} · {{ outing.walking_length_km|floatformat:2 }} km</p>
-    <p>{{ outing.description|default:outing.return_plan }}</p>
+    <p>{{ outing.trail.route_code }} · {{ outing.walking_length_km|floatformat:2 }} km walking · {{ outing.origin_distance.km|floatformat:1 }} km from origin, straight line</p>
     {% if outing.duration_label %}<p>{{ outing.duration_label }} walking time in the route guide</p>{% endif %}
   </li>
 {% empty %}
-  <li>No pilot outings are available yet.</li>
+  {% if not form.errors %}<li>No hikes found within this radius.</li>{% endif %}
 {% endfor %}
 </ul>
+{% if page.has_other_pages %}
+<nav aria-label="Search results pages">
+  {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
+</nav>
+{% endif %}
 {% endblock %}

@@ -2,6 +2,9 @@ from decimal import Decimal
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from django.contrib.gis.db.models.functions import Distance
+from django.contrib.gis.measure import D
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, render
@@ -11,6 +14,7 @@ from django.utils.http import content_disposition_header
 from django.utils.text import slugify
 from django.views.decorators.http import require_safe
 
+from .forms import NearbySearchForm
 from .models import AccessNotice, Outing
 from .weather import weather_for
 
@@ -24,9 +28,20 @@ def active_notices():
 
 @require_safe
 def home(request):
-    outings = Outing.objects.select_related("trail").exclude(
-        trail__in=active_notices().values("trail")
-    ).order_by("name", "pk")
+    form = NearbySearchForm({"origin": "Bilbao", "radius": 50, **request.GET.dict()})
+    outings = Outing.objects.none()
+    if form.is_valid():
+        origin = form.origin_point()
+        outings = (
+            Outing.objects.select_related("trail")
+            .defer("trail__geometry", "trail__track_point_elevations_m")
+            .exclude(trail__in=active_notices().values("trail"))
+            .filter(walking_start__dwithin=(origin, D(km=form.cleaned_data["radius"])))
+            .annotate(origin_distance=Distance("walking_start", origin, spheroid=True))
+            .order_by("origin_distance", "pk")
+        )
+    page = Paginator(outings, 25).get_page(request.GET.get("page"))
+    outings = list(page)
     map_data = {
         "outings": [
             {
@@ -38,7 +53,9 @@ def home(request):
             for outing in outings
         ]
     }
-    return render(request, "trails/home.html", {"outings": outings, "map_data": map_data})
+    return render(request, "trails/home.html", {
+        "form": form, "outings": outings, "page": page, "map_data": map_data,
+    })
 
 
 def outing_map_data(outing):
