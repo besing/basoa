@@ -1,0 +1,36 @@
+{% load tz %}
+<section aria-labelledby="weather-heading">
+<h2 id="weather-heading">Seven-day weather forecast</h2>
+{% if forecast %}
+<p>Retrieved {{ forecast.fetched_at|date:"j M Y, H:i T" }}.
+{% if forecast.stale %}Showing the last available forecast.{% endif %}
+<a href="https://open-meteo.com/">Weather by Open-Meteo</a>.</p>
+<p>Times are local to the route. Mountain forecasts may miss local wind and showers.</p>
+{% if forecast.locations|length == 1 %}<p>Highest-point forecast unavailable for this track.</p>{% endif %}
+<div class="weather-locations">
+{% for location in forecast.locations %}
+<section class="weather-location">
+<h3>{{ location.label }}</h3>
+<p>{{ location.elevation|floatformat:0 }} m · {{ location.latitude|floatformat:5 }}, {{ location.longitude|floatformat:5 }}<br>{{ location.timezone }}</p>
+{% for day in location.days %}
+<details class="weather-day">
+<summary>{{ day.date|date:"D j M" }} · {{ day.low|default_if_none:"—" }} to {{ day.high|default_if_none:"—" }} °C</summary>
+<p>Peak precipitation chance {{ day.rain_chance|default_if_none:"—" }}% · Rain {{ day.rain_mm|default_if_none:"—" }} mm · Peak gusts {{ day.gusts|default_if_none:"—" }} km/h</p>
+<div class="hourly-scroll" role="region" aria-label="{{ location.label }} hourly weather on {{ day.date|date:'j M' }}" tabindex="0">
+<table class="hourly-weather">
+<caption>Hourly forecast · {{ day.date|date:"j M" }}</caption>
+<thead><tr><th scope="col">Time</th><th scope="col">°C</th><th scope="col">Precip. %</th><th scope="col">Precip. mm</th><th scope="col">Wind km/h</th><th scope="col">Gusts km/h</th></tr></thead>
+<tbody>
+{% for hour in day.hours %}
+<tr><th scope="row">{% localtime off %}{{ hour.time|date:"H:i T" }}{% endlocaltime %}</th><td>{{ hour.temperature|default_if_none:"—" }}</td><td>{{ hour.rain_chance|default_if_none:"—" }}</td><td>{{ hour.precipitation_mm|default_if_none:"—" }}</td><td>{{ hour.wind|default_if_none:"—" }}</td><td>{{ hour.gusts|default_if_none:"—" }}</td></tr>
+{% empty %}<tr><td colspan="6">Hourly forecast unavailable.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+</details>
+{% endfor %}
+</section>
+{% endfor %}
+</div>
+{% else %}<p>Forecast currently unavailable.</p>{% endif %}
+</section>

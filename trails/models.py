@@ -85,5 +85,7 @@ class ForecastSnapshot(models.Model):
     latitude = models.FloatField()
     timezone_name = models.CharField(max_length=64)
     days = models.JSONField(default=list)
+    locations = models.JSONField(default=list)
+    forecasts = models.JSONField(default=list)
     fetched_at = models.DateTimeField(null=True)
     attempted_at = models.DateTimeField()

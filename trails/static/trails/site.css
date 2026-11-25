@@ -26,3 +26,12 @@ h1 { line-height: 1.1; font-size: clamp(2rem, 6vw, 4rem); }
 .map-toolbar select { font: inherit; color: inherit; padding: .3rem .5rem; }
 .map-panel #route-map { margin-top: .5rem; }
 .route-start { width: 1rem; height: 1rem; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #215a38; box-shadow: 0 0 0 1px #215a38; cursor: pointer; }
+.weather-locations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1.5rem; }
+.weather-location { min-width: 0; }
+.weather-day { border-top: 1px solid #c4d2c2; padding-block: .8rem; }
+.weather-day summary { cursor: pointer; font-weight: 650; }
+.hourly-scroll { overflow-x: auto; }
+.hourly-weather { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.hourly-weather caption { text-align: left; }
+.hourly-weather th, .hourly-weather td { padding: .4rem; text-align: right; border-bottom: 1px solid #dce5d9; }
+.hourly-weather th:first-child { white-space: nowrap; text-align: left; }

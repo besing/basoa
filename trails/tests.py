@@ -197,13 +197,63 @@ class OutingTests(TestCase):
             for i in range(7)
         ]
         url = reverse("outing-detail", args=[self.outing.pk])
-        with patch("trails.weather.fetch_forecast", return_value=("Europe/Madrid", days)) as fetch:
+        forecasts = [{
+            "timezone": "Europe/Madrid", "days": days, "hours": [], "elevation": 100,
+            "grid_latitude": 43.2, "grid_longitude": -2.9,
+        }]
+        with patch("trails.weather.fetch_forecast", return_value=forecasts) as fetch:
             for _ in range(2):
                 response = self.client.get(url)
                 self.assertContains(response, "Peak precipitation chance 0%")
-                self.assertEqual(len(response.context["forecast"]["days"]), 7)
+                self.assertEqual(len(response.context["forecast"]["locations"][0]["days"]), 7)
         fetch.assert_called_once()
         self.assertEqual(ForecastSnapshot.objects.get(outing=self.outing).days, days)
+
+    @override_settings(OPEN_METEO_ENABLED=True)
+    def test_highest_point_hourly_cache_and_failed_refresh(self):
+        from datetime import datetime, timedelta
+        from unittest.mock import patch
+        from zoneinfo import ZoneInfo
+
+        from django.utils import timezone
+        from .models import ForecastSnapshot
+        from .weather import forecast_locations
+
+        trail = self.outing.trail
+        trail.track_point_elevations_m = [[100, 600, 100]]
+        trail.save()
+        locations = forecast_locations(self.outing)
+        self.assertEqual(locations[1]["longitude"], -2.89)
+        self.assertEqual(locations[1]["elevation"], 600)
+        today = timezone.now().astimezone(ZoneInfo("Atlantic/Canary")).date()
+        stamp = int(datetime.combine(today, datetime.min.time(), ZoneInfo("Atlantic/Canary")).timestamp())
+        forecasts = [
+            {"timezone": "Atlantic/Canary", "elevation": location["elevation"],
+             "days": [{"date": (today + timedelta(days=i)).isoformat(), "low": 5, "high": 12,
+                       "rain_chance": 0, "rain_mm": 0, "gusts": 20} for i in range(7)],
+             "hours": [{"time": stamp, "temperature": 5, "rain_chance": 0,
+                        "precipitation_mm": 0, "wind": 10, "gusts": 20}]}
+            for location in locations
+        ]
+        url = reverse("outing-detail", args=[self.outing.pk])
+        with patch("trails.weather.fetch_forecast", return_value=forecasts) as fetch:
+            self.assertContains(self.client.get(url), "Highest point on route")
+            response = self.client.get(url)
+            self.assertContains(response, "00:00 WET")
+            self.assertEqual(len(response.context["forecast"]["locations"]), 2)
+        fetch.assert_called_once()
+        snapshot = ForecastSnapshot.objects.get(outing=self.outing)
+        self.assertEqual(snapshot.forecasts, forecasts)
+        snapshot.fetched_at = timezone.now() - timedelta(hours=4)
+        snapshot.attempted_at = snapshot.fetched_at
+        snapshot.save()
+        with patch("trails.weather.fetch_forecast", side_effect=OSError):
+            self.assertContains(self.client.get(url), "Showing the last available forecast")
+
+        trail.track_point_elevations_m = []
+        trail.save()
+        with patch("trails.weather.fetch_forecast", side_effect=OSError):
+            self.assertContains(self.client.get(url), "Forecast currently unavailable")
 
 
 class CatalogueMetadataTests(TestCase):

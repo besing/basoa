@@ -26,22 +26,7 @@
 <a class="button" href="{% url 'outing-gpx' outing.pk %}">Download GPX</a>
 {% endfor %}
 {% include "trails/map.html" with map_label="Map of the walking route" %}
-<h2>Seven-day trailhead forecast</h2>
-{% if forecast %}
-<p>Daily forecast at the walking start. Retrieved {{ forecast.fetched_at|date:"j M Y, H:i T" }}.
-{% if forecast.stale %}Showing the last available forecast.{% endif %}
-<a href="https://open-meteo.com/">Weather by Open-Meteo</a>.</p>
-<dl class="route-facts">
-  {% for day in forecast.days %}
-  <div><dt>{{ day.date|date:"D j M" }}</dt>
-    <dd>{{ day.low|default_if_none:"—" }} to {{ day.high|default_if_none:"—" }} °C</dd>
-    <dd>Peak precipitation chance {{ day.rain_chance|default_if_none:"—" }}%</dd>
-    <dd>Rain {{ day.rain_mm|default_if_none:"—" }} mm</dd>
-    <dd>Peak gusts {{ day.gusts|default_if_none:"—" }} km/h</dd>
-  </div>
-  {% endfor %}
-</dl>
-{% else %}<p>Forecast currently unavailable.</p>{% endif %}
+{% include "trails/weather.html" %}
 <h2>Getting there</h2>
 <p>Walking start {{ outing.walking_start.y|floatformat:5 }}, {{ outing.walking_start.x|floatformat:5 }}.</p>
 <p><a href="{{ maps_url }}">Google Maps driving directions to trailhead</a> <a href="{{ osm_url }}">(OSM)</a></p>
