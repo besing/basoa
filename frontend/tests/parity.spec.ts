@@ -81,3 +81,11 @@ test("map survives cached page lifecycle and browser back", async ({
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await expect(page.locator(".route-start").first()).toBeAttached();
 });
+
+test("proxied admin HTML is complete", async ({ request }) => {
+  const response = await request.get("/admin/login/");
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('name="csrfmiddlewaretoken"');
+  expect(html.trim()).toMatch(/<\/html>$/);
+});

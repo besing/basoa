@@ -27,6 +27,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
     });
     const response = await fetch(request);
     const outgoing = new Headers(response.headers);
+    // fetch decodes upstream compression, so these headers no longer describe
+    // the forwarded body. Let the public server frame and compress it again.
+    outgoing.delete("content-encoding");
+    outgoing.delete("content-length");
     const location = outgoing.get("location");
     if (location?.startsWith(target.origin))
       outgoing.set("location", location.slice(target.origin.length) || "/");
