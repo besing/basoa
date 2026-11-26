@@ -12,10 +12,7 @@ services:
     dockerContext: .
     # Free instances do not support preDeployCommand. One backend instance only.
     # Schema migrations run at startup; catalogue processing stays local.
-    dockerCommand: >-
-      sh -c 'python manage.py migrate --noinput && exec gunicorn
-      weekend_hikes.wsgi:application --bind 0.0.0.0:${PORT:-8000}
-      --workers 2 --threads 2 --timeout 60 --access-logfile - --error-logfile -'
+    dockerCommand: python -m weekend_hikes.deploy
     healthCheckPath: /health/
     envVars:
       - key: DJANGO_DEBUG

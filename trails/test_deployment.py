@@ -38,3 +38,42 @@ class DeploymentSettingsTests(SimpleTestCase):
         local = self.load(DJANGO_DEBUG="1")
         self.assertIn("http://localhost:4321", local["CSRF_TRUSTED_ORIGINS"])
         self.assertFalse(local["SESSION_COOKIE_SECURE"])
+
+
+class DeploymentStartupTests(SimpleTestCase):
+    def test_successful_migration_precedes_server_and_uses_render_port(self):
+        import subprocess
+        import sys
+        from unittest.mock import Mock
+        from weekend_hikes import deploy
+
+        calls = Mock()
+        with patch.dict(os.environ, {"PORT": "10000"}, clear=True), \
+                patch.object(subprocess, "run", calls.migrate), \
+                patch.object(os, "execvp", calls.serve):
+            deploy.main()
+        self.assertEqual([call[0] for call in calls.mock_calls], ["migrate", "serve"])
+        calls.migrate.assert_called_once_with(
+            [sys.executable, "manage.py", "migrate", "--noinput"], check=True,
+        )
+        command, args = calls.serve.call_args.args
+        self.assertEqual(command, "gunicorn")
+        self.assertIn("0.0.0.0:10000", args)
+        self.assertNotIn("sh", args)
+
+    def test_failed_migration_does_not_start_server(self):
+        import subprocess
+        from weekend_hikes import deploy
+        with patch.object(subprocess, "run", side_effect=subprocess.CalledProcessError(1, "migrate")), \
+                patch.object(os, "execvp") as serve:
+            with self.assertRaises(subprocess.CalledProcessError):
+                deploy.main()
+        serve.assert_not_called()
+
+    def test_default_local_port(self):
+        from weekend_hikes import deploy
+        with patch.dict(os.environ, {}, clear=True), \
+                patch.object(deploy.subprocess, "run"), \
+                patch.object(os, "execvp") as serve:
+            deploy.main()
+        self.assertIn("0.0.0.0:8000", serve.call_args.args[1])
