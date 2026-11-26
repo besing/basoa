@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 .env
 .env.*
-!.env.example
 .DS_Store
 staticfiles/
 
@@ -13,3 +12,20 @@ frontend/dist/
 frontend/.astro/
 frontend/playwright-report/
 frontend/test-results/
+
+# Local planning documents and development helper (intentionally unpublished).
+/README.md
+/PROJECT-BRIEF.md
+/BILBAO-ROUTE-SAMPLE.md
+/IMPLEMENTATION-PLAN.md
+/ASTRO-DJANGO-MIGRATION-PLAN.md
+/obsolete_LIT-VITE-MIGRATION-PLAN.md
+/IDEAS-FOR-LATER.md
+/DOCKER-SETUP.md
+/dev.sh
+
+# Database exports and private connection credentials.
+*.dump
+*.backup
+.pgpass
+.pg_service.conf

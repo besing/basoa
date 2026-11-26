@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.venv
+.local
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+*.md
+dev.sh
+staticfiles
+frontend
+assets/data/*.zip

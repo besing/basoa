@@ -18,6 +18,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -42,6 +43,9 @@ DATABASES = {"default": {
     "HOST": os.environ.get("PGHOST", "localhost"),
     "PORT": os.environ.get("PGPORT", "5432"),
 }}
+if os.environ.get("PGSSLMODE"):
+    DATABASES["default"]["OPTIONS"] = {"sslmode": os.environ["PGSSLMODE"]}
+
 for setting in ("GDAL_LIBRARY_PATH", "GEOS_LIBRARY_PATH"):
     if setting in os.environ:
         globals()[setting] = os.environ[setting]
@@ -57,3 +61,9 @@ REST_FRAMEWORK = {"DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema"}
 SPECTACULAR_SETTINGS = {"TITLE": "Weekend Hikes API", "VERSION": "1.0.0"}
 
 CSRF_TRUSTED_ORIGINS = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:4321,http://127.0.0.1:4321" if DEBUG else "").split(",")
+
+# Enable only behind the trusted HTTPS ingress used by the deployment.
+if os.environ.get("DJANGO_TRUST_PROXY") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG

@@ -1,0 +1,82 @@
+name: weekend-hikes
+
+x-django: &django
+  build: .
+  environment:
+    DJANGO_DEBUG: "1"
+    DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+    DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:4321,http://127.0.0.1:4321
+    PGHOST: db
+    PGPORT: "5432"
+    PGDATABASE: weekend_hikes
+    PGUSER: weekend_hikes
+    # Local-only credentials; hosted credentials are configured on Render/Neon.
+    PGPASSWORD: local-development-only
+    OPEN_METEO_ENABLED: "1"
+  volumes:
+    - ./trails:/app/trails
+    - ./weekend_hikes:/app/weekend_hikes
+    - ./manage.py:/app/manage.py:ro
+    - ./assets/data:/app/assets/data:ro
+
+services:
+  db:
+    build: ./deploy/postgres
+    environment:
+      POSTGRES_DB: weekend_hikes
+      POSTGRES_USER: weekend_hikes
+      POSTGRES_PASSWORD: local-development-only
+    ports:
+      - "127.0.0.1:${DOCKER_DB_PORT:-55439}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U weekend_hikes -d weekend_hikes"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *django
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    <<: *django
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    ports:
+      - "127.0.0.1:${DOCKER_BACKEND_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+    environment:
+      DJANGO_INTERNAL_ORIGIN: http://backend:8000
+      ASTRO_TELEMETRY_DISABLED: "1"
+    # Refresh dependencies from the lockfile, including after a lockfile change.
+    command: ["sh", "-c", "npm ci && exec npm run dev -- --host 0.0.0.0 --port 4321"]
+    ports:
+      - "127.0.0.1:${DOCKER_FRONTEND_PORT:-4321}:4321"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+      - frontend-astro:/app/.astro
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  frontend-node-modules:
+  frontend-astro:
