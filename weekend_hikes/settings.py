@@ -7,7 +7,14 @@ if not SECRET_KEY:
         raise RuntimeError("Set DJANGO_SECRET_KEY or enable DJANGO_DEBUG for local development.")
     SECRET_KEY = "local-development-only-weekend-hikes"
 
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+def env_list(name, default=""):
+    return [value.strip() for value in os.environ.get(name, default).split(",") if value.strip()]
+
+
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+# Render supplies the actual hostname, which can differ from the service name.
+if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
 ROOT_URLCONF = "weekend_hikes.urls"
 WSGI_APPLICATION = "weekend_hikes.wsgi.application"
 INSTALLED_APPS = [
@@ -60,7 +67,7 @@ OPEN_METEO_ENABLED = os.environ.get("OPEN_METEO_ENABLED", "1") == "1"
 REST_FRAMEWORK = {"DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema"}
 SPECTACULAR_SETTINGS = {"TITLE": "Weekend Hikes API", "VERSION": "1.0.0"}
 
-CSRF_TRUSTED_ORIGINS = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:4321,http://127.0.0.1:4321" if DEBUG else "").split(",")
+CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "http://localhost:4321,http://127.0.0.1:4321" if DEBUG else "")
 
 # Enable only behind the trusted HTTPS ingress used by the deployment.
 if os.environ.get("DJANGO_TRUST_PROXY") == "1":

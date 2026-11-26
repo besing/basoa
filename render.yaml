@@ -1,0 +1,60 @@
+# Free pilot: the database is provisioned separately on Neon.
+# Free services require public HTTPS communication (no private inbound traffic).
+services:
+  - type: web
+    name: weekend-hikes-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Free instances do not support preDeployCommand. One backend instance only.
+    # Schema migrations run at startup; catalogue processing stays local.
+    dockerCommand: >-
+      sh -c 'python manage.py migrate --noinput && exec gunicorn
+      weekend_hikes.wsgi:application --bind 0.0.0.0:${PORT:-8000}
+      --workers 2 --threads 2 --timeout 60 --access-logfile - --error-logfile -'
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_TRUST_PROXY
+        value: "1"
+      # Set the exact frontend HTTPS origin after Render assigns its URL.
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: PGHOST
+        sync: false
+      - key: PGDATABASE
+        sync: false
+      - key: PGUSER
+        sync: false
+      - key: PGPASSWORD
+        sync: false
+      - key: PGPORT
+        value: "5432"
+      - key: PGSSLMODE
+        value: require
+      - key: OPEN_METEO_ENABLED
+        value: "1"
+
+  - type: web
+    name: weekend-hikes-web
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    healthCheckPath: /frontend-health/
+    envVars:
+      - key: DJANGO_INTERNAL_ORIGIN
+        fromService:
+          name: weekend-hikes-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL

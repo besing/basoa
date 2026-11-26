@@ -29,3 +29,5 @@ frontend/test-results/
 *.backup
 .pgpass
 .pg_service.conf
+
+/RENDER-DEPLOYMENT.md
