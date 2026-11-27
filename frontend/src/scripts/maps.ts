@@ -301,7 +301,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           window.removeEventListener("search-preview", hideChoice);
       }
       const originMarker = center
-        ? new ml.Marker({ color: "#263d9b" }).setLngLat(center).addTo(map)
+        ? new ml.Marker({ color: "#252d20" }).setLngLat(center).addTo(map)
         : null;
       class KilometerScale extends ml.ScaleControl {
         onAdd(target: import("maplibre-gl").Map) {
@@ -340,13 +340,19 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
             id: "radius-fill",
             type: "fill",
             source: "search-radius",
-            paint: { "fill-color": "#426ab5", "fill-opacity": 0.12 },
+            paint: { "fill-color": "#58634c", "fill-opacity": 0.1 },
+          });
+          map.addLayer({
+            id: "radius-halo",
+            type: "line",
+            source: "search-radius",
+            paint: { "line-color": "#f5f3eb", "line-width": 5 },
           });
           map.addLayer({
             id: "radius-line",
             type: "line",
             source: "search-radius",
-            paint: { "line-color": "#426ab5", "line-width": 2 },
+            paint: { "line-color": "#252d20", "line-width": 2 },
           });
         }
         map.addSource("walk", {
