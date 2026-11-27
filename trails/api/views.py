@@ -10,7 +10,7 @@ from trails.forms import ORIGINS
 from trails.models import Outing
 from trails.services import active_notices, outing_elevation, nearby_outings
 from trails.weather import weather_for
-from .serializers import (SearchSerializer, OriginSerializer, SearchResponseSerializer, DetailSerializer, TrackSerializer, WeatherSerializer)
+from .serializers import (SearchSerializer, OriginSerializer, SearchResponseSerializer, DetailSerializer, TrackSerializer, WeatherSerializer, ElevationProfileSerializer)
 
 
 def present(outing, geometry=False):
@@ -115,3 +115,10 @@ def track(request, pk):
 def weather(request, pk):
     forecast = weather_for(get_outing(pk))
     return Response(WeatherSerializer({"status": ("stale" if forecast["stale"] else "fresh") if forecast else "unavailable", "forecast": forecast}).data)
+
+
+@extend_schema(responses=ElevationProfileSerializer)
+@api_view(["GET"])
+def elevation_profile(request, pk):
+    from trails.elevation import elevation_profile as build_profile
+    return Response(ElevationProfileSerializer(build_profile(get_outing(pk))).data)

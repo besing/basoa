@@ -27,6 +27,7 @@ urlpatterns = [
     path("api/v1/outings/", api.search),
     path("api/v1/outings/<int:pk>/", api.detail, name="outing-detail"),
     path("api/v1/outings/<int:pk>/track/", api.track),
+    path("api/v1/outings/<int:pk>/elevation/", api.elevation_profile),
     path("api/v1/outings/<int:pk>/weather/", api.weather),
     path("outings/<int:pk>/track.gpx", views.gpx, name="outing-gpx"),
     path("health/", health, name="health"),

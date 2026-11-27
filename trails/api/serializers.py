@@ -113,3 +113,16 @@ class LocationQuerySerializer(serializers.Serializer):
 class ReverseLocationSerializer(serializers.Serializer):
     latitude = serializers.FloatField(min_value=-90, max_value=90)
     longitude = serializers.FloatField(min_value=-180, max_value=180)
+
+
+class ElevationPointSerializer(serializers.Serializer):
+    distance_m = serializers.FloatField()
+    elevation_m = serializers.FloatField()
+    longitude = serializers.FloatField()
+    latitude = serializers.FloatField()
+
+
+class ElevationProfileSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=['available', 'unavailable'])
+    distance_m = serializers.FloatField()
+    segments = serializers.ListField(child=ElevationPointSerializer(many=True))
