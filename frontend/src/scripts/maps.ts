@@ -1,10 +1,16 @@
+import { createShapeBadge, routeColor, routeColors } from "./route-symbols";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
   const status = section.querySelector<HTMLElement>("[data-map-status]")!;
   const canvas = section.querySelector<HTMLElement>(".map-canvas")!;
-  const select = section.querySelector<HTMLSelectElement>("[data-layer]")!;
+  section.querySelector("[data-layer]")?.closest("label")?.remove();
+  const switcher = document.createElement("div");
+  switcher.className = "map-layer-tiles";
+  switcher.setAttribute("role", "group");
+  switcher.setAttribute("aria-label", "Map layer");
+  section.append(switcher);
   status.setAttribute("role", "status");
   function showFailure(message: string) {
     status.textContent = message + " ";
@@ -13,19 +19,39 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
     retry.textContent = "Reload map";
     status.append(retry);
   }
+  let latestResults: any = null;
+  let latestPreview: any = null;
+  let latestElevationPoint: any = null;
+  const rememberElevation = (event: Event) => {
+    latestElevationPoint = (event as CustomEvent).detail;
+  };
+  window.addEventListener("elevation-cursor", rememberElevation);
+  const rememberResults = (event: Event) => {
+    latestResults = (event as CustomEvent).detail;
+  };
+  const rememberPreview = (event: Event) => {
+    latestPreview = (event as CustomEvent).detail;
+  };
+  window.addEventListener("search-results", rememberResults);
+  window.addEventListener("search-preview", rememberPreview);
   async function initialize() {
     try {
       const response = await fetch(section.dataset.endpoint!, {
         signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw Error("The route map is unavailable.");
-      const data = await response.json();
+      }).catch(() => null);
+      if (!response?.ok && !section.dataset.center)
+        throw Error("The route map is unavailable.");
+      const data = response?.ok ? await response.json() : { results: [] };
       const detail = section.dataset.detail
         ? JSON.parse(section.dataset.detail)
         : null;
-      const records = detail ? [{ ...detail, geometry: data }] : data.results;
+      let records = detail
+        ? [{ ...detail, geometry: data }]
+        : (latestResults || data).map_results ||
+          (latestResults || data).results;
       if (
         !detail &&
+        section.dataset.ids &&
         JSON.stringify(records.map((x: any) => x.id)) !== section.dataset.ids
       )
         throw Error("Results changed. Reload this page to update the map.");
@@ -59,24 +85,241 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         attributionControl: { compact: false },
       });
       map.on("error", () => showFailure("Some map data could not be loaded."));
-      const bounds = new ml.LngLatBounds();
-      const features = records.map((x: any) => {
-        for (const line of x.geometry.coordinates)
-          for (const point of line) bounds.extend(point);
-        const marker = document.createElement("a");
-        marker.className = "route-start";
-        marker.href = "/outings/" + x.id + "/";
-        marker.title = x.name;
-        marker.setAttribute("aria-label", x.route_code + " · " + x.name);
-        new ml.Marker({ element: marker })
+      let center = section.dataset.center
+        ? JSON.parse(section.dataset.center)
+        : null;
+      let radius = Number(section.dataset.radius || 50);
+      if (latestPreview) {
+        center = latestPreview.center;
+        radius = latestPreview.radius;
+      }
+      let markers: import("maplibre-gl").Marker[] = [];
+      let bounds = new ml.LngLatBounds();
+      let selectedRoute: number | null = null;
+      function highlight(id: number | null) {
+        selectedRoute = id;
+        for (const marker of section.querySelectorAll<HTMLElement>(
+          ".route-start",
+        )) {
+          const selected = id !== null && marker.dataset.routeId === String(id);
+          marker.classList.toggle("is-selected", selected);
+          marker.setAttribute("aria-expanded", String(selected));
+        }
+        if (map.getLayer("walk-selected"))
+          map.setFilter("walk-selected", ["==", ["get", "id"], id ?? -1]);
+        if (map.getLayer("walk-selected-outline"))
+          map.setFilter("walk-selected-outline", [
+            "==",
+            ["get", "id"],
+            id ?? -1,
+          ]);
+      }
+      let activePopup: import("maplibre-gl").Popup | null = null;
+      function showRoute(x: any, marker?: HTMLButtonElement) {
+        activePopup?.remove();
+        highlight(x.id);
+        const content = document.createElement("div");
+        content.className = "route-popup";
+        content.setAttribute("role", "dialog");
+        content.setAttribute("aria-label", x.name);
+        const title = document.createElement("h3");
+        title.textContent = x.name;
+        const code = document.createElement("p");
+        code.textContent = x.route_code || x.category;
+        const distance = document.createElement("p");
+        distance.textContent = `${(x.walking_distance_m / 1000).toFixed(2)} km`;
+        const vertical = document.createElement("p");
+        vertical.textContent = `↑ ${x.ascent_m == null ? "Unknown" : Math.round(x.ascent_m) + " m"} ascent · ↓ ${x.descent_m == null ? "Unknown" : Math.round(x.descent_m) + " m"} descent`;
+        const details = document.createElement("a");
+        details.className = "button";
+        details.href = `/outings/${x.id}/`;
+        details.textContent = "Details";
+        content.append(
+          title,
+          code,
+          distance,
+          vertical,
+          createShapeBadge(x.route_shape),
+          details,
+        );
+        for (const notice of x.notices || []) {
+          const text = document.createElement("p");
+          text.className = "notice";
+          text.textContent = notice.summary;
+          content.append(text);
+        }
+        activePopup = new ml.Popup({
+          offset: 12,
+          maxWidth: `${Math.min(300, canvas.clientWidth - 24)}px`,
+          focusAfterOpen: false,
+        })
           .setLngLat([x.trailhead.longitude, x.trailhead.latitude])
+          .setDOMContent(content)
           .addTo(map);
+        const popupBody = activePopup
+          .getElement()
+          .querySelector<HTMLElement>(".maplibregl-popup-content");
+        if (popupBody) {
+          popupBody.style.maxHeight = `${canvas.clientHeight - 32}px`;
+          popupBody.style.overflowY = "auto";
+        }
+        const box = activePopup.getElement().getBoundingClientRect(),
+          view = canvas.getBoundingClientRect();
+        const dx =
+          Math.max(0, box.right - view.right + 8) +
+          Math.min(0, box.left - view.left - 8);
+        const dy =
+          Math.max(0, box.bottom - view.bottom + 8) +
+          Math.min(0, box.top - view.top - 8);
+        if (dx || dy) map.panBy([dx, dy], { duration: 0 });
+        content.tabIndex = -1;
+        content.focus({ preventScroll: true });
+        content.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            activePopup?.remove();
+            marker?.focus({ preventScroll: true });
+          }
+        });
+        marker?.setAttribute("aria-expanded", "true");
+        activePopup.on("close", () => {
+          marker?.setAttribute("aria-expanded", "false");
+          highlight(null);
+        });
+      }
+      function makeFeatures() {
+        return records.map((x: any) => {
+          for (const line of x.geometry.coordinates)
+            for (const point of line) bounds.extend(point);
+          const marker = document.createElement("button");
+          marker.type = "button";
+          marker.style.backgroundColor = routeColor(x.category);
+          marker.dataset.category = x.category;
+          marker.dataset.routeId = String(x.id);
+          marker.setAttribute("aria-haspopup", "dialog");
+          marker.setAttribute("aria-expanded", "false");
+          marker.addEventListener("click", (event) => {
+            event.stopPropagation();
+            showRoute(x, marker);
+          });
+          marker.className = "route-start";
+          marker.title = x.name;
+          marker.setAttribute("aria-label", x.route_code + " · " + x.name);
+          markers.push(
+            new ml.Marker({ element: marker })
+              .setLngLat([x.trailhead.longitude, x.trailhead.latitude])
+              .addTo(map),
+          );
+          return {
+            type: "Feature" as const,
+            geometry: x.geometry,
+            properties: { id: x.id, category: x.category },
+          };
+        });
+      }
+      if (latestResults && !detail)
+        records = latestResults.map_results || latestResults.results;
+      let features = makeFeatures();
+      function circle() {
+        const coordinates: number[][] = [];
+        if (!center)
+          return { type: "FeatureCollection" as const, features: [] };
+        const lat = (center[1] * Math.PI) / 180,
+          lon = (center[0] * Math.PI) / 180,
+          d = radius / 6371.0088;
+        for (let i = 0; i <= 128; i++) {
+          const bearing = (i / 128) * 2 * Math.PI;
+          const y = Math.asin(
+            Math.sin(lat) * Math.cos(d) +
+              Math.cos(lat) * Math.sin(d) * Math.cos(bearing),
+          );
+          const x =
+            lon +
+            Math.atan2(
+              Math.sin(bearing) * Math.sin(d) * Math.cos(lat),
+              Math.cos(d) - Math.sin(lat) * Math.sin(y),
+            );
+          coordinates.push([(x * 180) / Math.PI, (y * 180) / Math.PI]);
+        }
         return {
           type: "Feature" as const,
-          geometry: x.geometry,
           properties: {},
+          geometry: { type: "Polygon" as const, coordinates: [coordinates] },
         };
-      });
+      }
+      function fitSearch() {
+        const polygon = circle();
+        if (polygon.geometry) {
+          const area = new ml.LngLatBounds();
+          for (const point of polygon.geometry.coordinates[0])
+            area.extend(point as [number, number]);
+          map.fitBounds(area, { padding: 45, duration: 0 });
+        }
+      }
+      let clearAreaControl = () => {};
+      if (!detail) {
+        const useArea = document.createElement("button");
+        useArea.type = "button";
+        useArea.className = "use-map-area";
+        useArea.textContent = "Use this area";
+        useArea.hidden = true;
+        section.append(useArea);
+        let appliedView = { center: map.getCenter(), zoom: map.getZoom() };
+        const hideChoice = () => {
+          useArea.hidden = true;
+          section.classList.remove("has-area-choice");
+          appliedView = { center: map.getCenter(), zoom: map.getZoom() };
+        };
+        map.on("moveend", (event) => {
+          if (!event.originalEvent) {
+            hideChoice();
+            return;
+          }
+          const changed =
+            appliedView.center.distanceTo(map.getCenter()) > 1 ||
+            Math.abs(appliedView.zoom - map.getZoom()) > 0.001;
+          useArea.hidden = !changed;
+          section.classList.toggle("has-area-choice", changed);
+        });
+        useArea.addEventListener("click", () => {
+          const next = map.getCenter();
+          const width = canvas.clientWidth,
+            height = canvas.clientHeight;
+          const top = map.unproject([width / 2, height * 0.06]);
+          const bottom = map.unproject([width / 2, height * 0.94]);
+          const km =
+            Math.min(next.distanceTo(top), next.distanceTo(bottom)) / 1000;
+          const nextRadius = Math.max(5, Math.min(200, Math.floor(km)));
+          hideChoice();
+          window.dispatchEvent(
+            new CustomEvent("search-map-area", {
+              detail: { center: [next.lng, next.lat], radius: nextRadius },
+            }),
+          );
+        });
+        window.addEventListener("search-preview", hideChoice);
+        clearAreaControl = () =>
+          window.removeEventListener("search-preview", hideChoice);
+      }
+      const originMarker = center
+        ? new ml.Marker({ color: "#263d9b" }).setLngLat(center).addTo(map)
+        : null;
+      class KilometerScale extends ml.ScaleControl {
+        onAdd(target: import("maplibre-gl").Map) {
+          const node = super.onAdd(target);
+          const format = () => {
+            const text = node.textContent || "";
+            if (/\s+m$/.test(text))
+              node.textContent = `${Number(text.replace(/\s+m$/, "")) / 1000} km`;
+          };
+          target.on("move", format);
+          format();
+          return node;
+        }
+      }
+      map.addControl(
+        new KilometerScale({ unit: "metric", maxWidth: 100 }),
+        "bottom-left",
+      );
       const logo = document.createElement("a");
       logo.className = "maplibregl-ctrl maptoolkit-logo";
       logo.href = "https://www.maptoolkit.org/";
@@ -91,6 +334,21 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         "top-left",
       );
       map.on("style.load", () => {
+        if (center) {
+          map.addSource("search-radius", { type: "geojson", data: circle() });
+          map.addLayer({
+            id: "radius-fill",
+            type: "fill",
+            source: "search-radius",
+            paint: { "fill-color": "#426ab5", "fill-opacity": 0.12 },
+          });
+          map.addLayer({
+            id: "radius-line",
+            type: "line",
+            source: "search-radius",
+            paint: { "line-color": "#426ab5", "line-width": 2 },
+          });
+        }
         map.addSource("walk", {
           type: "geojson",
           data: { type: "FeatureCollection", features },
@@ -100,25 +358,164 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           id: "walk-outline",
           type: "line",
           source: "walk",
-          paint: { "line-color": "white", "line-width": 7 },
+          paint: { "line-color": "white", "line-width": detail ? 7 : 5 },
         });
         map.addLayer({
           id: "walk",
           type: "line",
           source: "walk",
-          paint: { "line-color": "#176541", "line-width": 4 },
+          paint: {
+            "line-color": [
+              "match",
+              ["get", "category"],
+              "GR",
+              routeColors.GR,
+              "PR",
+              routeColors.PR,
+              "SL",
+              routeColors.SL,
+              routeColors.Other,
+            ],
+            "line-width": detail ? 4 : 2,
+          },
+        });
+        const selectionFilter: any = ["==", ["get", "id"], selectedRoute ?? -1];
+        map.addLayer({
+          id: "walk-selected-outline",
+          type: "line",
+          source: "walk",
+          filter: selectionFilter,
+          paint: { "line-color": "white", "line-width": 7 },
+        });
+        map.addLayer({
+          id: "walk-selected",
+          type: "line",
+          source: "walk",
+          filter: selectionFilter,
+          paint: {
+            "line-color": [
+              "match",
+              ["get", "category"],
+              "GR",
+              routeColors.GR,
+              "PR",
+              routeColors.PR,
+              "SL",
+              routeColors.SL,
+              routeColors.Other,
+            ],
+            "line-width": 4,
+          },
         });
       });
-      map.fitBounds(bounds, { padding: 35, maxZoom: 16, duration: 0 });
-      select.addEventListener("change", () => {
-        logo.hidden = select.value !== "terrain";
-        map.setStyle(styles[select.value], { diff: false });
+      map.on("click", "walk", (event) => {
+        const id = event.features?.[0]?.properties?.id;
+        const route = records.find((x: any) => x.id === Number(id));
+        if (route) showRoute(route);
       });
+      map.on("mouseenter", "walk", () => {
+        map.getCanvas().style.cursor = "pointer";
+      });
+      map.on("mouseleave", "walk", () => {
+        map.getCanvas().style.cursor = "";
+      });
+      const legend = document.createElement("div");
+      legend.className = "route-map-legend";
+      legend.setAttribute("aria-label", "Route categories");
+      for (const category of ["GR", "PR", "SL", "Other"]) {
+        const item = document.createElement("span");
+        const swatch = document.createElement("i");
+        swatch.style.backgroundColor = routeColor(category);
+        swatch.setAttribute("aria-hidden", "true");
+        item.append(swatch, document.createTextNode(category));
+        legend.append(item);
+      }
+      section.append(legend);
+      const profileElement = document.createElement("div");
+      profileElement.className = "profile-map-marker";
+      profileElement.hidden = true;
+      profileElement.setAttribute("aria-label", "Selected elevation point");
+      const profileMarker = detail
+        ? new ml.Marker({ element: profileElement })
+            .setLngLat([0, 0])
+            .addTo(map)
+        : null;
+      const onElevation = (event: Event) => {
+        if (!profileMarker) return;
+        const point = (event as CustomEvent).detail;
+        profileElement.hidden = !point;
+        if (point) {
+          profileMarker.setLngLat([point.longitude, point.latitude]);
+          profileElement.title = `${Math.round(point.elevation_m)} m`;
+        }
+      };
+      window.addEventListener("elevation-cursor", onElevation);
+      if (latestElevationPoint)
+        onElevation(
+          new CustomEvent("elevation-cursor", { detail: latestElevationPoint }),
+        );
+      if (center) fitSearch();
+      else if (!bounds.isEmpty())
+        map.fitBounds(bounds, { padding: 35, maxZoom: 16, duration: 0 });
+      for (const [key, label] of [
+        ["terrain", "Terrain"],
+        ["normal", "Normal"],
+        ["satellite", "Satellite"],
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "layer-preview " + key;
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(key === "terrain"));
+        button.addEventListener("click", () => {
+          logo.hidden = key !== "terrain";
+          map.setStyle(styles[key], { diff: false });
+          for (const other of switcher.querySelectorAll("button"))
+            other.setAttribute("aria-pressed", String(other === button));
+        });
+        switcher.append(button);
+      }
+      const onPreview = (event: Event) => {
+        if (detail) return;
+        const state = (event as CustomEvent).detail;
+        center = state.center;
+        radius = state.radius;
+        originMarker?.setLngLat(center);
+        const source = map.getSource("search-radius") as
+          import("maplibre-gl").GeoJSONSource | undefined;
+        if (source) void source.setData(circle());
+        if (state.fit) fitSearch();
+      };
+      const onResults = (event: Event) => {
+        if (detail) return;
+        activePopup?.remove();
+        records =
+          (event as CustomEvent).detail.map_results ||
+          (event as CustomEvent).detail.results;
+        markers.forEach((m) => m.remove());
+        markers = [];
+        bounds = new ml.LngLatBounds();
+        features = makeFeatures();
+        const source = map.getSource("walk") as
+          import("maplibre-gl").GeoJSONSource | undefined;
+        if (source)
+          void source.setData({ type: "FeatureCollection", features });
+      };
+      window.addEventListener("search-preview", onPreview);
+      window.addEventListener("search-results", onResults);
       const resize = new ResizeObserver(() => map.resize());
       resize.observe(canvas);
       window.addEventListener("pagehide", (event) => {
         // A cached page resumes without rerunning this module. Preserve its map.
         if (event.persisted) return;
+        window.removeEventListener("search-preview", onPreview);
+        window.removeEventListener("search-results", onResults);
+        window.removeEventListener("search-results", rememberResults);
+        window.removeEventListener("search-preview", rememberPreview);
+        window.removeEventListener("elevation-cursor", onElevation);
+        window.removeEventListener("elevation-cursor", rememberElevation);
+        activePopup?.remove();
+        clearAreaControl();
         resize.disconnect();
         map.remove();
       });

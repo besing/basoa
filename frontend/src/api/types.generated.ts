@@ -26,6 +26,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/locations/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["search_locations"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/locations/{id}/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["retrieve_location"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/locations/reverse/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations["reverse_location"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/origins/": {
     parameters: {
       query?: never;
@@ -74,6 +122,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/outings/{id}/elevation/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["v1_outings_elevation_retrieve"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/outings/{id}/track/": {
     parameters: {
       query?: never;
@@ -114,7 +178,18 @@ export interface components {
       id: number;
       name: string;
       route_code: string;
+      category: string;
+      ascent_m: number | null;
+      descent_m: number | null;
       walking_distance_m: number;
+      /** Format: double */
+      route_distance_m: number | null;
+      route_shape: string;
+      weather_status: string;
+      quality_flags: string[];
+      notices: {
+        [key: string]: unknown;
+      }[];
       /** Format: double */
       origin_distance_m: number | null;
       trailhead: {
@@ -132,9 +207,6 @@ export interface components {
       difficulty: string | null;
       surface: string | null;
       duration: string | null;
-      notices: {
-        [key: string]: unknown;
-      }[];
       source: {
         [key: string]: unknown;
       };
@@ -142,11 +214,49 @@ export interface components {
       osm_url: string;
       gpx_url: string;
     };
+    ElevationPoint: {
+      /** Format: double */
+      distance_m: number;
+      /** Format: double */
+      elevation_m: number;
+      /** Format: double */
+      longitude: number;
+      /** Format: double */
+      latitude: number;
+    };
+    ElevationProfile: {
+      status: components["schemas"]["ElevationProfileStatusEnum"];
+      /** Format: double */
+      distance_m: number;
+      segments: components["schemas"]["ElevationPoint"][][];
+    };
     /**
-     * @description * `geometry` - geometry
+     * @description * `available` - available
+     *     * `unavailable` - unavailable
      * @enum {string}
      */
-    IncludeEnum: "geometry";
+    ElevationProfileStatusEnum: "available" | "unavailable";
+    /**
+     * @description * `geometry` - geometry
+     *     * `map` - map
+     * @enum {string}
+     */
+    IncludeEnum: "geometry" | "map";
+    Location: {
+      id: string;
+      name: string;
+      province: string;
+      community: string;
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+      label: string;
+    };
+    LocationResults: {
+      results: components["schemas"]["Location"][];
+      attribution: string;
+    };
     Origin: {
       name: string;
       /** Format: double */
@@ -158,7 +268,18 @@ export interface components {
       id: number;
       name: string;
       route_code: string;
+      category: string;
+      ascent_m: number | null;
+      descent_m: number | null;
       walking_distance_m: number;
+      /** Format: double */
+      route_distance_m: number | null;
+      route_shape: string;
+      weather_status: string;
+      quality_flags: string[];
+      notices: {
+        [key: string]: unknown;
+      }[];
       /** Format: double */
       origin_distance_m: number | null;
       trailhead: {
@@ -170,11 +291,20 @@ export interface components {
         [key: string]: unknown;
       };
     };
+    ReverseLocation: {
+      /** Format: double */
+      latitude: number;
+      /** Format: double */
+      longitude: number;
+    };
     Search: {
+      location?: string;
+      /** @default false */
+      circular_only: boolean;
       /** Format: double */
-      lat: number;
+      lat?: number;
       /** Format: double */
-      lon: number;
+      lon?: number;
       /** @default 50 */
       radius_km: number;
       /** @default 1 */
@@ -189,14 +319,8 @@ export interface components {
       next_page: number | null;
       previous_page: number | null;
       results: components["schemas"]["Outing"][];
+      map_results?: components["schemas"]["Outing"][];
     };
-    /**
-     * @description * `fresh` - fresh
-     *     * `stale` - stale
-     *     * `unavailable` - unavailable
-     * @enum {string}
-     */
-    StatusEnum: "fresh" | "stale" | "unavailable";
     Track: {
       type: components["schemas"]["TypeEnum"];
       coordinates: unknown[];
@@ -207,11 +331,18 @@ export interface components {
      */
     TypeEnum: "MultiLineString";
     Weather: {
-      status: components["schemas"]["StatusEnum"];
+      status: components["schemas"]["WeatherStatusEnum"];
       forecast: {
         [key: string]: unknown;
       } | null;
     };
+    /**
+     * @description * `fresh` - fresh
+     *     * `stale` - stale
+     *     * `unavailable` - unavailable
+     * @enum {string}
+     */
+    WeatherStatusEnum: "fresh" | "stale" | "unavailable";
   };
   responses: never;
   parameters: never;
@@ -353,6 +484,73 @@ export interface operations {
       };
     };
   };
+  search_locations: {
+    parameters: {
+      query: {
+        q: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LocationResults"];
+        };
+      };
+    };
+  };
+  retrieve_location: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Location"];
+        };
+      };
+    };
+  };
+  reverse_location: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReverseLocation"];
+        "application/x-www-form-urlencoded": components["schemas"]["ReverseLocation"];
+        "multipart/form-data": components["schemas"]["ReverseLocation"];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["Location"];
+        };
+      };
+    };
+  };
   v1_origins_list: {
     parameters: {
       query?: never;
@@ -374,11 +572,16 @@ export interface operations {
   };
   search_outings: {
     parameters: {
-      query: {
-        /** @description * `geometry` - geometry */
-        include?: "geometry";
-        lat: number;
-        lon: number;
+      query?: {
+        circular_only?: boolean;
+        /**
+         * @description * `geometry` - geometry
+         *     * `map` - map
+         */
+        include?: "geometry" | "map";
+        lat?: number;
+        location?: string;
+        lon?: number;
         page?: number;
         radius_km?: number;
       };
@@ -415,6 +618,27 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["Detail"];
+        };
+      };
+    };
+  };
+  v1_outings_elevation_retrieve: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ElevationProfile"];
         };
       };
     };

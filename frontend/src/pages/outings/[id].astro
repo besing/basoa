@@ -1,4 +1,5 @@
 ---
+import RouteShape from "../../components/RouteShape.astro";
 import Base from "../../layouts/Base.astro";
 import { api } from "../../server/django-api";
 let outing: any;
@@ -9,7 +10,7 @@ try {
   );
   if (r.status === 404) {
     Astro.response.status = 404;
-    error = "Hike not found.";
+    error = "Trail not found.";
   } else if (!r.ok) throw Error();
   else outing = await r.json();
 } catch (failure) {
@@ -18,7 +19,7 @@ try {
     failure instanceof Error ? failure.name : "Unknown error",
   );
   Astro.response.status = 503;
-  error = "The hike service is unavailable. Please try again.";
+  error = "The trail service is unavailable. Please try again.";
 }
 const measurement = (value: any, suffix = " m") =>
   value == null ? "Unknown" : String(value) + suffix;
@@ -30,20 +31,25 @@ const measurement = (value: any, suffix = " m") =>
     <>
       <h1>{outing.name}</h1>
       <p>
-        <strong>{outing.route_code}</strong> · {outing.province} ·{" "}
-        {outing.community}
+        <strong>{outing.route_code}</strong> · {outing.province}
       </p>
+      <div class="tags">
+        {outing.quality_flags.map((flag: string) => (
+          <span>{flag}</span>
+        ))}
+      </div>
+      <p>Full source track. Plan access and return separately.</p>
       <dl class="route-facts">
         <div>
           <dt>Walking distance</dt>
           <dd>{(outing.walking_distance_m / 1000).toFixed(2)} km</dd>
         </div>
-        {outing.circular && (
-          <div>
-            <dt>Route type</dt>
-            <dd>Circular</dd>
-          </div>
-        )}
+        <div>
+          <dt>Route type</dt>
+          <dd>
+            <RouteShape shape={outing.route_shape} />
+          </dd>
+        </div>
         <div>
           <dt>Ascent / descent (calculated)</dt>
           <dd>
@@ -100,6 +106,33 @@ const measurement = (value: any, suffix = " m") =>
         <p data-map-status></p>
         <noscript>Enable JavaScript to view the map.</noscript>
       </section>
+      <section
+        data-elevation
+        data-endpoint={"/api/v1/outings/" + outing.id + "/elevation/"}
+      >
+        <h2>Elevation profile</h2>
+        <p data-elevation-status role="status">
+          Loading elevation profile…
+        </p>
+        <div data-elevation-chart></div>
+        <output data-elevation-readout aria-live="off"></output>
+        <input
+          data-elevation-scrubber
+          type="range"
+          min="0"
+          max="1"
+          step="1"
+          value="0"
+          aria-label="Explore elevation profile"
+          hidden
+        />
+        <p class="profile-hint" data-elevation-hint hidden>
+          Move over the chart, touch it, or use the slider to highlight a point
+          on the map. Distance follows recorded sections; gaps are not
+          connected.
+        </p>
+        <noscript>Enable JavaScript to view the elevation profile.</noscript>
+      </section>
       <section data-weather={"/api/v1/outings/" + outing.id + "/weather/"}>
         <h2>Seven-day weather forecast</h2>
         <p data-weather-status role="status">
@@ -133,4 +166,5 @@ const measurement = (value: any, suffix = " m") =>
 <script>
   import "../../scripts/maps";
   import "../../scripts/weather";
+  import "../../scripts/elevation";
 </script>

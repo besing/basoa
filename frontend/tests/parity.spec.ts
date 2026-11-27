@@ -1,12 +1,15 @@
 import { test, expect } from "@playwright/test";
-test("SSR search, paging, detail and GPX", async ({ page, request }) => {
+test("SSR search, infinite scrolling, detail and GPX", async ({
+  page,
+  request,
+}) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Find day hikes" }),
+    page.getByRole("heading", { name: "Find trails" }),
   ).toBeVisible();
   await expect(page.locator(".outings li")).toHaveCount(25);
-  await page.getByRole("link", { name: "Next", exact: true }).click();
-  await expect(page).toHaveURL(/page=2/);
+  await page.locator("[data-load-more]").scrollIntoViewIfNeeded();
+  await expect(page.locator(".outings li")).toHaveCount(50);
   await page.locator(".outings li a").first().click();
   await expect(
     page.getByRole("heading", { name: "Getting there" }),
@@ -38,9 +41,9 @@ test("errors preserve status and an empty search is explicit", async ({
   expect((await request.get("/missing.js")).status()).toBe(404);
   await page.goto("/?origin=Santa+Cru%C3%ADz"); // Unknown preset is validated by the backend.
   await expect(page.getByRole("alert")).toBeVisible();
-  await page.goto("/?origin=Santa+Cruz+de+Tenerife");
+  await page.goto("/?origin=custom&latitude=0&longitude=0&radius=5");
   await expect(
-    page.getByText("No hikes found within this radius."),
+    page.getByText("No trails found within this radius."),
   ).toBeVisible();
 });
 

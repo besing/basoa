@@ -1,158 +1,249 @@
 ---
+import { locationIcon } from "../scripts/route-symbols";
+import RouteShape from "../components/RouteShape.astro";
 import Base from "../layouts/Base.astro";
 import { api } from "../server/django-api";
 const params = Astro.url.searchParams;
-type Origin = import("../api/types.generated").components["schemas"]["Origin"];
-let origins: Origin[] = [];
 let result: any;
 let error = "";
-const origin = params.get("origin") || "Bilbao";
-const radius = params.get("radius") || "50";
+let place: any = {
+  id: "bilbao",
+  label: "Bilbao · Bizkaia",
+  latitude: 43.263,
+  longitude: -2.935,
+};
+let radius = params.get("radius") || "50";
+const circular = params.get("circular_only") === "true";
+let candidates: any[] = [];
+const query = new URLSearchParams({
+  radius_km: radius,
+  page: params.get("page") || "1",
+  circular_only: String(circular),
+});
 try {
-  const response = await api("/api/v1/origins/");
-  if (!response.ok) throw Error("Origin service unavailable");
-  origins = await response.json();
-  const preset = origins.find((p) => p.name === origin);
-  const query = new URLSearchParams({
-    lat:
-      origin === "custom"
-        ? params.get("latitude") || ""
-        : String(preset?.latitude ?? ""),
-    lon:
-      origin === "custom"
-        ? params.get("longitude") || ""
-        : String(preset?.longitude ?? ""),
-    radius_km: radius,
-    page: params.get("page") || "1",
-  });
-  const search = await api("/api/v1/outings/?" + query);
-  if (search.status === 400) {
-    Astro.response.status = 400;
-    error = Object.entries(await search.json())
-      .map(
-        ([field, messages]) =>
-          field +
-          ": " +
-          (Array.isArray(messages) ? messages.join(" ") : String(messages)),
-      )
-      .join(" ");
-  } else if (!search.ok) throw Error("Search service unavailable");
-  else result = await search.json();
+  const source = params.get("origin");
+  if (source === "gps" || source === "custom" || source === "map") {
+    place = {
+      label:
+        source === "map"
+          ? "Map area"
+          : source === "gps"
+            ? "Current location"
+            : "Saved search area",
+      source,
+      latitude: params.get("latitude"),
+      longitude: params.get("longitude"),
+    };
+    query.set("lat", String(place.latitude));
+    query.set("lon", String(place.longitude));
+  } else if (source) {
+    const response = await api("/api/v1/origins/");
+    const preset = (await response.json()).find((p: any) => p.name === source);
+    if (!preset) throw Error("Unknown origin.");
+    place = { ...preset, label: preset.name };
+    query.set("lat", String(place.latitude));
+    query.set("lon", String(place.longitude));
+  } else {
+    const response = await api(
+      "/api/v1/locations/" +
+        encodeURIComponent(params.get("location") || "bilbao") +
+        "/",
+    );
+    if (!response.ok) {
+      Astro.response.status = response.status;
+      throw Error(
+        response.status === 404
+          ? "This saved location no longer exists. Please choose a place from the suggestions."
+          : "The location service is temporarily unavailable. Please try again.",
+      );
+    }
+    place = await response.json();
+    query.set("location", place.id);
+  }
+  if (params.get("q")) {
+    const response = await api(
+      "/api/v1/locations/?q=" + encodeURIComponent(params.get("q")!),
+    );
+    if (!response.ok)
+      throw Error("Location search is temporarily unavailable.");
+    candidates = (await response.json()).results;
+  }
+  const response = await api("/api/v1/outings/?" + query);
+  if (!response.ok) {
+    Astro.response.status = response.status;
+    error = "Could not load trails. Check your search and try again.";
+  } else result = await response.json();
 } catch (failure) {
-  console.error(
-    "Django search request failed",
-    failure instanceof Error ? failure.name : "Unknown error",
-  );
-  Astro.response.status = 503;
-  error = "The hike service is unavailable. Please try again.";
+  if ((Astro.response.status ?? 200) < 400) Astro.response.status = 503;
+  error = failure instanceof Error ? failure.message : "Search unavailable.";
 }
-function pageUrl(page: number) {
+const pageUrl = (page: number) => {
   const url = new URL(Astro.url);
   url.searchParams.set("page", String(page));
   return url.pathname + url.search;
-}
+};
 ---
 
 <Base>
-  <h1>Find day hikes</h1>
-  <form method="get" class="nearby-search">
-    <label>
-      Origin
-      <select name="origin">
-        {origins.map((p) => (
-          <option selected={p.name === origin}>{p.name}</option>
-        ))}
-        <option value="custom" selected={origin === "custom"}>
-          Custom coordinates
-        </option>
-      </select>
-    </label>
-    <label>
-      Straight-line radius (km)
-      <input name="radius" type="number" value={radius} min="1" max="200" />
-    </label>
-    <details open={origin === "custom"}>
-      <summary>Custom coordinates</summary>
-      <label>
-        Latitude
+  <h1>Find trails</h1>
+  <form
+    method="get"
+    class="nearby-search"
+    data-search
+    data-place={JSON.stringify(place)}
+  >
+    <div class="location-field">
+      <label for="location-search">Location</label>
+      <div class="location-input-row">
         <input
-          name="latitude"
-          value={params.get("latitude") || ""}
-          type="number"
-          step="any"
-          min="-90"
-          max="90"
+          id="location-search"
+          name="q"
+          value={params.get("q") || place.label}
+          autocomplete="off"
+          role="combobox"
+          aria-expanded="false"
+          aria-autocomplete="list"
+          aria-controls="location-options"
+          placeholder="Search for a place in Spain"
         />
-      </label>
-      <label>
-        Longitude
-        <input
-          name="longitude"
-          value={params.get("longitude") || ""}
-          type="number"
-          step="any"
-          min="-180"
-          max="180"
+        <button
+          type="button"
+          data-gps
+          class="location-icon-button"
+          aria-label="Use my location"
+          title="Use my location"
+          hidden
+          set:html={locationIcon()}
         />
-      </label>
-    </details>
-    <button class="button">Find hikes</button>
-  </form>
-  {error && (
-    <p role="alert">
-      {error} <a href={Astro.url.pathname + Astro.url.search}>Retry</a>
-    </p>
-  )}
-  {result && (
-    <>
-      <p>{result.count} hikes found.</p>
-      {result.results.length > 0 && (
-        <section
-          data-map
-          data-endpoint={
-            "/api/v1/outings/?" +
-            new URLSearchParams({ ...result.parameters, include: "geometry" })
-          }
-          data-ids={JSON.stringify(result.results.map((x: any) => x.id))}
-        >
-          <label>
-            Map layer{" "}
-            <select data-layer>
-              <option value="terrain">Terrain · Maptoolkit Hiking</option>
-              <option value="normal">Normal</option>
-              <option value="satellite">Satellite</option>
-            </select>
-          </label>
-          <div class="map-canvas"></div>
-          <p data-map-status></p>
-          <noscript>Enable JavaScript to view the map.</noscript>
-        </section>
+      </div>
+      <div id="location-options" role="listbox" hidden></div>
+      <p data-location-status role="status"></p>
+      <small>
+        <a href="https://www.geoapify.com/">Powered by Geoapify</a> · ©
+        OpenStreetMap contributors
+      </small>
+      <input type="hidden" name="location" value={place.id || ""} />
+      {!place.id && (
+        <>
+          <input
+            type="hidden"
+            name="origin"
+            value={params.get("origin") || "gps"}
+          />
+          <input type="hidden" name="latitude" value={place.latitude} />
+          <input type="hidden" name="longitude" value={place.longitude} />
+        </>
       )}
-      <ul class="outings">
-        {result.results.map((x: any) => (
+    </div>
+    <label for="radius">
+      Radius:{" "}
+      <output id="radius-value" for="radius">
+        {radius} km
+      </output>
+    </label>
+    <input
+      id="radius"
+      name="radius"
+      type="range"
+      min="5"
+      max="200"
+      step="1"
+      value={radius}
+    />
+    <label>
+      <input
+        name="circular_only"
+        type="checkbox"
+        value="true"
+        checked={circular}
+      />{" "}
+      Only circular routes
+    </label>
+    <button class="button">Update results</button>
+  </form>
+  {params.get("q") && (
+    <section aria-label="Choose a location">
+      <p>Select a matching location:</p>
+      <ul>
+        {candidates.map((p: any) => (
           <li>
-            <a href={"/outings/" + x.id + "/"}>{x.name}</a>
-            <p>
-              {x.route_code} · {(x.walking_distance_m / 1000).toFixed(2)} km
-              walking · {(x.origin_distance_m / 1000).toFixed(1)} km from
-              origin, straight line
-            </p>
+            <a
+              href={
+                "/?" +
+                new URLSearchParams({
+                  location: p.id,
+                  radius,
+                  circular_only: String(circular),
+                })
+              }
+            >
+              {p.label}
+            </a>
           </li>
         ))}
       </ul>
-      {!result.results.length && <p>No hikes found within this radius.</p>}
-      <nav aria-label="Result pages">
-        {result.previous_page && (
-          <a href={pageUrl(result.previous_page)}>Previous</a>
-        )}{" "}
-        <span>
-          Page {result.page} of {result.pages}
-        </span>{" "}
-        {result.next_page && <a href={pageUrl(result.next_page)}>Next</a>}
-      </nav>
-    </>
+      {!candidates.length && <p>No matching places found.</p>}
+    </section>
   )}
+  <p data-search-status role={error ? "alert" : "status"}>
+    {error}
+  </p>
+  <section
+    data-map
+    data-center={JSON.stringify([
+      Number(place.longitude),
+      Number(place.latitude),
+    ])}
+    data-radius={radius}
+    data-endpoint={"/api/v1/outings/?" + query + "&include=map"}
+  >
+    <div class="map-canvas"></div>
+    <p data-map-status></p>
+    <noscript>Enable JavaScript to view the map.</noscript>
+  </section>
+  <div
+    data-results
+    data-next-page={result?.next_page || ""}
+    data-query={query.toString()}
+  >
+    {result && (
+      <>
+        <p data-result-count>{result.count} trails found.</p>
+        <ul class="outings">
+          {result.results.map((x: any) => (
+            <li>
+              <a href={"/outings/" + x.id + "/"}>{x.name}</a>
+              <p>
+                {x.route_code} · {(x.walking_distance_m / 1000).toFixed(2)} km
+                full route · {(x.route_distance_m / 1000).toFixed(1)} km away
+              </p>
+              <div class="tags">
+                <RouteShape shape={x.route_shape} />
+                {x.quality_flags.map((flag: string) => (
+                  <span>{flag}</span>
+                ))}
+                {x.notices.length > 0 && <strong>Access restriction</strong>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        {!result.results.length && <p>No trails found within this radius.</p>}
+        <div data-load-more hidden={!result.next_page}>
+          <p data-more-status role="status"></p>
+          <button type="button" data-load-more-button>
+            Load more
+          </button>
+          <noscript>
+            <a href={pageUrl(result.next_page || result.page)}>
+              Load next 25 routes
+            </a>
+          </noscript>
+        </div>
+      </>
+    )}
+  </div>
 </Base>
 <script>
   import "../scripts/maps";
+  import "../scripts/search";
 </script>

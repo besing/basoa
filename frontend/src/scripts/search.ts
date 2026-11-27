@@ -1,0 +1,451 @@
+import { createShapeBadge } from "./route-symbols";
+const form = document.querySelector<HTMLFormElement>("[data-search]");
+if (form) {
+  const input = form.querySelector<HTMLInputElement>("#location-search")!;
+  const radius = form.querySelector<HTMLInputElement>("#radius")!;
+  const output = form.querySelector<HTMLOutputElement>("output")!;
+  const circular = form.querySelector<HTMLInputElement>(
+    '[name="circular_only"]',
+  )!;
+  const list = form.querySelector<HTMLElement>("[role=listbox]")!;
+  const locationStatus = form.querySelector<HTMLElement>(
+    "[data-location-status]",
+  )!;
+  const status = document.querySelector<HTMLElement>("[data-search-status]")!;
+  const gps = form.querySelector<HTMLButtonElement>("[data-gps]")!;
+  let place = JSON.parse(form.dataset.place!);
+  let confirmed = true;
+  let options: any[] = [];
+  let active = -1;
+  let suggestionVersion = 0;
+  let originVersion = 0;
+  let version = 0;
+  let timer: ReturnType<typeof setTimeout>;
+  let suggestTimer: ReturnType<typeof setTimeout>;
+  let controller: AbortController | undefined;
+  let dragging = false;
+  let composing = false;
+  gps.hidden = false;
+  const close = () => {
+    list.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    active = -1;
+  };
+  const preview = (fit = false) =>
+    window.dispatchEvent(
+      new CustomEvent("search-preview", {
+        detail: {
+          center: [Number(place.longitude), Number(place.latitude)],
+          radius: Number(radius.value),
+          fit,
+        },
+      }),
+    );
+  function url(page = 1) {
+    const params = new URLSearchParams({
+      radius: radius.value,
+      circular_only: String(circular.checked),
+      page: String(page),
+    });
+    if (place.id) params.set("location", place.id);
+    else {
+      params.set("origin", place.source || "gps");
+      params.set("latitude", String(place.latitude));
+      params.set("longitude", String(place.longitude));
+    }
+    return "/?" + params;
+  }
+  const resultsRoot = document.querySelector<HTMLElement>("[data-results]")!;
+  let nextPage: number | null = Number(resultsRoot.dataset.nextPage) || null;
+  let listQuery = new URLSearchParams(resultsRoot.dataset.query);
+  let moreController: AbortController | undefined;
+  let loadingMore = false;
+  let listGeneration = 0;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) void loadMore();
+    },
+    { rootMargin: "200px" },
+  );
+  function appendRoutes(ul: HTMLUListElement, records: any[]) {
+    for (const x of records) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `/outings/${x.id}/`;
+      a.textContent = x.name;
+      const p = document.createElement("p");
+      p.textContent = `${x.route_code} · ${(x.walking_distance_m / 1000).toFixed(2)} km full route · ${(x.route_distance_m / 1000).toFixed(1)} km away`;
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      tags.append(createShapeBadge(x.route_shape));
+      for (const label of [
+        ...x.quality_flags,
+        ...(x.notices.length ? ["Access restriction"] : []),
+      ]) {
+        const tag = document.createElement("span");
+        tag.textContent = label;
+        tags.append(tag);
+      }
+      li.append(a, p, tags);
+      ul.append(li);
+    }
+  }
+  function setupMore() {
+    observer.disconnect();
+    resultsRoot.querySelector("[data-load-more]")?.remove();
+    if (!nextPage) return;
+    const footer = document.createElement("div");
+    footer.dataset.loadMore = "";
+    const message = document.createElement("p");
+    message.dataset.moreStatus = "";
+    message.setAttribute("role", "status");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.loadMoreButton = "";
+    button.textContent = "Load more";
+    button.onclick = () => void loadMore();
+    footer.append(message, button);
+    resultsRoot.append(footer);
+    observer.observe(footer);
+  }
+  async function loadMore() {
+    if (!nextPage || loadingMore || !confirmed) return;
+    loadingMore = true;
+    const generation = listGeneration;
+    const footer = resultsRoot.querySelector<HTMLElement>("[data-load-more]");
+    const message = footer?.querySelector<HTMLElement>("[data-more-status]");
+    const button = footer?.querySelector<HTMLButtonElement>("button");
+    if (message) message.textContent = "Loading more routes…";
+    if (button) button.disabled = true;
+    moreController = new AbortController();
+    const query = new URLSearchParams(listQuery);
+    query.set("page", String(nextPage));
+    query.delete("include");
+    try {
+      const response = await fetch("/api/v1/outings/?" + query, {
+        signal: moreController.signal,
+      });
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (generation !== listGeneration) return;
+      const ul = resultsRoot.querySelector<HTMLUListElement>(".outings")!;
+      appendRoutes(ul, data.results);
+      nextPage = data.next_page;
+      resultsRoot.querySelector("[data-result-count]")!.textContent =
+        `${data.count} trails found.`;
+      setupMore();
+    } catch (error) {
+      if (
+        generation !== listGeneration ||
+        (error instanceof DOMException && error.name === "AbortError")
+      )
+        return;
+      observer.disconnect();
+      if (message)
+        message.textContent = "Could not load more routes. Please retry.";
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Retry";
+      }
+    } finally {
+      if (generation === listGeneration) loadingMore = false;
+    }
+  }
+  setupMore();
+  async function search(page = 1, push = true) {
+    clearTimeout(timer);
+    if (!confirmed) {
+      locationStatus.textContent =
+        "Select a location from the suggestions first.";
+      return;
+    }
+    observer.disconnect();
+    moreController?.abort();
+    listGeneration++;
+    loadingMore = false;
+    const request = ++version;
+    controller?.abort();
+    controller = new AbortController();
+    status.textContent = "Updating trails… Previous results remain visible.";
+    const target = url(page);
+    const query = new URLSearchParams({
+      radius_km: radius.value,
+      circular_only: String(circular.checked),
+      page: String(page),
+      include: "map",
+    });
+    if (place.id) query.set("location", place.id);
+    else {
+      query.set("lat", String(place.latitude));
+      query.set("lon", String(place.longitude));
+    }
+    try {
+      const response = await fetch("/api/v1/outings/?" + query, {
+        signal: controller.signal,
+      });
+      if (!response.ok) throw Error("Search unavailable");
+      const data = await response.json();
+      if (request !== version) return;
+      const root = document.querySelector<HTMLElement>("[data-results]")!;
+      root.replaceChildren();
+      const count = document.createElement("p");
+      count.dataset.resultCount = "";
+      count.textContent = `${data.count} trails found.`;
+      root.append(count);
+      const ul = document.createElement("ul");
+      ul.className = "outings";
+      appendRoutes(ul, data.results);
+      root.append(ul);
+      if (!data.results.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "No trails found within this radius.";
+        root.append(empty);
+      }
+      listQuery = new URLSearchParams(query);
+      listQuery.delete("include");
+      listQuery.delete("page");
+      nextPage = data.next_page;
+      setupMore();
+      window.dispatchEvent(new CustomEvent("search-results", { detail: data }));
+      if (push && location.pathname + location.search !== target)
+        history.pushState(null, "", target);
+      status.textContent = "";
+    } catch (error) {
+      if (
+        request !== version ||
+        (error instanceof DOMException && error.name === "AbortError")
+      )
+        return;
+      status.textContent = `Could not update trails for ${place.label}, ${radius.value} km. Previous results are shown. `;
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = () => void search(page);
+      status.append(retry);
+    }
+  }
+  function choose(p: any) {
+    originVersion++;
+    suggestionVersion++;
+    place = p;
+    confirmed = true;
+    input.value = p.label;
+    close();
+    locationStatus.textContent = "";
+    preview(true);
+    void search();
+  }
+  window.addEventListener("search-map-area", (event: Event) => {
+    const area = (event as CustomEvent).detail;
+    originVersion++;
+    suggestionVersion++;
+    clearTimeout(suggestTimer);
+    invalidate();
+    place = {
+      source: "map",
+      label: "Map area",
+      longitude: area.center[0],
+      latitude: area.center[1],
+    };
+    confirmed = true;
+    input.value = place.label;
+    radius.value = String(area.radius);
+    output.value = `${radius.value} km`;
+    close();
+    locationStatus.textContent = "";
+    preview(false);
+    void search();
+  });
+  function drawOptions() {
+    list.replaceChildren();
+    options.forEach((p, i) => {
+      const option = document.createElement("div");
+      option.id = `location-option-${i}`;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(i === active));
+      option.textContent = p.label;
+      option.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        choose(p);
+      });
+      list.append(option);
+    });
+    list.hidden = !options.length;
+    input.setAttribute("aria-expanded", String(!!options.length));
+    if (active >= 0)
+      input.setAttribute("aria-activedescendant", `location-option-${active}`);
+  }
+  input.addEventListener("input", () => {
+    confirmed = false;
+    originVersion++;
+    const current = ++suggestionVersion;
+    clearTimeout(suggestTimer);
+    close();
+    locationStatus.textContent = `Current results: ${place.label}. Select a suggestion to change location.`;
+    const q = input.value.trim();
+    if (q.length < 2 || composing) return;
+    suggestTimer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          "/api/v1/locations/?q=" + encodeURIComponent(q),
+        );
+        if (!response.ok) throw Error();
+        const data = await response.json();
+        if (current !== suggestionVersion) return;
+        options = data.results;
+        drawOptions();
+        locationStatus.textContent = options.length
+          ? `${options.length} places found.`
+          : "No matching places found.";
+      } catch {
+        if (current === suggestionVersion)
+          locationStatus.textContent =
+            "Location search unavailable. Try again.";
+      }
+    }, 300);
+  });
+  input.addEventListener("compositionstart", () => {
+    composing = true;
+  });
+  input.addEventListener("compositionend", () => {
+    composing = false;
+    input.dispatchEvent(new Event("input"));
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      close();
+      return;
+    }
+    if (!list.hidden && ["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) {
+      e.preventDefault();
+      if (e.key === "Enter") {
+        if (active >= 0) choose(options[active]);
+      } else {
+        active =
+          (active + (e.key === "ArrowDown" ? 1 : -1) + options.length) %
+          options.length;
+        drawOptions();
+      }
+    }
+  });
+  input.addEventListener("blur", () => close());
+  function invalidate() {
+    version++;
+    controller?.abort();
+    clearTimeout(timer);
+    observer.disconnect();
+    moreController?.abort();
+    listGeneration++;
+    loadingMore = false;
+  }
+  radius.addEventListener("pointerdown", () => {
+    dragging = true;
+    invalidate();
+  });
+  radius.addEventListener("input", () => {
+    invalidate();
+    output.value = radius.value + " km";
+    preview();
+    status.textContent = "Radius preview — previous results shown.";
+    if (!dragging)
+      timer = setTimeout(() => {
+        preview(true);
+        void search();
+      }, 350);
+  });
+  radius.addEventListener("keydown", (event) => {
+    if (
+      [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End",
+        "PageUp",
+        "PageDown",
+      ].includes(event.key)
+    ) {
+      dragging = true;
+      invalidate();
+    }
+  });
+  radius.addEventListener("keyup", () => finish());
+  const finish = () => {
+    if (!dragging) return;
+    dragging = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      preview(true);
+      void search();
+    }, 350);
+  };
+  window.addEventListener("pointerup", finish);
+  window.addEventListener("pointercancel", finish);
+  radius.addEventListener("blur", finish);
+  circular.addEventListener("change", () => void search());
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    void search();
+  });
+  gps.addEventListener("click", async () => {
+    if (!navigator.geolocation) {
+      locationStatus.textContent =
+        "Geolocation is unavailable in this browser.";
+      return;
+    }
+    const current = ++originVersion;
+    gps.disabled = true;
+    locationStatus.textContent = "Finding your location…";
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        try {
+          await fetch("/api/v1/locations/?q=");
+          const csrf =
+            document.cookie
+              .split("; ")
+              .find((c) => c.startsWith("csrftoken="))
+              ?.split("=")[1] || "";
+          const response = await fetch("/api/v1/locations/reverse/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": csrf,
+            },
+            body: JSON.stringify({
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+            }),
+          });
+          const data = await response.json();
+          if (!response.ok) throw Error(data.detail);
+          if (current !== originVersion) return;
+          delete data.id;
+          choose(data);
+          if (position.coords.accuracy > 1000)
+            locationStatus.textContent =
+              "Approximate location; accuracy exceeds 1 km.";
+        } catch (error) {
+          if (current === originVersion)
+            locationStatus.textContent =
+              error instanceof Error ? error.message : "Location unavailable.";
+        } finally {
+          gps.disabled = false;
+        }
+      },
+      (error) => {
+        gps.disabled = false;
+        if (current === originVersion)
+          locationStatus.textContent =
+            error.code === 1
+              ? "Location permission denied. Search for a place instead."
+              : "Could not obtain your location. Try again.";
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
+    );
+  });
+  window.addEventListener("popstate", () => {
+    location.reload();
+  });
+}
+export {};

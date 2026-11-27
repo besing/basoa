@@ -1,0 +1,12 @@
+---
+import { shapeIcon, shapeLabel } from "../scripts/route-symbols";
+const { shape } = Astro.props;
+---
+
+<span
+  class="route-shape-icon"
+  role="img"
+  aria-label={shapeLabel(shape)}
+  title={shapeLabel(shape)}
+  set:html={shapeIcon(shape)}
+/>
