@@ -85,7 +85,28 @@ const pageUrl = (page: number) => {
 ---
 
 <Base>
-  <h1>Find trails</h1>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <h1 id="home-title">
+        A little closer
+        <br />
+        to outside.
+      </h1>
+      <p>Find a walk worth your weekend.</p>
+      <span class="hero-rule" aria-hidden="true"></span>
+    </div>
+    <figure class="botanical-hero">
+      <img
+        src="/images/botanical-fieldnotes.png"
+        alt=""
+        width="600"
+        height="800"
+        fetchpriority="high"
+      />
+      <figcaption>Oak, fern &amp; open air</figcaption>
+    </figure>
+  </section>
+  <h2 class="search-heading">Find trails</h2>
   <form
     method="get"
     class="nearby-search"
@@ -135,22 +156,24 @@ const pageUrl = (page: number) => {
         </>
       )}
     </div>
-    <label for="radius">
-      Radius:{" "}
-      <output id="radius-value" for="radius">
-        {radius} km
-      </output>
-    </label>
-    <input
-      id="radius"
-      name="radius"
-      type="range"
-      min="5"
-      max="200"
-      step="1"
-      value={radius}
-    />
-    <label>
+    <div class="radius-field">
+      <label for="radius">
+        Radius:{" "}
+        <output id="radius-value" for="radius">
+          {radius} km
+        </output>
+      </label>
+      <input
+        id="radius"
+        name="radius"
+        type="range"
+        min="5"
+        max="200"
+        step="1"
+        value={radius}
+      />
+    </div>
+    <label class="circular-field">
       <input
         name="circular_only"
         type="checkbox"
@@ -201,47 +224,53 @@ const pageUrl = (page: number) => {
     <p data-map-status></p>
     <noscript>Enable JavaScript to view the map.</noscript>
   </section>
-  <div
-    data-results
-    data-next-page={result?.next_page || ""}
-    data-query={query.toString()}
-  >
-    {result && (
-      <>
-        <p data-result-count>{result.count} trails found.</p>
-        <ul class="outings">
-          {result.results.map((x: any) => (
-            <li>
-              <a href={"/outings/" + x.id + "/"}>{x.name}</a>
-              <p>
-                {x.route_code} · {(x.walking_distance_m / 1000).toFixed(2)} km
-                full route · {(x.route_distance_m / 1000).toFixed(1)} km away
-              </p>
-              <div class="tags">
-                <RouteShape shape={x.route_shape} />
-                {x.quality_flags.map((flag: string) => (
-                  <span>{flag}</span>
-                ))}
-                {x.notices.length > 0 && <strong>Access restriction</strong>}
-              </div>
-            </li>
-          ))}
-        </ul>
-        {!result.results.length && <p>No trails found within this radius.</p>}
-        <div data-load-more hidden={!result.next_page}>
-          <p data-more-status role="status"></p>
-          <button type="button" data-load-more-button>
-            Load more
-          </button>
-          <noscript>
-            <a href={pageUrl(result.next_page || result.page)}>
-              Load next 25 routes
-            </a>
-          </noscript>
-        </div>
-      </>
-    )}
-  </div>
+  <section class="trail-results" aria-labelledby="trails-title">
+    <div class="section-heading">
+      <h2 id="trails-title">Find your next trail</h2>
+      <p>Near, far, and a little off the beaten path.</p>
+    </div>
+    <div
+      data-results
+      data-next-page={result?.next_page || ""}
+      data-query={query.toString()}
+    >
+      {result && (
+        <>
+          <p data-result-count>{result.count} trails found.</p>
+          <ul class="outings">
+            {result.results.map((x: any) => (
+              <li>
+                <a href={"/outings/" + x.id + "/"}>{x.name}</a>
+                <p>
+                  {x.route_code} · {(x.walking_distance_m / 1000).toFixed(2)} km
+                  full route · {(x.route_distance_m / 1000).toFixed(1)} km away
+                </p>
+                <div class="tags">
+                  <RouteShape shape={x.route_shape} />
+                  {x.quality_flags.map((flag: string) => (
+                    <span>{flag}</span>
+                  ))}
+                  {x.notices.length > 0 && <strong>Access restriction</strong>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {!result.results.length && <p>No trails found within this radius.</p>}
+          <div data-load-more hidden={!result.next_page}>
+            <p data-more-status role="status"></p>
+            <button type="button" data-load-more-button>
+              Load more
+            </button>
+            <noscript>
+              <a href={pageUrl(result.next_page || result.page)}>
+                Load next 25 routes
+              </a>
+            </noscript>
+          </div>
+        </>
+      )}
+    </div>
+  </section>
 </Base>
 <script>
   import "../scripts/maps";

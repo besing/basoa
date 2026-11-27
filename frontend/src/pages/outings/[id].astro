@@ -29,7 +29,23 @@ const measurement = (value: any, suffix = " m") =>
   {error && <p role="alert">{error}</p>}
   {outing && (
     <>
-      <h1>{outing.name}</h1>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Trails</a>
+        <span aria-hidden="true">/</span>
+        <span>{outing.province}</span>
+      </nav>
+      <div class="detail-heading">
+        <div>
+          <h1>{outing.name}</h1>
+        </div>
+        <img
+          src="/images/botanical-fieldnotes.png"
+          alt=""
+          width="120"
+          height="160"
+          class="detail-botanical"
+        />
+      </div>
       <p>
         <strong>{outing.route_code}</strong> · {outing.province}
       </p>
@@ -144,22 +160,26 @@ const measurement = (value: any, suffix = " m") =>
         </button>
         <noscript>Enable JavaScript to load forecasts.</noscript>
       </section>
-      <h2>Getting there</h2>
-      <p>
-        Trailhead {outing.trailhead.latitude.toFixed(5)},{" "}
-        {outing.trailhead.longitude.toFixed(5)}
-      </p>
-      <p>
-        <a href={outing.maps_url}>
-          Google Maps driving directions to trailhead
-        </a>{" "}
-        <a href={outing.osm_url}>(OSM)</a>
-      </p>
-      <h2>Trail sources</h2>
-      <p>
-        {outing.source.id} · {outing.source.edited_on}
-      </p>
-      <a href={outing.source.url}>{outing.source.attribution}</a>
+      <section class="getting-there">
+        <h2>Getting there</h2>
+        <p>
+          Trailhead {outing.trailhead.latitude.toFixed(5)},{" "}
+          {outing.trailhead.longitude.toFixed(5)}
+        </p>
+        <p>
+          <a href={outing.maps_url}>
+            Google Maps driving directions to trailhead
+          </a>{" "}
+          <a href={outing.osm_url}>(OSM)</a>
+        </p>
+      </section>
+      <section class="trail-sources">
+        <h2>Trail sources</h2>
+        <p>
+          {outing.source.id} · {outing.source.edited_on}
+        </p>
+        <a href={outing.source.url}>{outing.source.attribution}</a>
+      </section>
     </>
   )}
 </Base>
