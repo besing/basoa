@@ -36,6 +36,8 @@ services:
         value: "5432"
       - key: PGSSLMODE
         value: require
+      - key: GEOAPIFY_API_KEY
+        sync: false
       - key: OPEN_METEO_ENABLED
         value: "1"
 

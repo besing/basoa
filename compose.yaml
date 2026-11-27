@@ -12,6 +12,7 @@ x-django: &django
     PGUSER: weekend_hikes
     # Local-only credentials; hosted credentials are configured on Render/Neon.
     PGPASSWORD: local-development-only
+    GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-}
     OPEN_METEO_ENABLED: "1"
   volumes:
     - ./trails:/app/trails
@@ -38,7 +39,7 @@ services:
 
   migrate:
     <<: *django
-    command: ["python", "manage.py", "migrate", "--noinput"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py sync_catalogue_outings"]
     depends_on:
       db:
         condition: service_healthy
