@@ -1,3 +1,8 @@
+import {
+  fillRoutePreviews,
+  rememberRouteGeometries,
+  metricIcon,
+} from "./trail-previews";
 import { createShapeBadge } from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
@@ -71,11 +76,39 @@ if (form) {
   function appendRoutes(ul: HTMLUListElement, records: any[]) {
     for (const x of records) {
       const li = document.createElement("li");
+      const preview = document.createElement("div");
+      preview.className = "trail-preview";
+      preview.dataset.routePreview = String(x.id);
+      preview.setAttribute("aria-hidden", "true");
+      preview.append(createShapeBadge(x.route_shape));
+      const metrics = document.createElement("div");
+      metrics.className = "trail-metrics";
+      for (const [kind, label, value] of [
+        [
+          "distance",
+          "Walking distance",
+          `${(x.walking_distance_m / 1000).toFixed(2)} km`,
+        ],
+        [
+          "ascent",
+          "Ascent",
+          x.ascent_m == null ? "Unknown" : `${x.ascent_m} m`,
+        ],
+      ] as const) {
+        const item = document.createElement("span");
+        item.innerHTML = metricIcon(kind);
+        const accessibleLabel = document.createElement("span");
+        accessibleLabel.className = "sr-only";
+        accessibleLabel.textContent = label + ": ";
+        item.append(accessibleLabel, document.createTextNode(value));
+        metrics.append(item);
+      }
       const a = document.createElement("a");
       a.href = `/outings/${x.id}/`;
       a.textContent = x.name;
       const p = document.createElement("p");
-      p.textContent = `${x.route_code} · ${(x.walking_distance_m / 1000).toFixed(2)} km full route · ${(x.route_distance_m / 1000).toFixed(1)} km away`;
+      p.className = "trail-meta";
+      p.textContent = `${x.route_code} · Full route · ${(x.route_distance_m / 1000).toFixed(1)} km away`;
       const tags = document.createElement("div");
       tags.className = "tags";
       tags.append(createShapeBadge(x.route_shape));
@@ -87,9 +120,10 @@ if (form) {
         tag.textContent = label;
         tags.append(tag);
       }
-      li.append(a, p, tags);
+      li.append(preview, a, metrics, p, tags);
       ul.append(li);
     }
+    fillRoutePreviews(ul);
   }
   function setupMore() {
     observer.disconnect();
@@ -193,6 +227,7 @@ if (form) {
       count.dataset.resultCount = "";
       count.textContent = `${data.count} trails found.`;
       root.append(count);
+      rememberRouteGeometries(data.map_results || data.results);
       const ul = document.createElement("ul");
       ul.className = "outings";
       appendRoutes(ul, data.results);

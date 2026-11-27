@@ -1,3 +1,4 @@
+import { rememberRouteGeometries } from "./trail-previews";
 import { createShapeBadge, routeColor, routeColors } from "./route-symbols";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -55,6 +56,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         JSON.stringify(records.map((x: any) => x.id)) !== section.dataset.ids
       )
         throw Error("Results changed. Reload this page to update the map.");
+      if (!detail) rememberRouteGeometries(records);
       const ml = await import("maplibre-gl");
       ml.setWorkerUrl(workerUrl);
       const raster = (url: string, attribution: string) => ({

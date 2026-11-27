@@ -1,5 +1,6 @@
 ---
 import { locationIcon } from "../scripts/route-symbols";
+import TrailMetrics from "../components/TrailMetrics.astro";
 import RouteShape from "../components/RouteShape.astro";
 import Base from "../layouts/Base.astro";
 import { api } from "../server/django-api";
@@ -240,10 +241,21 @@ const pageUrl = (page: number) => {
           <ul class="outings">
             {result.results.map((x: any) => (
               <li>
+                <div
+                  class="trail-preview"
+                  data-route-preview={x.id}
+                  aria-hidden="true"
+                >
+                  <RouteShape shape={x.route_shape} />
+                </div>
                 <a href={"/outings/" + x.id + "/"}>{x.name}</a>
-                <p>
-                  {x.route_code} · {(x.walking_distance_m / 1000).toFixed(2)} km
-                  full route · {(x.route_distance_m / 1000).toFixed(1)} km away
+                <TrailMetrics
+                  distance={x.walking_distance_m}
+                  ascent={x.ascent_m}
+                />
+                <p class="trail-meta">
+                  {x.route_code} · Full route ·{" "}
+                  {(x.route_distance_m / 1000).toFixed(1)} km away
                 </p>
                 <div class="tags">
                   <RouteShape shape={x.route_shape} />

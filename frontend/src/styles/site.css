@@ -862,3 +862,86 @@ nav[aria-label="Result pages"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Small route sketches share the overview map's geometry, not a map instance. */
+.outings li {
+  padding-left: 160px;
+  min-height: 150px;
+}
+.trail-preview {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 136px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  color: var(--forest);
+}
+.trail-preview > svg {
+  width: 120px;
+  height: 80px;
+}
+.trail-preview > .route-shape-icon {
+  opacity: 0.35;
+}
+.trail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.trail-metrics > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.trail-metrics svg {
+  flex: none;
+  color: var(--olive);
+}
+.outings li .trail-meta {
+  font-size: 0.8rem;
+  color: var(--olive);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .outings li {
+    padding-left: 88px;
+    padding-right: 20px;
+  }
+  .trail-preview {
+    width: 72px;
+    height: 70px;
+    top: 20px;
+  }
+  .trail-preview > svg {
+    width: 66px;
+    height: 60px;
+  }
+  .trail-metrics {
+    gap: 6px 14px;
+    font-size: 0.85rem;
+  }
+  .trail-metrics > span {
+    gap: 5px;
+  }
+  .outings li::after {
+    right: 0;
+    font-size: 1.1rem;
+  }
+}
