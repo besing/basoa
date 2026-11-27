@@ -1,0 +1,68 @@
+from io import StringIO
+from unittest.mock import patch
+from django.test import TestCase
+from django.contrib.gis.geos import LineString, MultiLineString, MultiPolygon, Polygon, Point
+from django.core.management import call_command
+from .models import Trail, Outing, Province
+
+
+class CatalogueSearchTests(TestCase):
+    def trail(self, name, lines, **extra):
+        return Trail.objects.create(source_id=name, name=name, category='GR', geometry=MultiLineString(*[LineString(line) for line in lines], srid=4326), source_url='https://example.com/', **extra)
+
+    def sync(self):
+        call_command('sync_catalogue_outings', stdout=StringIO())
+
+    def test_full_geometry_crosses_circle_without_any_vertex_inside(self):
+        track = self.trail('crossing', [[(-3,43),(-1,43)]], published_length_m=300000)
+        outside = self.trail('outside', [[(-3,44),(-1,44)]])
+        self.sync()
+        data = self.client.get('/api/v1/outings/', {'lat':43,'lon':-2,'radius_km':5}).json()
+        self.assertEqual([r['name'] for r in data['results']], ['crossing'])
+        row = data['results'][0]
+        self.assertLess(row['route_distance_m'], 1000)
+        self.assertGreater(row['origin_distance_m'],5000)
+        self.assertIn('Elevation unavailable',row['quality_flags'])
+        original = list(Outing.objects.values_list('id',flat=True));self.sync()
+        self.assertEqual(list(Outing.objects.values_list('id',flat=True)),original)
+        self.assertEqual(Outing.objects.count(),2)
+
+    def test_multipart_does_not_join_gaps_and_circular_filter_is_optional(self):
+        self.trail('gap',[[(-3,43),(-2.5,43)],[(-1.5,43),(-1,43)]])
+        self.trail('one-section-near',[[(-2,43),(-1.99,43)],[(-1,44),(-.99,44)]])
+        self.trail('circle',[[(-2,43),(-1.99,43),(-2,43)]])
+        self.sync()
+        params={'lat':43,'lon':-2,'radius_km':5}
+        self.assertEqual(self.client.get('/api/v1/outings/',params).json()['count'],2)
+        rows=self.client.get('/api/v1/outings/',{**params,'circular_only':'true'}).json()['results']
+        self.assertEqual([r['name'] for r in rows],['circle'])
+
+    def test_location_normalization_and_gps_preserve_measured_origin(self):
+        Province.objects.create(code='48',name='Bizkaia',community_code='16',community='País Vasco',boundary=MultiPolygon(Polygon(((-4,42),(-1,42),(-1,45),(-4,45),(-4,42))),srid=4326))
+        result={'place_id':'example', 'city':'Bilbao','country_code':'es','lat':43.263,'lon':-2.935}
+        with patch('trails.api.locations.provider',return_value=[result]):
+            data=self.client.get('/api/v1/locations/',{'q':'bil'}).json()
+            self.assertEqual(len(data['results']),1)
+            self.assertEqual(data['results'][0]['label'], 'Bilbao · Bizkaia')
+            response=self.client.post('/api/v1/locations/reverse/',data={'latitude':43.25,'longitude':-2.94},content_type='application/json')
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.json()['latitude'],43.25)
+            self.assertEqual(response.json()['longitude'],-2.94)
+        from django.test import Client
+        self.assertEqual(Client(enforce_csrf_checks=True).post('/api/v1/locations/reverse/',data={'latitude':43.25,'longitude':-2.94},content_type='application/json').status_code,403)
+        self.assertEqual(self.client.post('/api/v1/locations/reverse/',data={'latitude':0,'longitude':0},content_type='application/json').status_code,400)
+
+    def test_map_includes_all_matches_while_list_stays_paginated(self):
+        for i in range(30):
+            self.trail(f'route-{i}', [[(-2,43),(-1.99,43)]])
+        self.sync()
+        query={'lat':43,'lon':-2,'radius_km':5,'include':'map'}
+        data=self.client.get('/api/v1/outings/',query).json()
+        self.assertEqual(data['count'],30)
+        self.assertEqual(len(data['results']),25)
+        self.assertEqual(len(data['map_results']),30)
+        self.assertNotIn('geometry',data['results'][0])
+        self.assertTrue(all(row['geometry']['type']=='MultiLineString' for row in data['map_results']))
+        next_page=self.client.get('/api/v1/outings/',{**query,'page':2}).json()
+        self.assertEqual(len(next_page['results']),5)
+        self.assertEqual([r['id'] for r in next_page['map_results']],[r['id'] for r in data['map_results']])

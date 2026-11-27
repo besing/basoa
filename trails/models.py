@@ -32,6 +32,12 @@ class Trail(models.Model):
 
 
 class Outing(models.Model):
+    route_shape = models.CharField(max_length=12, default="unknown")
+    quality_flags = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["trail"], name="one_outing_per_trail")]
+
     trail = models.ForeignKey(Trail, on_delete=models.PROTECT, related_name="outings")
     name = models.CharField(max_length=300)
     geometry = models.MultiLineStringField(srid=4326)
@@ -89,3 +95,15 @@ class ForecastSnapshot(models.Model):
     forecasts = models.JSONField(default=list)
     fetched_at = models.DateTimeField(null=True)
     attempted_at = models.DateTimeField()
+
+
+class Location(models.Model):
+    id = models.CharField(primary_key=True, max_length=100)
+    name = models.CharField(max_length=300)
+    province = models.ForeignKey(Province, on_delete=models.PROTECT)
+    point = models.PointField(srid=4326)
+
+
+class GeocodeBudget(models.Model):
+    key = models.CharField(max_length=40, primary_key=True)
+    counters = models.JSONField(default=dict)

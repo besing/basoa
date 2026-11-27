@@ -26,4 +26,4 @@ class Command(BaseCommand):
                 str(DATA_DIRECTORY / "ign-provinces.geojson.gz"),
                 stdout=self.stdout,
             )
-            call_command("add_bilbao_loops", "--nationwide", stdout=self.stdout)
+            call_command("sync_catalogue_outings", stdout=self.stdout)

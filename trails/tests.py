@@ -154,7 +154,7 @@ class OutingTests(TestCase):
         self.assertNotIn("parking", detail.json())
         self.assertNotIn("parking", self.client.get("/api/v1/outings/", {"lat":43.2,"lon":-2.9}).json()["results"][0])
 
-    def test_active_closure_hides_outing_and_blocks_gpx(self):
+    def test_active_closure_marks_outing_and_blocks_gpx(self):
         from datetime import timedelta
 
         from django.utils import timezone
@@ -167,7 +167,7 @@ class OutingTests(TestCase):
         )
         detail = reverse("outing-detail", args=[self.outing.pk])
         download = reverse("outing-gpx", args=[self.outing.pk])
-        self.assertNotContains(self.client.get("/api/v1/outings/", {"lat":43.2,"lon":-2.9}), self.outing.name)
+        self.assertContains(self.client.get("/api/v1/outings/", {"lat":43.2,"lon":-2.9}), notice.summary)
         self.assertContains(self.client.get(detail), notice.summary)
         self.assertEqual(self.client.get(download).status_code, 404)
         notice.starts_on = today - timedelta(days=2)

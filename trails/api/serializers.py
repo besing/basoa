@@ -3,13 +3,28 @@ from rest_framework import serializers
 
 
 class SearchSerializer(serializers.Serializer):
-    lat = serializers.FloatField(min_value=-90, max_value=90)
-    lon = serializers.FloatField(min_value=-180, max_value=180)
+    location = serializers.CharField(required=False)
+    circular_only = serializers.BooleanField(default=False)
+    lat = serializers.FloatField(min_value=-90, max_value=90, required=False)
+    lon = serializers.FloatField(min_value=-180, max_value=180, required=False)
     radius_km = serializers.IntegerField(default=50, min_value=1, max_value=200)
     page = serializers.IntegerField(default=1, min_value=1)
-    include = serializers.ChoiceField(choices=["geometry"], required=False)
+    include = serializers.ChoiceField(choices=["geometry", "map"], required=False)
 
     def validate(self, values):
+        from trails.models import Location
+        if values.get('location'):
+            if 'lat' in values or 'lon' in values:
+                raise serializers.ValidationError('Choose a location or coordinates, not both.')
+            try:
+                place = Location.objects.get(pk=values['location'])
+            except Location.DoesNotExist:
+                raise serializers.ValidationError({'location': 'Unknown location.'})
+            if values['radius_km'] < 5:
+                raise serializers.ValidationError({'radius_km': 'Minimum radius is 5 km.'})
+            values['lat'], values['lon'] = place.point.y, place.point.x
+        if 'lat' not in values or 'lon' not in values:
+            raise serializers.ValidationError('Latitude and longitude are required together.')
         for field in ("lat", "lon"):
             if not isfinite(values[field]):
                 raise serializers.ValidationError({field: "Enter a finite coordinate."})
@@ -20,7 +35,15 @@ class OutingSerializer(serializers.Serializer):
     id = serializers.IntegerField()
     name = serializers.CharField()
     route_code = serializers.CharField()
+    category = serializers.CharField()
+    ascent_m = serializers.IntegerField(allow_null=True)
+    descent_m = serializers.IntegerField(allow_null=True)
     walking_distance_m = serializers.IntegerField()
+    route_distance_m = serializers.FloatField(allow_null=True)
+    route_shape = serializers.CharField()
+    weather_status = serializers.CharField()
+    quality_flags = serializers.ListField(child=serializers.CharField())
+    notices = serializers.ListField(child=serializers.DictField())
     origin_distance_m = serializers.FloatField(allow_null=True)
     trailhead = serializers.DictField()
     province = serializers.CharField(allow_null=True)
@@ -42,6 +65,7 @@ class SearchResponseSerializer(serializers.Serializer):
     next_page = serializers.IntegerField(allow_null=True)
     previous_page = serializers.IntegerField(allow_null=True)
     results = OutingSerializer(many=True)
+    map_results = OutingSerializer(many=True, required=False)
 
 
 class DetailSerializer(OutingSerializer):
@@ -65,3 +89,27 @@ class TrackSerializer(serializers.Serializer):
 class WeatherSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=["fresh", "stale", "unavailable"])
     forecast = serializers.DictField(allow_null=True)
+
+
+class LocationSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    name = serializers.CharField()
+    province = serializers.CharField()
+    community = serializers.CharField()
+    latitude = serializers.FloatField()
+    longitude = serializers.FloatField()
+    label = serializers.CharField()
+
+
+class LocationResultsSerializer(serializers.Serializer):
+    results = LocationSerializer(many=True)
+    attribution = serializers.CharField()
+
+
+class LocationQuerySerializer(serializers.Serializer):
+    q = serializers.CharField(min_length=2, max_length=120)
+
+
+class ReverseLocationSerializer(serializers.Serializer):
+    latitude = serializers.FloatField(min_value=-90, max_value=90)
+    longitude = serializers.FloatField(min_value=-180, max_value=180)

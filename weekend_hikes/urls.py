@@ -4,6 +4,7 @@ from django.db import connection, DatabaseError
 from django.urls import path
 from trails import views
 from trails.api import views as api
+from trails.api import locations
 from drf_spectacular.views import SpectacularAPIView
 
 
@@ -18,6 +19,9 @@ def health(request):
 
 
 urlpatterns = [
+    path("api/v1/locations/", locations.search),
+    path("api/v1/locations/reverse/", locations.reverse),
+    path("api/v1/locations/<str:pk>/", locations.detail),
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/origins/", api.origins),
     path("api/v1/outings/", api.search),

@@ -15,16 +15,30 @@ from .serializers import (SearchSerializer, OriginSerializer, SearchResponseSeri
 
 def present(outing, geometry=False):
     province = outing.trail.start_province
+    notices = getattr(outing.trail, "current_notices", None)
+    if notices is None:
+        notices = active_notices().filter(trail=outing.trail)
     result = {
         "id": outing.pk, "name": outing.name, "route_code": outing.trail.route_code,
         "walking_distance_m": outing.walking_length_m,
+        "category": outing.trail.category,
+        "ascent_m": outing.trail.track_ascent_m,
+        "descent_m": outing.trail.track_descent_m,
+        "route_distance_m": outing.route_distance.m if hasattr(outing, 'route_distance') else None,
+        "route_shape": outing.route_shape,
+        "quality_flags": outing.quality_flags,
+        "weather_status": getattr(outing, "weather_status", "Weather not loaded"),
+        "notices": [{"summary": n.summary, "source_url": n.source_url} for n in notices],
         "origin_distance_m": outing.origin_distance.m if hasattr(outing, "origin_distance") else None,
         "trailhead": {"latitude": outing.walking_start.y, "longitude": outing.walking_start.x},
         "province": province.name if province else None,
         "community": province.community if province else None,
     }
     if geometry:
-        result["geometry"] = {"type": "MultiLineString", "coordinates": outing.geometry.coords}
+        shape = getattr(outing, "map_geometry", None)
+        if shape is None:
+            shape = outing.geometry
+        result["geometry"] = {"type": "MultiLineString", "coordinates": shape.coords}
     return result
 
 
@@ -41,18 +55,29 @@ def search(request):
     query.is_valid(raise_exception=True)
     values = query.validated_data
     origin = Point(values["lon"], values["lat"], srid=4326)
-    records = nearby_outings(origin, values["radius_km"])
+    records = nearby_outings(origin, values["radius_km"], values["circular_only"])
+    if values.get("include") != "geometry":
+        records = records.defer("geometry")
     paginator = Paginator(records, 25)
     try:
         page = paginator.page(values["page"])
     except EmptyPage:
         raise ValidationError({"page": ["This page does not exist."]})
-    return Response(SearchResponseSerializer({
+    payload = {
         "count": paginator.count, "page": page.number, "pages": paginator.num_pages,
         "parameters": values, "next_page": page.next_page_number() if page.has_next() else None,
         "previous_page": page.previous_page_number() if page.has_previous() else None,
         "results": [present(record, values.get("include") == "geometry") for record in page],
-    }).data)
+    }
+    if values.get('include') == 'map':
+        from django.contrib.gis.db.models import MultiLineStringField
+        from django.db.models import F, Func, Value
+        # Display simplification only; full source tracks and distance filters remain unchanged.
+        mapped = records.defer('geometry').annotate(map_geometry=Func(
+            F('geometry'), Value(0.00005), function='ST_SimplifyPreserveTopology',
+            output_field=MultiLineStringField(srid=4326)))
+        payload['map_results'] = [present(record, True) for record in mapped]
+    return Response(SearchResponseSerializer(payload).data)
 
 
 def get_outing(pk):
