@@ -1,6 +1,6 @@
 ---
 import "../styles/site.css";
-const { title = "Weekend Hikes" } = Astro.props;
+const { title = "Basoa" } = Astro.props;
 Astro.response.headers.set("Cache-Control", "no-store");
 ---
 
@@ -23,8 +23,8 @@ Astro.response.headers.set("Cache-Control", "no-store");
       Skip to content
     </a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Weekend Hikes home">
-        weekend hikes<span aria-hidden="true">✳</span>
+      <a class="wordmark" href="/" aria-label="Basoa home">
+        Basoa<span aria-hidden="true">✳</span>
       </a>
       <nav aria-label="Main navigation">
         <a href="/">Find a trail</a>
@@ -34,7 +34,7 @@ Astro.response.headers.set("Cache-Control", "no-store");
       <slot />
     </main>
     <footer class="site-footer">
-      <a href="/">weekend hikes</a>
+      <a href="/">Basoa</a>
       <p>A little time outside.</p>
     </footer>
   </body>

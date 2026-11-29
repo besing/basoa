@@ -10,7 +10,7 @@ from django.test import SimpleTestCase
 class DeploymentSettingsTests(SimpleTestCase):
     def load(self, **environment):
         with patch.dict(os.environ, environment, clear=True):
-            return runpy.run_path(str(Path(__file__).resolve().parents[1] / "weekend_hikes/settings.py"))
+            return runpy.run_path(str(Path(__file__).resolve().parents[1] / "basoa/settings.py"))
 
     def test_production_requires_a_secret(self):
         with self.assertRaisesRegex(RuntimeError, "DJANGO_SECRET_KEY"):
@@ -45,7 +45,7 @@ class DeploymentStartupTests(SimpleTestCase):
         import subprocess
         import sys
         from unittest.mock import Mock
-        from weekend_hikes import deploy
+        from basoa import deploy
 
         calls = Mock()
         with patch.dict(os.environ, {"PORT": "10000"}, clear=True), \
@@ -63,7 +63,7 @@ class DeploymentStartupTests(SimpleTestCase):
 
     def test_failed_migration_does_not_start_server(self):
         import subprocess
-        from weekend_hikes import deploy
+        from basoa import deploy
         with patch.object(subprocess, "run", side_effect=subprocess.CalledProcessError(1, "migrate")), \
                 patch.object(os, "execvp") as serve:
             with self.assertRaises(subprocess.CalledProcessError):
@@ -71,7 +71,7 @@ class DeploymentStartupTests(SimpleTestCase):
         serve.assert_not_called()
 
     def test_default_local_port(self):
-        from weekend_hikes import deploy
+        from basoa import deploy
         with patch.dict(os.environ, {}, clear=True), \
                 patch.object(deploy.subprocess, "run"), \
                 patch.object(os, "execvp") as serve:

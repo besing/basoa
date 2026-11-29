@@ -1,3 +1,5 @@
+# Existing Render service identifiers stay stable to avoid provisioning replacements.
+# The application is Basoa; see RENAMING.md for dashboard rename steps.
 # Free pilot: the database is provisioned separately on Neon.
 # Free services require public HTTPS communication (no private inbound traffic).
 services:
@@ -12,7 +14,7 @@ services:
     dockerContext: .
     # Free instances do not support preDeployCommand. One backend instance only.
     # Schema migrations run at startup; catalogue processing stays local.
-    dockerCommand: python -m weekend_hikes.deploy
+    dockerCommand: python -m basoa.deploy
     healthCheckPath: /health/
     envVars:
       - key: DJANGO_DEBUG

@@ -1,6 +1,2 @@
-import os
-
-from django.core.wsgi import get_wsgi_application
-
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "weekend_hikes.settings")
-application = get_wsgi_application()
+"""Compatibility with existing Gunicorn service overrides."""
+from basoa.wsgi import application

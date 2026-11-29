@@ -1,3 +1,5 @@
+# Keep the legacy Compose project and database identifiers to reuse existing volumes.
+# See RENAMING.md before changing them.
 name: weekend-hikes
 
 x-django: &django
@@ -16,7 +18,8 @@ x-django: &django
     OPEN_METEO_ENABLED: "1"
   volumes:
     - ./trails:/app/trails
-    - ./weekend_hikes:/app/weekend_hikes
+    - ./basoa:/app/basoa
+    - ./weekend_hikes:/app/weekend_hikes:ro
     - ./manage.py:/app/manage.py:ro
     - ./assets/data:/app/assets/data:ro
 

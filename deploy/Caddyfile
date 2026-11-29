@@ -4,7 +4,7 @@
 		reverse_proxy {$DJANGO_UPSTREAM:127.0.0.1:8000}
 	}
 	handle /static/* {
-		root * {$DJANGO_STATIC_DIRECTORY:/srv/weekend-hikes/staticfiles}
+		root * {$DJANGO_STATIC_DIRECTORY:/srv/basoa/staticfiles}
 		uri strip_prefix /static
 		file_server
 	}

@@ -19,7 +19,7 @@ def gpx(request, pk):
     if active_notices().filter(trail=outing.trail).exists():
         raise Http404("The trail has an active access notice.")
     root = ET.Element("gpx", {
-        "xmlns": "http://www.topografix.com/GPX/1/1", "version": "1.1", "creator": "Weekend Hikes",
+        "xmlns": "http://www.topografix.com/GPX/1/1", "version": "1.1", "creator": "Basoa",
     })
     metadata = ET.SubElement(root, "metadata")
     ET.SubElement(metadata, "name").text = outing.name
