@@ -1,4 +1,11 @@
 @font-face {
+  font-family: "Sekuya";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/sekuya.ttf") format("truetype");
+}
+@font-face {
   font-family: "DM Sans";
   font-style: normal;
   font-weight: 300 700;
@@ -105,16 +112,18 @@ main,
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.4rem;
+  font-family: "Sekuya", "DM Sans", sans-serif;
   font-size: 1.65rem;
-  font-weight: 600;
-  letter-spacing: -0.065em;
+  font-weight: 400;
+  letter-spacing: 0;
   text-decoration: none;
 }
-.wordmark span {
-  color: var(--olive);
-  font-size: 1.4rem;
-  font-weight: 400;
+.wordmark-tree {
+  width: 24px;
+  height: 24px;
+  color: inherit;
+  flex: none;
 }
 .site-header nav a {
   font-size: 0.9rem;
@@ -148,48 +157,33 @@ p {
   max-width: 78ch;
 }
 .home-hero {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  min-height: 400px;
-  padding-block: 12px 32px;
-  gap: 32px;
+  padding-block: 8px 28px;
 }
 .home-hero h1 {
   font-weight: 300;
-  font-size: clamp(3rem, 5.8vw, 5.25rem);
-  letter-spacing: -0.055em;
+  font-size: 2.25rem;
   line-height: 1.06;
 }
-.hero-copy > p {
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  margin-block: 20px 32px;
-}
-.hero-rule {
-  display: block;
-  width: 48px;
-  height: 3px;
-  background: var(--olive);
-}
-.botanical-hero {
-  margin: 0;
-  justify-self: end;
-  width: min(100%, 340px);
-  position: relative;
-}
-.botanical-hero img {
-  display: block;
-  width: 100%;
-  height: 330px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-.botanical-hero figcaption {
+.home-hero > p {
+  font-size: 1.125rem;
   color: var(--olive);
-  font-size: 0.75rem;
-  text-align: right;
-  font-style: italic;
-  margin-top: -10px;
+  margin-block: 12px 0;
+}
+.route-code {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  padding: 0.25em 0.55em;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.route-code[data-category="PR"] {
+  color: var(--forest);
 }
 .search-heading {
   font-size: 1rem;
@@ -429,6 +423,10 @@ p {
     0.9rem/1.5 "DM Sans",
     sans-serif;
   color: var(--forest);
+}
+/* The dialog receives focus for keyboard navigation; its controls show focus. */
+.route-popup:focus-visible {
+  outline: none;
 }
 .route-popup h3 {
   margin: 0 20px 0.5rem 0;
@@ -706,8 +704,9 @@ nav[aria-label="Result pages"] {
   color: var(--olive);
 }
 .site-footer a {
+  font-family: "Sekuya", "DM Sans", sans-serif;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 400;
 }
 .site-footer p {
   margin: 0;
@@ -753,35 +752,13 @@ nav[aria-label="Result pages"] {
     min-height: 74px;
   }
   .wordmark {
-    font-size: 1.4rem;
-  }
-  .wordmark span {
-    display: none;
+    font-size: 1.65rem;
   }
   main {
     padding-block: 24px 40px;
   }
   .home-hero {
-    grid-template-columns: 1fr 100px;
-    min-height: 260px;
-    gap: 4px;
-    padding-block: 12px 28px;
-  }
-  .home-hero h1 {
-    font-size: clamp(2.35rem, 8vw, 3.3rem);
-  }
-  .hero-copy > p {
-    font-size: 1rem;
-    margin-block: 18px 24px;
-  }
-  .botanical-hero {
-    width: 110px;
-  }
-  .botanical-hero img {
-    height: 190px;
-  }
-  .botanical-hero figcaption {
-    display: none;
+    padding-block: 8px 24px;
   }
   .nearby-search {
     grid-template-columns: 1fr;

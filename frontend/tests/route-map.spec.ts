@@ -50,6 +50,28 @@ test("trailhead opens a colored route popup; Details is the navigation action", 
   ).toBeVisible();
 });
 
+test("popup container has no inner focus border after keyboard or pointer opening", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const marker = page.locator(".route-start").first();
+  await expect(marker).toBeVisible();
+  await marker.focus();
+  await marker.press("Enter");
+  const popup = page.getByRole("dialog");
+  await expect(popup).toBeFocused();
+  await expect(popup).toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Tab");
+  const details = popup.getByRole("link", { name: "Details", exact: true });
+  await expect(details).toBeFocused();
+  await expect(details).toHaveCSS("outline-style", "solid");
+  await details.press("Escape");
+  await expect(marker).toBeFocused();
+  await marker.dispatchEvent("click");
+  await expect(popup).toBeFocused();
+  await expect(popup).toHaveCSS("outline-style", "none");
+});
+
 test("elevation chart hover and keyboard highlight the corresponding track point", async ({
   page,
 }) => {

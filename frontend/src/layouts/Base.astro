@@ -1,6 +1,6 @@
 ---
 import "../styles/site.css";
-const { title = "Basoa" } = Astro.props;
+const { title = "Basoa - Discover official hiking trails in Spain" } = Astro.props;
 Astro.response.headers.set("Cache-Control", "no-store");
 ---
 
@@ -9,11 +9,19 @@ Astro.response.headers.set("Cache-Control", "no-store");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f3eb" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
       href="/fonts/dm-sans-latin.woff2"
       as="font"
       type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/sekuya.ttf"
+      as="font"
+      type="font/ttf"
       crossorigin
     />
     <title>{title}</title>
@@ -24,10 +32,21 @@ Astro.response.headers.set("Cache-Control", "no-store");
     </a>
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Basoa home">
-        Basoa<span aria-hidden="true">✳</span>
+        Basoa
+        <svg
+          class="wordmark-tree"
+          aria-hidden="true"
+          viewBox="0 0 32 32"
+          width="24"
+          height="24"
+          fill="currentColor"
+        >
+          <path d="m16 2-6 9h3l-6 8h4l-5 7h20l-5-7h4l-6-8h3Z" />
+          <path d="M14.7 25h2.6v5h-2.6z" />
+        </svg>
       </a>
       <nav aria-label="Main navigation">
-        <a href="/">Find a trail</a>
+        <a href="/">Discover official hiking trails in Spain.</a>
       </nav>
     </header>
     <main id="main-content">
@@ -35,7 +54,7 @@ Astro.response.headers.set("Cache-Control", "no-store");
     </main>
     <footer class="site-footer">
       <a href="/">Basoa</a>
-      <p>A little time outside.</p>
+      <p>Discover official hiking trails in Spain.</p>
     </footer>
   </body>
 </html>

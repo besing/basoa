@@ -1,5 +1,5 @@
 ---
-import { locationIcon } from "../scripts/route-symbols";
+import { locationIcon, routeColor } from "../scripts/route-symbols";
 import TrailMetrics from "../components/TrailMetrics.astro";
 import RouteShape from "../components/RouteShape.astro";
 import Base from "../layouts/Base.astro";
@@ -87,25 +87,8 @@ const pageUrl = (page: number) => {
 
 <Base>
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <h1 id="home-title">
-        A little closer
-        <br />
-        to outside.
-      </h1>
-      <p>Find a walk worth your weekend.</p>
-      <span class="hero-rule" aria-hidden="true"></span>
-    </div>
-    <figure class="botanical-hero">
-      <img
-        src="/images/botanical-fieldnotes.png"
-        alt=""
-        width="600"
-        height="800"
-        fetchpriority="high"
-      />
-      <figcaption>Oak, fern &amp; open air</figcaption>
-    </figure>
+    <h1 id="home-title">Get out there!</h1>
+    <p>Discover official hiking trails in Spain.</p>
   </section>
   <h2 class="search-heading">Find trails</h2>
   <form
@@ -248,13 +231,23 @@ const pageUrl = (page: number) => {
                 >
                   <RouteShape shape={x.route_shape} />
                 </div>
-                <a href={"/outings/" + x.id + "/"}>{x.name}</a>
+                <a href={"/outings/" + x.id + "/"}>
+                  {x.name}{" "}
+                  {x.route_code && (
+                    <span
+                      class="route-code"
+                      style={{ backgroundColor: routeColor(x.category) }}
+                      data-category={x.category}
+                    >
+                      {x.route_code}
+                    </span>
+                  )}
+                </a>
                 <TrailMetrics
                   distance={x.walking_distance_m}
                   ascent={x.ascent_m}
                 />
                 <p class="trail-meta">
-                  {x.route_code} · Full route ·{" "}
                   {(x.route_distance_m / 1000).toFixed(1)} km away
                 </p>
                 <div class="tags">

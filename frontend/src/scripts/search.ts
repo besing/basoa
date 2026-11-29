@@ -3,7 +3,7 @@ import {
   rememberRouteGeometries,
   metricIcon,
 } from "./trail-previews";
-import { createShapeBadge } from "./route-symbols";
+import { createShapeBadge, routeColor } from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
   const input = form.querySelector<HTMLInputElement>("#location-search")!;
@@ -106,9 +106,17 @@ if (form) {
       const a = document.createElement("a");
       a.href = `/outings/${x.id}/`;
       a.textContent = x.name;
+      if (x.route_code) {
+        const code = document.createElement("span");
+        code.className = "route-code";
+        code.dataset.category = x.category;
+        code.style.backgroundColor = routeColor(x.category);
+        code.textContent = x.route_code;
+        a.append(" ", code);
+      }
       const p = document.createElement("p");
       p.className = "trail-meta";
-      p.textContent = `${x.route_code} · Full route · ${(x.route_distance_m / 1000).toFixed(1)} km away`;
+      p.textContent = `${(x.route_distance_m / 1000).toFixed(1)} km away`;
       const tags = document.createElement("div");
       tags.className = "tags";
       tags.append(createShapeBadge(x.route_shape));
