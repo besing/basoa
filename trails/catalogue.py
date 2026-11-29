@@ -12,3 +12,9 @@ def route_code(source_id):
     prefix = "GR" if category == "GR" else f"{category}-{territory.removeprefix('X')}"
     suffix = variant.lstrip("0")
     return f"{prefix} {int(number)}" + (f".{suffix}" if suffix else "")
+
+
+def display_name(name):
+    # FEDME repeats this bilingual municipality, once with a misspelling.
+    # Keep the source record untouched and correct only the displayed title.
+    return name.replace('Turzioz/Trucios Turtzioz/Trucios', 'Turtzioz/Trucios')

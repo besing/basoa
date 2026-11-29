@@ -1,3 +1,4 @@
+from trails.elevation_data import placeholder_profile
 from collections import Counter
 from datetime import date, datetime
 from math import isfinite
@@ -26,7 +27,7 @@ def point_elevations(lines):
         if len(heights) != len(line) or any(not -200 <= z <= 4000 for z in heights):
             return []
         segments.append(heights)
-    return segments if any(any(heights) for heights in segments) else []
+    return [] if placeholder_profile(segments) else segments
 
 
 def elevation_summary(segments):

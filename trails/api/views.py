@@ -7,9 +7,13 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 from trails.forms import ORIGINS
+from trails.catalogue import display_name
+from trails.transport.grouping import station_features
+from trails.elevation_data import track_elevation_summary
 from trails.models import Outing
 from trails.services import active_notices, outing_elevation, nearby_outings
 from trails.weather import weather_for
+from trails.transport.presentation import with_transport_hash, filter_transport, outing_transport, catalogue_status
 from .serializers import (SearchSerializer, OriginSerializer, SearchResponseSerializer, DetailSerializer, TrackSerializer, WeatherSerializer, ElevationProfileSerializer)
 
 
@@ -18,12 +22,14 @@ def present(outing, geometry=False):
     notices = getattr(outing.trail, "current_notices", None)
     if notices is None:
         notices = active_notices().filter(trail=outing.trail)
+    ascent, descent, _, _ = track_elevation_summary(outing.trail)
     result = {
-        "id": outing.pk, "name": outing.name, "route_code": outing.trail.route_code,
+        "public_transport": outing_transport(outing),
+        "id": outing.pk, "name": display_name(outing.name), "route_code": outing.trail.route_code,
         "walking_distance_m": outing.walking_length_m,
         "category": outing.trail.category,
-        "ascent_m": outing.trail.track_ascent_m,
-        "descent_m": outing.trail.track_descent_m,
+        "ascent_m": ascent,
+        "descent_m": descent,
         "route_distance_m": outing.route_distance.m if hasattr(outing, 'route_distance') else None,
         "route_shape": outing.route_shape,
         "quality_flags": outing.quality_flags,
@@ -55,15 +61,27 @@ def search(request):
     query.is_valid(raise_exception=True)
     values = query.validated_data
     origin = Point(values["lon"], values["lat"], srid=4326)
-    records = nearby_outings(origin, values["radius_km"], values["circular_only"])
+    records = with_transport_hash(nearby_outings(origin, values["radius_km"], values["circular_only"], values.get("trail_query", "")))
+    if values["public_transport_only"]:
+        records = filter_transport(records)
     if values.get("include") != "geometry":
         records = records.defer("geometry")
+    from django.db.models import F, Case, When, Value, IntegerField
+    records = records.annotate(sort_ascent=Case(
+        When(trail__track_ascent_m=0, trail__track_descent_m=0, trail__track_elevation_min_m=0, trail__track_elevation_max_m=0, then=Value(None)),
+        default=F('trail__track_ascent_m'), output_field=IntegerField()))
+    from django.db.models.functions import Lower
+    records = records.annotate(sort_name=Lower('name'))
+    sort_field = {'proximity': 'route_distance', 'distance': 'walking_length_m', 'ascent': 'sort_ascent', 'name': 'sort_name'}[values['sort']]
+    ordering = F(sort_field).desc(nulls_last=True) if values['order'] == 'desc' else F(sort_field).asc(nulls_last=True)
+    records = records.order_by(ordering, 'pk')
     paginator = Paginator(records, 25)
     try:
         page = paginator.page(values["page"])
     except EmptyPage:
         raise ValidationError({"page": ["This page does not exist."]})
     payload = {
+        "transport_data": catalogue_status(),
         "count": paginator.count, "page": page.number, "pages": paginator.num_pages,
         "parameters": values, "next_page": page.next_page_number() if page.has_next() else None,
         "previous_page": page.previous_page_number() if page.has_previous() else None,
@@ -81,7 +99,7 @@ def search(request):
 
 
 def get_outing(pk):
-    return get_object_or_404(Outing.objects.select_related("trail__start_province"), pk=pk)
+    return get_object_or_404(with_transport_hash(Outing.objects.select_related("trail__start_province")), pk=pk)
 
 
 @extend_schema(responses=DetailSerializer)
@@ -89,6 +107,8 @@ def get_outing(pk):
 def detail(request, pk):
     outing = get_outing(pk)
     result = present(outing)
+    result["public_transport"] = outing_transport(outing, detail=True)
+    result["public_transport"]["map_features"] = station_features([(outing.pk, result["public_transport"])])
     params = urlencode({"api": 1, "destination": f"{outing.walking_start.y},{outing.walking_start.x}", "travelmode": "driving"})
     result.update({
         "circular": len(outing.geometry) == 1 and outing.geometry[0].closed,

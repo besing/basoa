@@ -1,4 +1,5 @@
 """Elevation samples in source-track order, without invented links across segments."""
+from trails.elevation_data import placeholder_profile
 from math import asin, cos, isfinite, radians, sin, sqrt
 
 
@@ -11,6 +12,8 @@ def elevation_profile(outing):
     for line, heights in zip(geometry, profiles):
         if len(line) != len(heights) or any(not isinstance(z, (int, float)) or not isfinite(z) for z in heights):
             return unavailable
+    if placeholder_profile(profiles):
+        return unavailable
     distance = 0
     segments = []
     for line, heights in zip(geometry, profiles):

@@ -40,3 +40,27 @@ class ElevationProfileTests(TestCase):
         self.assertEqual((row['ascent_m'],row['descent_m']),(50,20))
         self.assertNotIn('segments',row)
         self.assertEqual(self.client.get('/api/v1/outings/999999/elevation/').status_code,404)
+
+    def test_placeholder_heights_are_unavailable_in_profile_detail_and_search(self):
+        self.trail.track_point_elevations_m = [[.000098, .000098], [.000098, .000098]]
+        self.trail.track_ascent_m = self.trail.track_descent_m = 0
+        self.trail.track_elevation_min_m = self.trail.track_elevation_max_m = 0
+        self.trail.save()
+        self.assertEqual(self.client.get(f'/api/v1/outings/{self.outing.pk}/elevation/').json()['status'], 'unavailable')
+        detail = self.client.get(f'/api/v1/outings/{self.outing.pk}/').json()
+        self.assertIsNone(detail['elevation']['ascent'])
+        self.assertIsNone(detail['elevation']['high'])
+        row = self.client.get('/api/v1/outings/', {'lat': 43.2, 'lon': -2.9}).json()['results'][0]
+        self.assertIsNone(row['ascent_m'])
+        self.assertIsNone(row['descent_m'])
+
+    def test_flat_nonzero_elevation_and_individual_zero_samples_are_valid(self):
+        from trails.management.commands.import_fedme import point_elevations
+        self.assertEqual(point_elevations([[(-2, 43, .000098), (-2, 43.01, .000098)]]), [])
+        self.assertEqual(point_elevations([[(-2, 43, 0), (-2, 43.01, 10)]]), [[0, 10]])
+        self.trail.track_point_elevations_m = [[100, 100], [100, 100]]
+        self.trail.track_ascent_m = self.trail.track_descent_m = 0
+        self.trail.track_elevation_min_m = self.trail.track_elevation_max_m = 100
+        self.trail.save()
+        self.assertEqual(self.client.get(f'/api/v1/outings/{self.outing.pk}/elevation/').json()['status'], 'available')
+        self.assertEqual(self.client.get(f'/api/v1/outings/{self.outing.pk}/').json()['elevation']['ascent'], 0)

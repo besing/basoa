@@ -3,11 +3,15 @@ from rest_framework import serializers
 
 
 class SearchSerializer(serializers.Serializer):
+    trail_query = serializers.CharField(required=False, min_length=2, max_length=120)
     location = serializers.CharField(required=False)
     circular_only = serializers.BooleanField(default=False)
+    public_transport_only = serializers.BooleanField(default=False)
     lat = serializers.FloatField(min_value=-90, max_value=90, required=False)
     lon = serializers.FloatField(min_value=-180, max_value=180, required=False)
     radius_km = serializers.IntegerField(default=50, min_value=1, max_value=200)
+    sort = serializers.ChoiceField(choices=['proximity', 'distance', 'ascent', 'name'], default='proximity')
+    order = serializers.ChoiceField(choices=['asc', 'desc'], default='asc')
     page = serializers.IntegerField(default=1, min_value=1)
     include = serializers.ChoiceField(choices=["geometry", "map"], required=False)
 
@@ -32,6 +36,7 @@ class SearchSerializer(serializers.Serializer):
 
 
 class OutingSerializer(serializers.Serializer):
+    public_transport = serializers.DictField()
     id = serializers.IntegerField()
     name = serializers.CharField()
     route_code = serializers.CharField()
@@ -58,6 +63,7 @@ class OriginSerializer(serializers.Serializer):
 
 
 class SearchResponseSerializer(serializers.Serializer):
+    transport_data = serializers.DictField()
     count = serializers.IntegerField()
     page = serializers.IntegerField()
     pages = serializers.IntegerField()

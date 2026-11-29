@@ -1,6 +1,7 @@
 from django.db.models import Q
 from django.utils import timezone
 from trails.models import AccessNotice
+from trails.elevation_data import track_elevation_summary
 
 def active_notices():
     today = timezone.localdate()
@@ -11,18 +12,19 @@ def active_notices():
 
 def outing_elevation(outing):
     use_track_elevation = outing.geometry == outing.trail.geometry
+    ascent, descent, low, high = track_elevation_summary(outing.trail)
     elevation = {
-        "ascent": outing.trail.track_ascent_m if use_track_elevation else outing.ascent_m,
-        "descent": outing.trail.track_descent_m if use_track_elevation else outing.descent_m,
-        "low": outing.trail.track_elevation_min_m if use_track_elevation else outing.elevation_min_m,
-        "high": outing.trail.track_elevation_max_m if use_track_elevation else outing.elevation_max_m,
+        "ascent": ascent if use_track_elevation else outing.ascent_m,
+        "descent": descent if use_track_elevation else outing.descent_m,
+        "low": low if use_track_elevation else outing.elevation_min_m,
+        "high": high if use_track_elevation else outing.elevation_max_m,
         "source": outing.elevation_source,
     }
     if use_track_elevation:
         elevation["source"] = outing.trail.source_url if elevation["ascent"] is not None else ""
     return elevation
 
-def nearby_outings(origin, radius_km, circular_only=False):
+def nearby_outings(origin, radius_km, circular_only=False, trail_query=""):
     from django.contrib.gis.db.models.functions import Distance
     from django.db.models import Prefetch, Case, When, Value, CharField, Func
     from datetime import timedelta
@@ -34,7 +36,6 @@ def nearby_outings(origin, radius_km, circular_only=False):
         .defer("trail__geometry", "trail__track_point_elevations_m", "trail__start_province__boundary")
         .prefetch_related(Prefetch("trail__access_notices", queryset=active_notices(), to_attr="current_notices"))
         .alias(search_track=Func("geometry", template="(%(expressions)s)::geography", output_field=MultiLineStringField(srid=4326, geography=True)))
-        .filter(search_track__dwithin=(origin, D(km=radius_km)))
         .annotate(weather_status=Case(
             When(forecast__isnull=True, then=Value('Weather not loaded')),
             When(forecast__fetched_at__isnull=True, then=Value('Weather unavailable')),
@@ -43,6 +44,18 @@ def nearby_outings(origin, radius_km, circular_only=False):
             origin_distance=Distance("walking_start", origin, spheroid=True),
                   route_distance=Distance("search_track", origin, spheroid=True))
         .order_by("route_distance", "pk"))
+    if trail_query:
+        import re
+        from django.db.models.functions import Lower
+        compact = re.sub(r'[^a-z0-9]', '', re.sub(r'(?<!\d)0+(?=\d)', '', trail_query.lower()))
+        records = records.alias(search_code=Func(Lower('trail__route_code'), function='REGEXP_REPLACE',
+                                                 template="REGEXP_REPLACE(%(expressions)s, '[^a-z0-9]', '', 'g')"))
+        match = Q(name__icontains=trail_query) | Q(trail__name__icontains=trail_query) | Q(trail__source_id__icontains=trail_query)
+        if compact:
+            match |= Q(search_code__contains=compact)
+        records = records.filter(match)
+    else:
+        records = records.filter(search_track__dwithin=(origin, D(km=radius_km)))
     if circular_only:
         records = records.filter(route_shape="circular")
     return records
