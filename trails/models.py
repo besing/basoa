@@ -32,6 +32,7 @@ class Trail(models.Model):
 
 
 class Outing(models.Model):
+    public_transport = models.JSONField(default=dict, blank=True)
     route_shape = models.CharField(max_length=12, default="unknown")
     quality_flags = models.JSONField(default=list, blank=True)
 
@@ -107,3 +108,9 @@ class Location(models.Model):
 class GeocodeBudget(models.Model):
     key = models.CharField(max_length=40, primary_key=True)
     counters = models.JSONField(default=dict)
+
+
+class TransportCatalogue(models.Model):
+    """One active, country-independent transport snapshot manifest."""
+    id = models.CharField(max_length=30, primary_key=True, default='active')
+    metadata = models.JSONField(default=dict)
