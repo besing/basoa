@@ -170,11 +170,30 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/v1/transport-stops/": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations["v1_transport_stops_retrieve"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
     Detail: {
+      public_transport: {
+        [key: string]: unknown;
+      };
       id: number;
       name: string;
       route_code: string;
@@ -257,6 +276,12 @@ export interface components {
       results: components["schemas"]["Location"][];
       attribution: string;
     };
+    /**
+     * @description * `asc` - asc
+     *     * `desc` - desc
+     * @enum {string}
+     */
+    OrderEnum: "asc" | "desc";
     Origin: {
       name: string;
       /** Format: double */
@@ -265,6 +290,9 @@ export interface components {
       longitude: number;
     };
     Outing: {
+      public_transport: {
+        [key: string]: unknown;
+      };
       id: number;
       name: string;
       route_code: string;
@@ -298,20 +326,30 @@ export interface components {
       longitude: number;
     };
     Search: {
+      trail_query?: string;
       location?: string;
       /** @default false */
       circular_only: boolean;
+      /** @default false */
+      public_transport_only: boolean;
       /** Format: double */
       lat?: number;
       /** Format: double */
       lon?: number;
       /** @default 50 */
       radius_km: number;
+      /** @default proximity */
+      sort: components["schemas"]["SortEnum"];
+      /** @default asc */
+      order: components["schemas"]["OrderEnum"];
       /** @default 1 */
       page: number;
       include?: components["schemas"]["IncludeEnum"];
     };
     SearchResponse: {
+      transport_data: {
+        [key: string]: unknown;
+      };
       count: number;
       page: number;
       pages: number;
@@ -321,15 +359,37 @@ export interface components {
       results: components["schemas"]["Outing"][];
       map_results?: components["schemas"]["Outing"][];
     };
+    /**
+     * @description * `proximity` - proximity
+     *     * `distance` - distance
+     *     * `ascent` - ascent
+     *     * `name` - name
+     * @enum {string}
+     */
+    SortEnum: "proximity" | "distance" | "ascent" | "name";
     Track: {
-      type: components["schemas"]["TypeEnum"];
+      type: components["schemas"]["TrackTypeEnum"];
       coordinates: unknown[];
     };
     /**
      * @description * `MultiLineString` - MultiLineString
      * @enum {string}
      */
-    TypeEnum: "MultiLineString";
+    TrackTypeEnum: "MultiLineString";
+    TransportMap: {
+      type: components["schemas"]["TransportMapTypeEnum"];
+      features: {
+        [key: string]: unknown;
+      }[];
+      transport_data: {
+        [key: string]: unknown;
+      };
+    };
+    /**
+     * @description * `FeatureCollection` - FeatureCollection
+     * @enum {string}
+     */
+    TransportMapTypeEnum: "FeatureCollection";
     Weather: {
       status: components["schemas"]["WeatherStatusEnum"];
       forecast: {
@@ -582,8 +642,22 @@ export interface operations {
         lat?: number;
         location?: string;
         lon?: number;
+        /**
+         * @description * `asc` - asc
+         *     * `desc` - desc
+         */
+        order?: "asc" | "desc";
         page?: number;
+        public_transport_only?: boolean;
         radius_km?: number;
+        /**
+         * @description * `proximity` - proximity
+         *     * `distance` - distance
+         *     * `ascent` - ascent
+         *     * `name` - name
+         */
+        sort?: "proximity" | "distance" | "ascent" | "name";
+        trail_query?: string;
       };
       header?: never;
       path?: never;
@@ -681,6 +755,51 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["Weather"];
+        };
+      };
+    };
+  };
+  v1_transport_stops_retrieve: {
+    parameters: {
+      query?: {
+        circular_only?: boolean;
+        /**
+         * @description * `geometry` - geometry
+         *     * `map` - map
+         */
+        include?: "geometry" | "map";
+        lat?: number;
+        location?: string;
+        lon?: number;
+        /**
+         * @description * `asc` - asc
+         *     * `desc` - desc
+         */
+        order?: "asc" | "desc";
+        page?: number;
+        public_transport_only?: boolean;
+        radius_km?: number;
+        /**
+         * @description * `proximity` - proximity
+         *     * `distance` - distance
+         *     * `ascent` - ascent
+         *     * `name` - name
+         */
+        sort?: "proximity" | "distance" | "ascent" | "name";
+        trail_query?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TransportMap"];
         };
       };
     };

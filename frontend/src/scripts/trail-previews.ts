@@ -76,10 +76,12 @@ export function rememberRouteGeometries(
   fillRoutePreviews();
 }
 
-export function metricIcon(kind: "distance" | "ascent"): string {
+export function metricIcon(kind: "distance" | "ascent" | "descent"): string {
   const path =
     kind === "distance"
       ? '<path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/>'
-      : '<path d="m2 18 7-10 4 5 4-8 5 13"/>';
+      : kind === "ascent"
+        ? '<path d="M4 20 20 4M10 4h10v10"/>'
+        : '<path d="m4 4 16 16M10 20h10V10"/>';
   return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }

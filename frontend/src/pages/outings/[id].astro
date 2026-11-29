@@ -1,4 +1,6 @@
 ---
+import TransportWebsites from "../../components/TransportWebsites.astro";
+import { transportLabel } from "../../scripts/public-transport";
 import RouteShape from "../../components/RouteShape.astro";
 import Base from "../../layouts/Base.astro";
 import { api } from "../../server/django-api";
@@ -69,15 +71,17 @@ const measurement = (value: any, suffix = " m") =>
         <div>
           <dt>Ascent / descent (calculated)</dt>
           <dd>
-            {measurement(outing.elevation.ascent)} /{" "}
-            {measurement(outing.elevation.descent)}
+            {outing.elevation.ascent == null && outing.elevation.descent == null
+              ? "Unavailable"
+              : `${measurement(outing.elevation.ascent)} / ${measurement(outing.elevation.descent)}`}
           </dd>
         </div>
         <div>
           <dt>Elevation range</dt>
           <dd>
-            {measurement(outing.elevation.low)} –{" "}
-            {measurement(outing.elevation.high)}
+            {outing.elevation.low == null && outing.elevation.high == null
+              ? "Unavailable"
+              : `${measurement(outing.elevation.low)} – ${measurement(outing.elevation.high)}`}
           </dd>
         </div>
         <div>
@@ -105,6 +109,16 @@ const measurement = (value: any, suffix = " m") =>
           Download GPX
         </a>
       )}
+      <p>
+        {outing.public_transport?.stop_count
+          ? transportLabel(outing.public_transport)
+          : outing.public_transport?.status === "not_loaded"
+            ? "Transport data has not been loaded yet."
+            : outing.public_transport?.status === "outdated"
+              ? "Transport data needs refreshing."
+              : "Public transport: no qualifying service found in imported data."}
+      </p>
+      <TransportWebsites transport={outing.public_transport} />
       <section
         data-map
         data-endpoint={"/api/v1/outings/" + outing.id + "/track/"}
@@ -142,11 +156,6 @@ const measurement = (value: any, suffix = " m") =>
           aria-label="Explore elevation profile"
           hidden
         />
-        <p class="profile-hint" data-elevation-hint hidden>
-          Move over the chart, touch it, or use the slider to highlight a point
-          on the map. Distance follows recorded sections; gaps are not
-          connected.
-        </p>
         <noscript>Enable JavaScript to view the elevation profile.</noscript>
       </section>
       <section data-weather={"/api/v1/outings/" + outing.id + "/weather/"}>

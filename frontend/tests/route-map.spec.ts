@@ -134,7 +134,7 @@ test("map includes all search matches across list pages and selected marker clea
   await expect(page.locator(".route-start")).toHaveCount(data.count);
 });
 
-test("unclassified routes use purple in marker and legend", async ({
+test("unclassified routes use purple markers without an Other legend entry", async ({
   page,
 }) => {
   await page.route("**/api/v1/outings/?**", async (route) => {
@@ -150,5 +150,271 @@ test("unclassified routes use purple in marker and legend", async ({
   await page.goto("/");
   const marker = page.locator('.route-start[data-category="FUTURE"]');
   await expect(marker).toHaveCSS("background-color", "rgb(136, 84, 189)");
-  await expect(page.locator(".route-map-legend")).toContainText("Other");
+  await expect(page.locator(".route-map-legend")).not.toContainText("Other");
+});
+
+test("transport groups show an icon and expand into stops when zoomed", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/transport-stops/?**", (route) =>
+    route.fulfill({
+      json: {
+        type: "FeatureCollection",
+        features: [0, 1, 2].map((i) => ({
+          type: "Feature",
+          id: i + 1,
+          geometry: {
+            type: "Point",
+            coordinates: [-2.935 + i * 0.002, 43.263],
+          },
+          properties: {
+            name: `Test stop ${i}`,
+            icon: "bus",
+            modes: ["bus"],
+            outing_ids: [],
+            operators: ["Euskotren"],
+            websites: [
+              { url: "https://www.euskotren.eus/", operator: "Euskotren" },
+            ],
+            distance_m: 240,
+            service_verification: "scheduled",
+          },
+        })),
+        transport_data: { status: "loaded" },
+      },
+    }),
+  );
+  await page.goto("/");
+  await page
+    .getByRole("button", { name: "Public transport", exact: true })
+    .click();
+  const group = page.locator(".transport-map-marker.is-cluster").first();
+  await expect(group).toBeVisible();
+  await expect(group.locator("svg")).toBeVisible();
+  await expect(group).toHaveText("");
+  await group.click();
+  await expect(
+    page.locator(".transport-map-marker:not(.is-cluster)"),
+  ).not.toHaveCount(0);
+  const remainingGroup = page
+    .locator(".transport-map-marker.is-cluster")
+    .first();
+  await expect(remainingGroup).toBeVisible();
+  await remainingGroup.click();
+  await expect(
+    page.locator(".transport-map-marker:not(.is-cluster)"),
+  ).toHaveCount(3);
+  await page.locator(".transport-map-marker:not(.is-cluster)").first().click();
+  const station = page.locator(".transport-stop-popup");
+  await expect(station).toContainText("Euskotren");
+  await expect(station).toContainText("240 m from trail");
+  await expect(
+    station.getByRole("link", { name: "Euskotren website" }),
+  ).toHaveAttribute("href", "https://www.euskotren.eus/");
+  await expect(station.getByRole("link")).toHaveText("Website");
+  await expect(station).not.toContainText(
+    /straight line|Scheduled service|matching trail|Transport data/,
+  );
+  await expect(station.getByRole("heading")).toBeVisible();
+  await expect(
+    page.locator(
+      '.maplibregl-ctrl-attrib a[href="https://nap.transportes.gob.es/licencia-datos"]',
+    ),
+  ).toBeAttached();
+  await page
+    .locator(".transport-popup-shell")
+    .screenshot({ path: "../output/brand-draft/station-popup.png" });
+});
+
+test("hovering trail rows fades other map routes and restores them on leaving", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".route-start").first()).toBeAttached();
+  const row = page.locator(".outings li").first();
+  const id = await row
+    .locator("[data-route-preview]")
+    .getAttribute("data-route-preview");
+  await row.hover();
+  await expect(
+    page.locator(`.route-start[data-route-id="${id}"]`),
+  ).not.toHaveClass(/is-muted/);
+  const others = page.locator(`.route-start:not([data-route-id="${id}"])`);
+  await expect
+    .poll(() =>
+      others.evaluateAll((markers) =>
+        markers.every((marker) => getComputedStyle(marker).opacity === "0.5"),
+      ),
+    )
+    .toBe(true);
+  await page.mouse.move(0, 0);
+  await expect(page.locator(".route-start.is-muted")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
+  await expect(page.locator("[data-search-submit]")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
+  await row.hover();
+  await expect(page.locator(".route-start.is-muted")).not.toHaveCount(0);
+  await page.mouse.move(0, 0);
+  await expect(page.locator(".route-start.is-muted")).toHaveCount(0);
+});
+
+test("map selection fades other routes until its popup closes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const marker = page.locator(".route-start").first();
+  await expect(marker).toBeAttached();
+  const id = await marker.getAttribute("data-route-id");
+  await marker.dispatchEvent("click");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(marker).toHaveClass(/is-selected/);
+  await expect(marker).toHaveCSS("opacity", "1");
+  const others = page.locator(`.route-start:not([data-route-id="${id}"])`);
+  await expect
+    .poll(() =>
+      others.evaluateAll((markers) =>
+        markers.every((marker) => getComputedStyle(marker).opacity === "0.5"),
+      ),
+    )
+    .toBe(true);
+  await page.getByRole("dialog").press("Escape");
+  await expect(page.locator(".route-start.is-muted")).toHaveCount(0);
+  await expect(marker).not.toHaveClass(/is-selected/);
+});
+
+test("cleaned trail popup sits above controls and stays inside the map", async ({
+  page,
+}) => {
+  await page.goto("/?trail_query=pr-bi-120");
+  await expect(page.locator(".outings li > a").first()).toContainText(
+    "Turtzioz/Trucios",
+  );
+  await expect(page.locator(".outings li > a").first()).not.toContainText(
+    "Turzioz/Trucios Turtzioz/Trucios",
+  );
+  const map = page.locator(".map-canvas");
+  await map.scrollIntoViewIfNeeded();
+  const marker = page.locator(".route-start").first();
+  await expect(marker).toBeAttached();
+  await marker.dispatchEvent("click");
+  const popup = page.getByRole("dialog");
+  await expect(popup.getByRole("heading")).toHaveText("Turtzioz/Trucios");
+  const mapBox = (await map.boundingBox())!;
+  const popupBox = (await popup.boundingBox())!;
+  expect(popupBox.x).toBeGreaterThanOrEqual(mapBox.x);
+  expect(popupBox.y).toBeGreaterThanOrEqual(mapBox.y);
+  expect(popupBox.x + popupBox.width).toBeLessThanOrEqual(
+    mapBox.x + mapBox.width,
+  );
+  expect(popupBox.y + popupBox.height).toBeLessThanOrEqual(
+    mapBox.y + mapBox.height,
+  );
+  // Place controls across the popup to check the actual browser paint order.
+  await page.locator(".map-layer-tiles").evaluate(
+    (el, position) => {
+      Object.assign((el as HTMLElement).style, {
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+        right: "auto",
+      });
+    },
+    { x: popupBox.x - mapBox.x, y: popupBox.y - mapBox.y },
+  );
+  const point = { x: popupBox.x + 20, y: popupBox.y + 20 };
+  expect(
+    await page.evaluate(
+      ({ x, y }) =>
+        !!document.elementFromPoint(x, y)?.closest(".maplibregl-popup"),
+      point,
+    ),
+  ).toBe(true);
+  await page.locator(".maplibregl-ctrl-attrib").evaluate((el, position) => {
+    Object.assign((el as HTMLElement).style, {
+      position: "fixed",
+      left: `${position.x}px`,
+      top: `${position.y}px`,
+      width: "200px",
+      height: "50px",
+    });
+  }, point);
+  expect(
+    await page.evaluate(
+      ({ x, y }) =>
+        !!document.elementFromPoint(x, y)?.closest(".maplibregl-popup"),
+      point,
+    ),
+  ).toBe(true);
+});
+
+test("detail maps reuse solid train markers and station popups", async ({
+  page,
+  request,
+}) => {
+  const data = await (
+    await request.get("/api/v1/outings/?location=bilbao")
+  ).json();
+  const outing = data.results.find(
+    (item: any) => item.public_transport?.stop_count > 0,
+  );
+  expect(outing).toBeTruthy();
+  await page.goto(`/outings/${outing.id}/`);
+  await expect(
+    page.getByRole("button", { name: "Public transport", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  const marker = page.locator(".transport-map-marker").first();
+  await expect(marker).toBeAttached();
+  await expect(marker.locator('svg path[fill-rule="evenodd"]')).toBeAttached();
+  const stop = page.locator(".transport-map-marker:not(.is-cluster)").first();
+  if (!(await stop.count())) {
+    await marker.dispatchEvent("click");
+    const canvas = page.locator(".maplibregl-canvas");
+    await canvas.press("Shift+Equal");
+    await canvas.press("Shift+Equal");
+  }
+  await expect(stop).toBeAttached();
+  await page.locator(".map-canvas").scrollIntoViewIfNeeded();
+  await stop.dispatchEvent("click");
+  await expect(page.locator(".transport-stop-popup")).toBeVisible();
+  await expect(page.locator(".transport-stop-popup")).not.toContainText(
+    /Scheduled service|Transport data: NAP|straight line/,
+  );
+  const popup = page.locator(".transport-popup-shell");
+  await expect(popup).toHaveCSS("z-index", "10");
+});
+
+test("elevation axis always starts at zero instead of negative padding", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/outings/*/elevation/", (route) =>
+    route.fulfill({
+      json: {
+        status: "available",
+        distance_m: 1000,
+        segments: [
+          [
+            { distance_m: 0, elevation_m: 25, longitude: -2.9, latitude: 43.2 },
+            {
+              distance_m: 1000,
+              elevation_m: 680,
+              longitude: -2.89,
+              latitude: 43.2,
+            },
+          ],
+        ],
+      },
+    }),
+  );
+  await page.goto("/outings/1/");
+  const ticks = page.locator(
+    '[data-elevation-chart] svg text[text-anchor="end"]',
+  );
+  await expect(ticks).toHaveCount(6);
+  const labels = await ticks.allTextContents();
+  const elevationLabels = labels.filter((label) => label !== "km").map(Number);
+  expect(elevationLabels[0]).toBe(0);
+  expect(elevationLabels.every((value) => value >= 0)).toBe(true);
 });

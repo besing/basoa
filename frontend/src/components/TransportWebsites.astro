@@ -1,0 +1,32 @@
+---
+import { transportWebsites } from "../scripts/public-transport";
+const links = transportWebsites(Astro.props.transport);
+---
+
+{links.length === 1 && (
+  <span class="transport-websites">
+    <a
+      href={links[0].url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={
+        links[0].operator ? `${links[0].operator} website` : undefined
+      }
+    >
+      Website
+    </a>
+  </span>
+)}
+{links.length > 1 && (
+  <details class="transport-websites">
+    <summary>Website</summary>
+    {links.map((link) => (
+      <span>
+        {link.operator && `${link.operator} · `}
+        <a href={link.url} target="_blank" rel="noopener noreferrer">
+          Website
+        </a>
+      </span>
+    ))}
+  </details>
+)}

@@ -15,13 +15,7 @@ frontend/test-results/
 
 # Local planning documents and development helper (intentionally unpublished).
 /README.md
-/PROJECT-BRIEF.md
-/BILBAO-ROUTE-SAMPLE.md
-/IMPLEMENTATION-PLAN.md
-/ASTRO-DJANGO-MIGRATION-PLAN.md
-/obsolete_LIT-VITE-MIGRATION-PLAN.md
-/IDEAS-FOR-LATER.md
-/DOCKER-SETUP.md
+/implementation-plans
 /dev.sh
 
 # Database exports and private connection credentials.

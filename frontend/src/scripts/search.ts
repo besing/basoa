@@ -1,25 +1,126 @@
+import { websiteLinks } from "./public-transport";
+import { compactSearchParams, searchPath } from "./search-url";
 import {
   fillRoutePreviews,
   rememberRouteGeometries,
   metricIcon,
 } from "./trail-previews";
+import { transportIcon } from "./transport-overlay";
 import { createShapeBadge, routeColor } from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
+  const currentUrl = new URL(window.location.href);
+  currentUrl.search = compactSearchParams(currentUrl.searchParams).toString();
+  if (currentUrl.href !== window.location.href)
+    history.replaceState(
+      history.state,
+      "",
+      currentUrl.pathname + currentUrl.search + currentUrl.hash,
+    );
   const input = form.querySelector<HTMLInputElement>("#location-search")!;
+  const trailName = form.querySelector<HTMLInputElement>("[data-trail-name]")!;
+  const nameSubmit = form.querySelector<HTMLButtonElement>(
+    "[data-trail-name-submit]",
+  )!;
+  let activeTrailQuery =
+    new URLSearchParams(location.search).get("trail_query") || "";
+  const searchByName = () => {
+    if (trailName.value.trim().length < 2) {
+      trailName.setCustomValidity("Enter at least two characters.");
+      trailName.reportValidity();
+      trailName.setCustomValidity("");
+      return;
+    }
+    activeTrailQuery = trailName.value.trim();
+    locationSearchReady();
+    void search();
+  };
+  trailName.addEventListener("input", () => trailName.setCustomValidity(""));
+  nameSubmit.addEventListener("click", searchByName);
+  trailName.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchByName();
+    }
+  });
+  function locationSearchReady() {
+    if (!confirmed) {
+      input.value = place.label;
+      confirmed = true;
+      showSelectedLocation();
+      close();
+      locationStatus.textContent = "";
+    }
+  }
+  const sort = document.querySelector<HTMLSelectElement>("[data-sort]")!;
+  const sortOrder =
+    document.querySelector<HTMLButtonElement>("[data-sort-order]")!;
+  const resultCount = document.querySelector<HTMLElement>(
+    "[data-result-count]",
+  )!;
+  const sortSearch = () => {
+    sort.closest(".results-toolbar")?.scrollIntoView({ block: "nearest" });
+    if (!confirmed) {
+      input.value = place.label;
+      confirmed = true;
+      showSelectedLocation();
+      close();
+      locationStatus.textContent = "";
+    }
+    void search();
+  };
+  sort.addEventListener("change", sortSearch);
+  sortOrder.addEventListener("click", () => {
+    const descending = sortOrder.dataset.order !== "desc";
+    sortOrder.dataset.order = descending ? "desc" : "asc";
+    sortOrder.textContent = descending ? "↓" : "↑";
+    const label = descending ? "Sort ascending" : "Sort descending";
+    sortOrder.setAttribute("aria-label", label);
+    sortOrder.title = label;
+    sortSearch();
+  });
   const radius = form.querySelector<HTMLInputElement>("#radius")!;
   const output = form.querySelector<HTMLOutputElement>("output")!;
   const circular = form.querySelector<HTMLInputElement>(
     '[name="circular_only"]',
   )!;
+  const transport = form.querySelector<HTMLInputElement>(
+    '[name="public_transport_only"]',
+  )!;
+  transport.addEventListener("change", () => void search());
   const list = form.querySelector<HTMLElement>("[role=listbox]")!;
   const locationStatus = form.querySelector<HTMLElement>(
     "[data-location-status]",
   )!;
   const status = document.querySelector<HTMLElement>("[data-search-status]")!;
+  const submit = form.querySelector<HTMLButtonElement>("[data-search-submit]")!;
+  const setLoading = (loading: boolean) => {
+    submit.setAttribute("aria-busy", String(loading && !activeTrailQuery));
+    nameSubmit.setAttribute("aria-busy", String(loading && !!activeTrailQuery));
+    resultsRoot.setAttribute("aria-busy", String(loading));
+  };
   const gps = form.querySelector<HTMLButtonElement>("[data-gps]")!;
   let place = JSON.parse(form.dataset.place!);
   let confirmed = true;
+  const locationDisplay = document.createElement("div");
+  locationDisplay.className = "location-selected-display";
+  locationDisplay.setAttribute("aria-hidden", "true");
+  const inputWrapper = document.createElement("div");
+  inputWrapper.className = "location-input-wrapper";
+  input.before(inputWrapper);
+  inputWrapper.append(input, locationDisplay);
+  function showSelectedLocation() {
+    locationDisplay.replaceChildren();
+    const separator = input.value.lastIndexOf(" · ");
+    const showProvince = confirmed && separator >= 0;
+    inputWrapper.classList.toggle("has-province", showProvince);
+    if (!showProvince) return;
+    const province = document.createElement("span");
+    province.className = "location-province";
+    province.textContent = input.value.slice(separator);
+    locationDisplay.append(input.value.slice(0, separator), province);
+  }
+  showSelectedLocation();
   let options: any[] = [];
   let active = -1;
   let suggestionVersion = 0;
@@ -50,8 +151,11 @@ if (form) {
   function url(page = 1) {
     const params = new URLSearchParams({
       radius: radius.value,
+      public_transport_only: String(transport.checked),
       circular_only: String(circular.checked),
       page: String(page),
+      sort: sort.value,
+      order: sortOrder.dataset.order || "asc",
     });
     if (place.id) params.set("location", place.id);
     else {
@@ -59,7 +163,8 @@ if (form) {
       params.set("latitude", String(place.latitude));
       params.set("longitude", String(place.longitude));
     }
-    return "/?" + params;
+    if (activeTrailQuery) params.set("trail_query", activeTrailQuery);
+    return searchPath(params);
   }
   const resultsRoot = document.querySelector<HTMLElement>("[data-results]")!;
   let nextPage: number | null = Number(resultsRoot.dataset.nextPage) || null;
@@ -94,6 +199,11 @@ if (form) {
           "Ascent",
           x.ascent_m == null ? "Unknown" : `${x.ascent_m} m`,
         ],
+        [
+          "descent",
+          "Descent",
+          x.descent_m == null ? "Unknown" : `${x.descent_m} m`,
+        ],
       ] as const) {
         const item = document.createElement("span");
         item.innerHTML = metricIcon(kind);
@@ -119,6 +229,15 @@ if (form) {
       p.textContent = `${(x.route_distance_m / 1000).toFixed(1)} km away`;
       const tags = document.createElement("div");
       tags.className = "tags";
+      if (x.public_transport?.stop_count > 0) {
+        const badge = document.createElement("span");
+        badge.className = "transport-badge";
+        badge.innerHTML = transportIcon();
+        badge.append("Public Transport");
+        tags.append(badge);
+      }
+      const websites = websiteLinks(x.public_transport);
+      if (websites) tags.append(websites);
       tags.append(createShapeBadge(x.route_shape));
       for (const label of [
         ...x.quality_flags,
@@ -174,8 +293,7 @@ if (form) {
       const ul = resultsRoot.querySelector<HTMLUListElement>(".outings")!;
       appendRoutes(ul, data.results);
       nextPage = data.next_page;
-      resultsRoot.querySelector("[data-result-count]")!.textContent =
-        `${data.count} trails found.`;
+      resultCount.textContent = `${data.count} trails found.`;
       setupMore();
     } catch (error) {
       if (
@@ -209,14 +327,20 @@ if (form) {
     const request = ++version;
     controller?.abort();
     controller = new AbortController();
-    status.textContent = "Updating trails… Previous results remain visible.";
+    status.classList.add("sr-only");
+    status.textContent = "Updating trails…";
+    setLoading(true);
     const target = url(page);
     const query = new URLSearchParams({
       radius_km: radius.value,
+      public_transport_only: String(transport.checked),
       circular_only: String(circular.checked),
       page: String(page),
+      sort: sort.value,
+      order: sortOrder.dataset.order || "asc",
       include: "map",
     });
+    if (activeTrailQuery) query.set("trail_query", activeTrailQuery);
     if (place.id) query.set("location", place.id);
     else {
       query.set("lat", String(place.latitude));
@@ -229,12 +353,10 @@ if (form) {
       if (!response.ok) throw Error("Search unavailable");
       const data = await response.json();
       if (request !== version) return;
+
       const root = document.querySelector<HTMLElement>("[data-results]")!;
       root.replaceChildren();
-      const count = document.createElement("p");
-      count.dataset.resultCount = "";
-      count.textContent = `${data.count} trails found.`;
-      root.append(count);
+      resultCount.textContent = `${data.count} trails found.`;
       rememberRouteGeometries(data.map_results || data.results);
       const ul = document.createElement("ul");
       ul.className = "outings";
@@ -242,7 +364,9 @@ if (form) {
       root.append(ul);
       if (!data.results.length) {
         const empty = document.createElement("p");
-        empty.textContent = "No trails found within this radius.";
+        empty.textContent = activeTrailQuery
+          ? "No trails found matching this name or ID."
+          : "No trails found within this radius.";
         root.append(empty);
       }
       listQuery = new URLSearchParams(query);
@@ -260,19 +384,24 @@ if (form) {
         (error instanceof DOMException && error.name === "AbortError")
       )
         return;
+      status.classList.remove("sr-only");
       status.textContent = `Could not update trails for ${place.label}, ${radius.value} km. Previous results are shown. `;
       const retry = document.createElement("button");
       retry.textContent = "Retry";
       retry.onclick = () => void search(page);
       status.append(retry);
+    } finally {
+      if (request === version) setLoading(false);
     }
   }
   function choose(p: any) {
     originVersion++;
     suggestionVersion++;
     place = p;
+    activeTrailQuery = "";
     confirmed = true;
     input.value = p.label;
+    showSelectedLocation();
     close();
     locationStatus.textContent = "";
     preview(true);
@@ -284,6 +413,7 @@ if (form) {
     suggestionVersion++;
     clearTimeout(suggestTimer);
     invalidate();
+    activeTrailQuery = "";
     place = {
       source: "map",
       label: "Map area",
@@ -292,6 +422,7 @@ if (form) {
     };
     confirmed = true;
     input.value = place.label;
+    showSelectedLocation();
     radius.value = String(area.radius);
     output.value = `${radius.value} km`;
     close();
@@ -318,13 +449,21 @@ if (form) {
     if (active >= 0)
       input.setAttribute("aria-activedescendant", `location-option-${active}`);
   }
+  const clearSelectedLocation = () => {
+    if (!confirmed) return;
+    input.value = "";
+    input.dispatchEvent(new Event("input"));
+  };
+  input.addEventListener("focus", clearSelectedLocation);
+  input.addEventListener("click", clearSelectedLocation);
   input.addEventListener("input", () => {
     confirmed = false;
+    showSelectedLocation();
     originVersion++;
     const current = ++suggestionVersion;
     clearTimeout(suggestTimer);
     close();
-    locationStatus.textContent = `Current results: ${place.label}. Select a suggestion to change location.`;
+    locationStatus.textContent = "";
     const q = input.value.trim();
     if (q.length < 2 || composing) return;
     suggestTimer = setTimeout(async () => {
@@ -338,7 +477,7 @@ if (form) {
         options = data.results;
         drawOptions();
         locationStatus.textContent = options.length
-          ? `${options.length} places found.`
+          ? ""
           : "No matching places found.";
       } catch {
         if (current === suggestionVersion)
@@ -371,10 +510,19 @@ if (form) {
       }
     }
   });
-  input.addEventListener("blur", () => close());
+  input.addEventListener("blur", () => {
+    close();
+    if (!input.value.trim()) {
+      input.value = place.label;
+      confirmed = true;
+      showSelectedLocation();
+      locationStatus.textContent = "";
+    }
+  });
   function invalidate() {
     version++;
     controller?.abort();
+    setLoading(false);
     clearTimeout(timer);
     observer.disconnect();
     moreController?.abort();
@@ -386,10 +534,11 @@ if (form) {
     invalidate();
   });
   radius.addEventListener("input", () => {
+    activeTrailQuery = "";
     invalidate();
     output.value = radius.value + " km";
     preview();
-    status.textContent = "Radius preview — previous results shown.";
+    status.textContent = "";
     if (!dragging)
       timer = setTimeout(() => {
         preview(true);
@@ -429,6 +578,8 @@ if (form) {
   circular.addEventListener("change", () => void search());
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    activeTrailQuery = "";
+    if (confirmed) preview(true);
     void search();
   });
   gps.addEventListener("click", async () => {
@@ -439,7 +590,8 @@ if (form) {
     }
     const current = ++originVersion;
     gps.disabled = true;
-    locationStatus.textContent = "Finding your location…";
+    locationStatus.textContent = "";
+    gps.setAttribute("aria-busy", "true");
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         try {
@@ -474,10 +626,12 @@ if (form) {
               error instanceof Error ? error.message : "Location unavailable.";
         } finally {
           gps.disabled = false;
+          gps.setAttribute("aria-busy", "false");
         }
       },
       (error) => {
         gps.disabled = false;
+        gps.setAttribute("aria-busy", "false");
         if (current === originVersion)
           locationStatus.textContent =
             error.code === 1

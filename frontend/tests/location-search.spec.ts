@@ -32,12 +32,22 @@ test("dropdown selects a place, slider debounces after release, layers and empty
   await expect(page.locator("[data-search-status]")).toHaveText("");
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await expect(page.locator(".maplibregl-ctrl-scale")).toContainText("km");
-  await page.getByRole("combobox").fill("bil");
-  await expect(page.getByRole("option")).toBeVisible();
-  await page.getByRole("combobox").press("ArrowDown");
-  await page.getByRole("combobox").press("Enter");
-  await expect(page.getByRole("combobox")).toHaveValue("Bilbao · Bizkaia");
-  await expect(page).toHaveURL(/location=bilbao/);
+  await page
+    .getByRole("combobox", { name: "Location", exact: true })
+    .fill("bil");
+  await expect(
+    page.locator("#location-options").getByRole("option"),
+  ).toBeVisible();
+  await page
+    .getByRole("combobox", { name: "Location", exact: true })
+    .press("ArrowDown");
+  await page
+    .getByRole("combobox", { name: "Location", exact: true })
+    .press("Enter");
+  await expect(
+    page.getByRole("combobox", { name: "Location", exact: true }),
+  ).toHaveValue("Bilbao · Bizkaia");
+  await expect(page).toHaveURL("/");
   let requests = 0;
   page.on("request", (r) => {
     if (r.url().includes("/api/v1/outings/?")) requests++;
@@ -87,9 +97,9 @@ test("GPS retains exact browser coordinates and names the location", async ({
   );
   await page.goto("/");
   await page.getByRole("button", { name: "Use my location" }).click();
-  await expect(page.getByRole("combobox")).toHaveValue(
-    "Current location · near Bilbao · Bizkaia",
-  );
+  await expect(
+    page.getByRole("combobox", { name: "Location", exact: true }),
+  ).toHaveValue("Current location · near Bilbao · Bizkaia");
   await expect(page).toHaveURL(/origin=gps/);
   expect(new URL(page.url()).searchParams.get("latitude")).toBe("43.25");
   expect(new URL(page.url()).searchParams.get("longitude")).toBe("-2.94");
@@ -99,7 +109,9 @@ test("moving the map offers a viewport search and preserves it on reload", async
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("combobox")).toHaveValue("Bilbao · Bizkaia");
+  await expect(
+    page.getByRole("combobox", { name: "Location", exact: true }),
+  ).toHaveValue("Bilbao · Bizkaia");
   await expect(page.getByText("Straight-line radius:")).toHaveCount(0);
   await expect(
     page.getByText("5–200 km · Shows routes with any part within this radius."),
@@ -112,7 +124,27 @@ test("moving the map offers a viewport search and preserves it on reload", async
   const canvas = page.locator(".maplibregl-canvas");
   await expect(canvas).toBeVisible();
   await canvas.scrollIntoViewIfNeeded();
-  const box = (await canvas.boundingBox())!;
+  let box = (await canvas.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.65);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.65, {
+    steps: 12,
+  });
+  await page.mouse.up();
+  await expect(button).toBeVisible();
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
+  await expect(button).toBeHidden();
+  await expect(
+    page.getByRole("combobox", { name: "Location", exact: true }),
+  ).toHaveValue("Bilbao · Bizkaia");
+  await expect(page.locator("[data-search-submit]")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
+  await canvas.scrollIntoViewIfNeeded();
+  box = (await canvas.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.65);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.65, {
@@ -135,8 +167,171 @@ test("moving the map offers a viewport search and preserves it on reload", async
   await expect(page.locator("#radius-value")).toHaveText(
     `${query.get("radius_km")} km`,
   );
-  await expect(page.getByRole("combobox")).toHaveValue("Map area");
+  await expect(
+    page.getByRole("combobox", { name: "Location", exact: true }),
+  ).toHaveValue("Map area");
   await page.reload();
-  await expect(page.getByRole("combobox")).toHaveValue("Map area");
+  await expect(
+    page.getByRole("combobox", { name: "Location", exact: true }),
+  ).toHaveValue("Map area");
   await expect(page.locator("[data-search-status]")).toHaveText("");
+});
+
+test("location focus clears the selection without losing the current search", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const input = page.getByRole("combobox", { name: "Location", exact: true });
+  await expect(input).toHaveValue("Bilbao · Bizkaia");
+  const province = page.locator(".location-province");
+  await expect(province).toHaveText(" · Bizkaia");
+  await expect(province).toHaveCSS("opacity", "0.6");
+  await expect(province).toBeVisible();
+  await input.click();
+  await expect(province).toBeHidden();
+  await expect(input).toHaveValue("");
+  await page.getByText("Find trails", { exact: true }).click();
+  await expect(input).toHaveValue("Bilbao · Bizkaia");
+  await input.focus();
+  await expect(input).toHaveValue("");
+  await input.fill("bil");
+  await input.click();
+  await expect(input).toHaveValue("bil");
+});
+
+test("updating results shows a CTA spinner without shifting the form", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const button = page.locator("[data-search-submit]");
+  const form = page.locator("[data-search]");
+  const before = await form.boundingBox();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/outings/?**", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-busy", "true");
+  await expect(button.locator(".search-spinner")).toBeVisible();
+  await expect(page.locator("[data-search-status]")).toHaveClass(/sr-only/);
+  expect(await form.boundingBox()).toEqual(before);
+  release();
+  await expect(button).toHaveAttribute("aria-busy", "false");
+  await expect(button.locator(".search-spinner")).toBeHidden();
+  await page.getByRole("combobox", { name: "Location", exact: true }).click();
+  await expect(page.locator("[data-location-status]")).toBeEmpty();
+  expect(await form.boundingBox()).toEqual(before);
+});
+
+test("trail rows link across their full area and render separate elevation metrics", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const row = page.locator(".outings li").first();
+  await expect(row.locator(".trail-metrics > span")).toHaveCount(3);
+  await expect(row.locator(".trail-metrics")).toContainText("Descent:");
+  await page.route("**/api/v1/outings/?**", async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    data.results[0].ascent_m = 123;
+    data.results[0].descent_m = 456;
+    data.results[0].public_transport = { stop_count: 1 };
+    data.results[1].public_transport = { stop_count: 0 };
+    await route.fulfill({ response, json: data });
+  });
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
+  await expect(row.locator(".trail-metrics")).toContainText("Ascent: 123 m");
+  await expect(row.locator(".trail-metrics")).toContainText("Descent: 456 m");
+  await expect(row.locator(".transport-badge")).toHaveText("Public Transport");
+  await expect(row.locator(".transport-badge svg")).toBeVisible();
+  await expect(
+    page.locator(".outings li").nth(1).locator(".transport-badge"),
+  ).toHaveCount(0);
+  const href = await row.locator(":scope > a").getAttribute("href");
+  await row.hover({ position: { x: 5, y: 10 } });
+  await expect(row.locator(":scope > a")).toHaveCSS(
+    "text-decoration-line",
+    "underline",
+  );
+  await row.click({ position: { x: 5, y: 10 } });
+  await expect(page).toHaveURL(new RegExp(href! + "$"));
+});
+
+test("trail name search is nationwide, persists on reload, and Update results ignores it", async ({
+  page,
+}) => {
+  await page.goto("/?origin=custom&latitude=0&longitude=0&radius=5");
+  await expect(page.locator(".outings li")).toHaveCount(0);
+  const name = page.getByLabel("Or: name of trail", { exact: false });
+  const searchButton = page.locator("[data-trail-name-submit]");
+  const buttonBox = (await searchButton.boundingBox())!;
+  const labelBox = (await searchButton.locator("span").last().boundingBox())!;
+  expect(
+    Math.abs(
+      labelBox.x + labelBox.width / 2 - (buttonBox.x + buttonBox.width / 2),
+    ),
+  ).toBeLessThan(1);
+  expect(
+    Math.abs(
+      labelBox.y + labelBox.height / 2 - (buttonBox.y + buttonBox.height / 2),
+    ),
+  ).toBeLessThan(1);
+  await name.fill("pr-gi-47");
+  await page.locator("[data-trail-name-submit]").click();
+  await expect(page.locator(".outings li")).toHaveCount(1);
+  await expect(page.locator(".outings li")).toContainText("Barrio de Olatz");
+  await expect(page).toHaveURL(/trail_query=pr-gi-47/);
+  await page.reload();
+  await expect(name).toHaveValue("pr-gi-47");
+  await expect(page.locator(".outings li")).toHaveCount(1);
+  await name.fill("x");
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
+  await expect(page).not.toHaveURL(/trail_query/);
+  await expect(page.locator(".outings li")).toHaveCount(0);
+  await name.fill("Olatz");
+  await name.press("Enter");
+  await expect(page.locator(".outings li")).not.toHaveCount(0);
+});
+
+test("saved GPS radius survives a delayed basemap camera on reload", async ({
+  page,
+}) => {
+  await page.route(
+    "https://styles.maptoolkit.org/hiking.json",
+    async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await route.fulfill({
+        json: {
+          version: 8,
+          center: [-3.7, 40.4],
+          zoom: 5,
+          sources: {},
+          layers: [],
+        },
+      });
+    },
+  );
+  await page.goto(
+    "/?origin=gps&latitude=43.235362285365966&longitude=-2.9584940558529524&radius=6",
+  );
+  await expect(page.locator(".route-start").first()).toBeAttached();
+  await expect(page.locator(".layer-preview")).toHaveCount(3);
+  const scale = page.locator(".maplibregl-ctrl-scale");
+  await expect
+    .poll(async () => parseFloat((await scale.textContent()) || ""))
+    .toBeLessThanOrEqual(3);
+  await page.waitForTimeout(600);
+  expect(parseFloat((await scale.textContent()) || "")).toBeLessThanOrEqual(3);
+  await page.reload();
+  await expect(page.locator(".layer-preview")).toHaveCount(3);
+  await page.waitForTimeout(600);
+  expect(parseFloat((await scale.textContent()) || "")).toBeLessThanOrEqual(3);
 });

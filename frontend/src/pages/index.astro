@@ -1,4 +1,7 @@
 ---
+import TransportWebsites from "../components/TransportWebsites.astro";
+import { searchPath } from "../scripts/search-url";
+import { transportIcon } from "../scripts/transport-overlay";
 import { locationIcon, routeColor } from "../scripts/route-symbols";
 import TrailMetrics from "../components/TrailMetrics.astro";
 import RouteShape from "../components/RouteShape.astro";
@@ -19,8 +22,13 @@ let candidates: any[] = [];
 const query = new URLSearchParams({
   radius_km: radius,
   page: params.get("page") || "1",
+  public_transport_only: params.get("public_transport_only") || "false",
   circular_only: String(circular),
+  sort: params.get("sort") || "proximity",
+  order: params.get("order") || "asc",
 });
+if (params.get("trail_query"))
+  query.set("trail_query", params.get("trail_query")!);
 try {
   const source = params.get("origin");
   if (source === "gps" || source === "custom" || source === "map") {
@@ -81,7 +89,7 @@ try {
 const pageUrl = (page: number) => {
   const url = new URL(Astro.url);
   url.searchParams.set("page", String(page));
-  return url.pathname + url.search;
+  return searchPath(url.searchParams);
 };
 ---
 
@@ -157,16 +165,50 @@ const pageUrl = (page: number) => {
         value={radius}
       />
     </div>
-    <label class="circular-field">
-      <input
-        name="circular_only"
-        type="checkbox"
-        value="true"
-        checked={circular}
-      />{" "}
-      Only circular routes
-    </label>
-    <button class="button">Update results</button>
+    <div class="search-filters">
+      <label class="filter-option">
+        <input
+          type="checkbox"
+          name="public_transport_only"
+          value="true"
+          checked={params.get("public_transport_only") === "true"}
+        />{" "}
+        Only with public transport nearby
+      </label>
+      <label class="circular-field">
+        <input
+          name="circular_only"
+          type="checkbox"
+          value="true"
+          checked={circular}
+        />{" "}
+        Only circular routes
+      </label>
+    </div>
+    <button class="button search-submit" data-search-submit aria-busy="false">
+      <span class="search-spinner" aria-hidden="true"></span>
+      <span>Update results</span>
+    </button>
+    <div class="trail-name-search">
+      <label for="trail-name">
+        Or: name of trail <span>(optional)</span>
+      </label>
+      <div class="trail-name-row">
+        <input
+          id="trail-name"
+          data-trail-name
+          type="search"
+          value={params.get("trail_query") || ""}
+          placeholder="Trail name or ID, e.g. PR-BI 101"
+          maxlength="120"
+        />
+        <button type="button" data-trail-name-submit aria-busy="false">
+          <span class="search-spinner" aria-hidden="true"></span>
+          <span>Search</span>
+        </button>
+      </div>
+      <small>Search all trails by name or ID, regardless of radius.</small>
+    </div>
   </form>
   {params.get("q") && (
     <section aria-label="Choose a location">
@@ -175,14 +217,17 @@ const pageUrl = (page: number) => {
         {candidates.map((p: any) => (
           <li>
             <a
-              href={
-                "/?" +
+              href={searchPath(
                 new URLSearchParams({
                   location: p.id,
                   radius,
+                  public_transport_only:
+                    params.get("public_transport_only") || "false",
                   circular_only: String(circular),
-                })
-              }
+                  sort: query.get("sort") || "proximity",
+                  order: query.get("order") || "asc",
+                }),
+              )}
             >
               {p.label}
             </a>
@@ -211,7 +256,42 @@ const pageUrl = (page: number) => {
   <section class="trail-results" aria-labelledby="trails-title">
     <div class="section-heading">
       <h2 id="trails-title">Find your next trail</h2>
-      <p>Near, far, and a little off the beaten path.</p>
+    </div>
+    <div class="results-toolbar">
+      <p data-result-count>{result ? `${result.count} trails found.` : ""}</p>
+      <div class="sort-controls">
+        <label for="trail-sort">Sort by</label>
+        <select id="trail-sort" data-sort>
+          <option
+            value="proximity"
+            selected={query.get("sort") === "proximity"}
+          >
+            Distance from location
+          </option>
+          <option value="distance" selected={query.get("sort") === "distance"}>
+            Trail distance
+          </option>
+          <option value="ascent" selected={query.get("sort") === "ascent"}>
+            Ascent
+          </option>
+          <option value="name" selected={query.get("sort") === "name"}>
+            Name
+          </option>
+        </select>
+        <button
+          type="button"
+          data-sort-order
+          data-order={query.get("order")}
+          aria-label={
+            query.get("order") === "desc" ? "Sort ascending" : "Sort descending"
+          }
+          title={
+            query.get("order") === "desc" ? "Sort ascending" : "Sort descending"
+          }
+        >
+          {query.get("order") === "desc" ? "↓" : "↑"}
+        </button>
+      </div>
     </div>
     <div
       data-results
@@ -220,7 +300,6 @@ const pageUrl = (page: number) => {
     >
       {result && (
         <>
-          <p data-result-count>{result.count} trails found.</p>
           <ul class="outings">
             {result.results.map((x: any) => (
               <li>
@@ -246,11 +325,18 @@ const pageUrl = (page: number) => {
                 <TrailMetrics
                   distance={x.walking_distance_m}
                   ascent={x.ascent_m}
+                  descent={x.descent_m}
                 />
                 <p class="trail-meta">
                   {(x.route_distance_m / 1000).toFixed(1)} km away
                 </p>
                 <div class="tags">
+                  {x.public_transport?.stop_count > 0 && (
+                    <span class="transport-badge">
+                      <Fragment set:html={transportIcon()} /> Public Transport
+                    </span>
+                  )}
+                  <TransportWebsites transport={x.public_transport} />
                   <RouteShape shape={x.route_shape} />
                   {x.quality_flags.map((flag: string) => (
                     <span>{flag}</span>
@@ -260,7 +346,13 @@ const pageUrl = (page: number) => {
               </li>
             ))}
           </ul>
-          {!result.results.length && <p>No trails found within this radius.</p>}
+          {!result.results.length && (
+            <p>
+              {params.get("trail_query")
+                ? "No trails found matching this name or ID."
+                : "No trails found within this radius."}
+            </p>
+          )}
           <div data-load-more hidden={!result.next_page}>
             <p data-more-status role="status"></p>
             <button type="button" data-load-more-button>

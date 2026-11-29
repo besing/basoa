@@ -1,6 +1,6 @@
 ---
 import { metricIcon } from "../scripts/trail-previews";
-const { distance, ascent } = Astro.props;
+const { distance, ascent, descent } = Astro.props;
 ---
 
 <div class="trail-metrics">
@@ -13,5 +13,10 @@ const { distance, ascent } = Astro.props;
     <Fragment set:html={metricIcon("ascent")} />
     <span class="sr-only">Ascent: </span>
     {ascent == null ? "Unknown" : `${ascent} m`}
+  </span>
+  <span>
+    <Fragment set:html={metricIcon("descent")} />
+    <span class="sr-only">Descent: </span>
+    {descent == null ? "Unknown" : `${descent} m`}
   </span>
 </div>

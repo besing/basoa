@@ -33,19 +33,12 @@ for (const section of document.querySelectorAll<HTMLElement>(
         return;
       }
       status.textContent = "";
-      section.querySelector<HTMLElement>("[data-elevation-hint]")!.hidden =
-        false;
       scrubber.hidden = false;
       scrubber.max = String(points.length - 1);
-      let min = Infinity,
-        max = -Infinity;
-      for (const point of points) {
-        min = Math.min(min, point.elevation_m);
-        max = Math.max(max, point.elevation_m);
-      }
-      const padding = Math.max(10, (max - min) * 0.1);
-      min -= padding;
-      max += padding;
+      const min = 0;
+      let max = 0;
+      for (const point of points) max = Math.max(max, point.elevation_m);
+      max += Math.max(10, max * 0.1);
       const ns = "http://www.w3.org/2000/svg";
       function node(
         tag: string,
