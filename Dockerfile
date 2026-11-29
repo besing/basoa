@@ -8,8 +8,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY manage.py .
 COPY basoa ./basoa
-# Retain startup compatibility until existing Render overrides are updated.
-COPY weekend_hikes ./weekend_hikes
 COPY trails ./trails
 COPY assets/data ./assets/data
 RUN DJANGO_DEBUG=1 python manage.py collectstatic --noinput \

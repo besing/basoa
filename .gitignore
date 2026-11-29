@@ -31,3 +31,11 @@ frontend/test-results/
 .pg_service.conf
 
 /RENDER-DEPLOYMENT.md
+
+# Local implementation notes and generated design/audit artifacts.
+/1-IMPLEMENTATION-PLAN.md
+/LOCATION-SEARCH-PLAN.md
+/PUBLIC-TRANSPORT-IMPLEMENTATION-PLAN.md
+/PUBLIC-TRANSPORT-OPERATIONS.md
+/RENAMING.md
+/output/
