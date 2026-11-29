@@ -9,7 +9,7 @@ services:
     plan: free
     region: frankfurt
     branch: main
-    autoDeployTrigger: "off"
+    autoDeployTrigger: commit
     dockerfilePath: ./Dockerfile
     dockerContext: .
     # Free instances do not support preDeployCommand. One backend instance only.
@@ -49,7 +49,7 @@ services:
     plan: free
     region: frankfurt
     branch: main
-    autoDeployTrigger: "off"
+    autoDeployTrigger: commit
     dockerfilePath: ./frontend/Dockerfile
     dockerContext: ./frontend
     healthCheckPath: /frontend-health/
