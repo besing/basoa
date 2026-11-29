@@ -4,7 +4,7 @@
 # Free services require public HTTPS communication (no private inbound traffic).
 services:
   - type: web
-    name: weekend-hikes-api
+    name: basoa-api
     runtime: docker
     plan: free
     region: frankfurt
@@ -44,7 +44,7 @@ services:
         value: "1"
 
   - type: web
-    name: weekend-hikes-web
+    name: basoa-web
     runtime: docker
     plan: free
     region: frankfurt
@@ -56,6 +56,6 @@ services:
     envVars:
       - key: DJANGO_INTERNAL_ORIGIN
         fromService:
-          name: weekend-hikes-api
+          name: basoa-api
           type: web
           envVarKey: RENDER_EXTERNAL_URL
