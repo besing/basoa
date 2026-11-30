@@ -45,3 +45,8 @@ services:
         sync: false
       - key: OPEN_METEO_ENABLED
         value: "1"
+      # Public Web Analytics site identifier, not an account credential.
+      - key: CLOUDFLARE_WEB_ANALYTICS_TOKEN
+        value: "7fd0d7eca51045c5a3e9ba08bc041566"
+      - key: CLOUDFLARE_WEB_ANALYTICS_HOSTNAME
+        value: basoa.benjaminsinger.de

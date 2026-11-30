@@ -1,7 +1,18 @@
 ---
 import "../styles/site.css";
-const { title = "Basoa - Discover official hiking trails in Spain" } = Astro.props;
+const {
+  title = "Basoa - Discover official hiking trails in Spain",
+  noindex = false,
+} = Astro.props;
 Astro.response.headers.set("Cache-Control", "no-store");
+// Runtime settings keep development and preview hosts out of analytics.
+const analyticsToken = process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
+const analyticsHostname = process.env.CLOUDFLARE_WEB_ANALYTICS_HOSTNAME?.trim();
+const analyticsEnabled =
+  import.meta.env.PROD &&
+  !!analyticsToken &&
+  !!analyticsHostname &&
+  Astro.url.hostname === analyticsHostname;
 ---
 
 <html lang="en">
@@ -9,6 +20,7 @@ Astro.response.headers.set("Cache-Control", "no-store");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f3eb" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
@@ -55,6 +67,18 @@ Astro.response.headers.set("Cache-Control", "no-store");
     <footer class="site-footer">
       <a href="/">Basoa</a>
       <p>Discover official hiking trails in Spain.</p>
+      <nav class="footer-legal" aria-label="Legal information">
+        <a href="/legal/">Legal notice</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
     </footer>
+    {analyticsEnabled && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      />
+    )}
   </body>
 </html>

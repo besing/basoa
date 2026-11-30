@@ -1,0 +1,19 @@
+---
+import Base from "./Base.astro";
+import { legalDraft, legalUpdated } from "../content/legal";
+const { title } = Astro.props;
+---
+
+<Base title={`${title} · Basoa`} noindex={legalDraft}>
+  <article class="legal-page">
+    <h1>{title}</h1>
+    <p class="legal-updated">Last updated: {legalUpdated}</p>
+    {legalDraft && (
+      <p class="legal-draft">
+        Draft — contact details and privacy review must be completed before
+        publication.
+      </p>
+    )}
+    <slot />
+  </article>
+</Base>

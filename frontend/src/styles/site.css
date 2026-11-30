@@ -1383,3 +1383,50 @@ details.transport-websites > span {
   position: relative;
   z-index: 2;
 }
+
+.site-footer {
+  flex-wrap: wrap;
+}
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.site-footer .footer-legal a {
+  font-family: "DM Sans", sans-serif;
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.legal-page {
+  max-width: 70ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.legal-page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  margin-block: 0 12px;
+}
+.legal-page h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-block: 32px 12px;
+}
+.legal-page p,
+.legal-page li {
+  margin-block: 0 16px;
+}
+.legal-page ul {
+  padding-inline-start: 24px;
+}
+.legal-updated {
+  color: var(--olive);
+  font-size: 0.875rem;
+}
+.legal-draft {
+  border-inline-start: 3px solid var(--olive);
+  padding: 12px 16px;
+  background: var(--wash);
+}

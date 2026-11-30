@@ -1,0 +1,83 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { operator } from "../content/legal";
+---
+
+<Legal title="Legal notice">
+  <h2>About this project</h2>
+  <p>
+    Basoa is a private, non-commercial project based in Spain. It helps people
+    discover hiking routes using public trail, transport and weather
+    information. It is not a tour operator or an official source of trail
+    closures.
+  </p>
+  <h2>Operator and contact</h2>
+  {operator.name && (
+    <p>
+      {operator.name}
+      <br />
+      {operator.country}
+    </p>
+  )}
+  {operator.email && (
+    <p>
+      <a href={`mailto:${operator.email}`}>{operator.email}</a>
+    </p>
+  )}
+  <p>
+    For information about personal data and website analytics, see the{" "}
+    <a href="/privacy/">privacy notice</a>.
+  </p>
+  <h2>Planning a walk</h2>
+  <p>
+    Route descriptions, distances, elevation, weather and transport information
+    can be incomplete or out of date. A listed route does not guarantee that it
+    is open, accessible or suitable for your experience or the current
+    conditions.
+  </p>
+  <p>
+    Before travelling, check official notices, local restrictions, weather
+    warnings and current transport timetables. Assess the terrain, daylight and
+    equipment you need. Basoa is a planning aid and does not replace an
+    appropriate map or your judgement outdoors.
+  </p>
+  <h2>Data sources and credits</h2>
+  <ul>
+    <li>
+      Trail catalogue and track coordinates: © Federación Española de Deportes
+      de Montaña y Escalada (FEDME),{" "}
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Basoa derives outing selections, elevation summaries and simplified map
+      geometry from this data.
+    </li>
+    <li>
+      Province boundaries and aerial imagery: © Instituto Geográfico Nacional de
+      España (IGN), through <a href="https://www.ign.es/">IGN</a> and PNOA.
+    </li>
+    <li>
+      Maps: <a href="https://www.maptoolkit.org/">Maptoolkit</a>,{" "}
+      <a href="https://openfreemap.org/">OpenFreeMap</a> and{" "}
+      <a href="https://www.openstreetmap.org/copyright">
+        OpenStreetMap contributors
+      </a>
+      . Layer-specific credits appear on the maps.
+    </li>
+    <li>
+      Place search: <a href="https://www.geoapify.com/">Geoapify</a>.
+    </li>
+    <li>
+      Weather forecasts: <a href="https://open-meteo.com/">Open-Meteo</a>.
+    </li>
+    <li>
+      Public transport datasets:{" "}
+      <a href="https://nap.transportes.gob.es/">NAP</a>, Ministerio de
+      Transportes y Movilidad Sostenible, under its{" "}
+      <a href="https://nap.transportes.gob.es/licencia-datos">data licence</a>{" "}
+      and the relevant operator attributions.
+    </li>
+  </ul>
+  <p>
+    Third-party data remains subject to its source licence. Links to other
+    websites open services operated under their own terms and privacy policies.
+  </p>
+</Legal>

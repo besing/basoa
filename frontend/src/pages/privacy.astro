@@ -1,0 +1,121 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { operator } from "../content/legal";
+---
+
+<Legal title="Privacy">
+  <h2>Who is responsible</h2>
+  <p>
+    Basoa is a private, non-commercial project operated from Spain
+    {operator.name ? ` by ${operator.name}` : ""}.
+  </p>
+  {operator.email && (
+    <p>
+      For privacy questions or to exercise your rights, email{" "}
+      <a href={`mailto:${operator.email}`}>{operator.email}</a>.
+    </p>
+  )}
+  <h2>Visiting the site</h2>
+  <p>
+    Delivering pages requires processing your IP address, requested URL, browser
+    information and request time. Hosting and error logs can contain this
+    information, including search parameters. These are used to deliver the
+    site, diagnose faults and prevent abuse, on the basis of legitimate
+    interests in running a secure, functional service (GDPR Article 6(1)(f)).
+  </p>
+  <p>
+    The application is hosted by <a href="https://render.com/privacy">Render</a>{" "}
+    in Frankfurt. The database is provided by{" "}
+    <a href="https://neon.com/privacy-policy">Neon</a>. Hosting in Europe does
+    not mean all provider processing takes place exclusively in Europe.
+  </p>
+  <h2>Place searches and your location</h2>
+  <p>
+    When you type a place name, Basoa sends the search text through its server
+    to <a href="https://www.geoapify.com/privacy-policy/">Geoapify</a>. If you
+    select “use my location” and grant your browser permission, your coordinates
+    are sent to Basoa and to Geoapify to find a nearby place. This feature is
+    optional; you can type a place instead.
+  </p>
+  <p>
+    Basoa does not forward your browser’s IP address to Geoapify as part of
+    these application requests. Search results are cached and resolved places
+    become part of the shared place catalogue. They are not saved as a personal
+    location history. Cache expiry controls reuse and does not itself delete
+    database records.
+  </p>
+  <p>
+    The browser permission for location can be withdrawn in your browser
+    settings. Search coordinates may appear in the page address and browser
+    history, so check a link before sharing it.
+  </p>
+  <h2>Maps and weather</h2>
+  <p>
+    Displaying a map connects your browser directly to map providers. They
+    receive your IP address and technical request information; tile requests
+    also reveal the area of the map being viewed. The hiking layer uses{" "}
+    <a href="https://www.maptoolkit.org/privacy">Maptoolkit</a> and its map
+    infrastructure, the standard layer uses{" "}
+    <a href="https://openfreemap.org/privacy/">OpenFreeMap</a>, and aerial
+    imagery uses IGN/PNOA. These requests provide the map you are viewing.
+  </p>
+  <p>
+    Weather is requested by Basoa’s server from Open-Meteo for route locations,
+    rather than your browser’s precise location. Opening a directions or
+    transport link takes you to an external provider with its own privacy
+    policy.
+  </p>
+  <h2>Audience measurement</h2>
+  <p>
+    Basoa uses{" "}
+    <a href="https://developers.cloudflare.com/web-analytics/about/">
+      Cloudflare Web Analytics
+    </a>{" "}
+    on its production hostname to understand visits, page views, referrers and
+    page performance. The browser loads Cloudflare’s beacon and sends
+    measurement requests to Cloudflare, which necessarily receives the network
+    connection information.
+  </p>
+  <p>
+    Cloudflare states that Web Analytics does not use analytics cookies or local
+    storage and does not fingerprint visitors. Its documentation says URL query
+    strings are not logged. Basoa adds no custom events, user IDs, advertising
+    tags or session recordings. Statistics are estimates rather than a count of
+    identifiable people.
+  </p>
+  <p>
+    Cloudflare documents a six-month analytics reporting window, with unsampled
+    beacon data retained for seven days and sampled data thereafter. See its{" "}
+    <a href="https://developers.cloudflare.com/web-analytics/faq/">
+      analytics documentation
+    </a>{" "}
+    and <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.
+  </p>
+  <h2>Cookies and browser storage</h2>
+  <p>
+    Basoa does not set advertising or analytics cookies. Place search can set a
+    first-party <code>csrftoken</code> security cookie to protect location
+    requests against forgery. Its configured default lifetime is approximately
+    one year, and it may be renewed when used. Administrator login uses separate
+    security and session cookies.
+  </p>
+  <p>
+    Search and map results are temporarily held in page memory. Basoa does not
+    use local storage or session storage to retain a visitor profile. Fonts are
+    served from this website. You can manage cookies and location permission in
+    your browser settings.
+  </p>
+  <h2>Your rights</h2>
+  <p>
+    Where applicable, you can request access, correction, deletion, restriction
+    or portability of your personal data. You can object to processing based on
+    legitimate interests and withdraw any consent without affecting earlier
+    lawful processing. Basoa does not make automated decisions with legal or
+    similarly significant effects.
+  </p>
+  <p>
+    You can complain to the{" "}
+    <a href="https://www.aepd.es/">Spanish Data Protection Agency (AEPD)</a>, or
+    the supervisory authority where you live or work.
+  </p>
+</Legal>
