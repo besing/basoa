@@ -5,6 +5,8 @@
 :{$PORT:10000} {
 	# Render terminates TLS. Overwrite client forwarding headers at this boundary.
 	# Set PUBLIC_SCHEME=http only for local container verification.
+	@admin path /admin /admin/*
+	header @admin >Cache-Control "private, no-store, no-transform"
 	@compressible {
 		not path /admin/* /api/schema/*
 		not header Cookie *
