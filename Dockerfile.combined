@@ -1,0 +1,31 @@
+FROM node:24.11.1-trixie-slim AS frontend-build
+WORKDIR /app/frontend
+ENV ASTRO_TELEMETRY_DISABLED=1
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build && npm prune --omit=dev
+
+FROM caddy:2.10.2 AS ingress
+FROM python:3.13.9-slim-trixie AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ASTRO_TELEMETRY_DISABLED=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends gdal-bin libgeos-c1t64 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=frontend-build /usr/local/bin/node /usr/local/bin/node
+COPY --from=ingress /usr/bin/caddy /usr/local/bin/caddy
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY manage.py ./
+COPY basoa/ ./basoa/
+COPY trails/ ./trails/
+COPY deploy/ ./deploy/
+COPY --from=frontend-build /app/frontend/dist ./frontend/dist
+COPY --from=frontend-build /app/frontend/node_modules ./frontend/node_modules
+COPY --from=frontend-build /app/frontend/package.json ./frontend/package.json
+RUN caddy validate --config /app/deploy/Caddyfile.render --adapter caddyfile \
+    && DJANGO_DEBUG=1 python manage.py collectstatic --noinput \
+    && useradd --create-home app && chown app:app /app /app/frontend
+USER app
+EXPOSE 10000
+CMD ["python", "deploy/combined.py"]

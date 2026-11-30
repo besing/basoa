@@ -206,7 +206,9 @@ class TransportIntegrationTests(TestCase):
                 self.assertEqual(len(features), 1)
                 properties = features[0]['properties']
                 self.assertEqual(len(properties['outing_ids']), 31)
-                self.assertEqual(len(properties['members']), 2)
+                self.assertNotIn('members', properties)
+                self.assertNotIn('websites', properties)
+                self.assertTrue(all(key in response.json()['websites'] for key in properties['website_ids']))
                 self.assertEqual(properties['icon'], 'bus')
                 self.assertEqual(properties['service_verification'], 'scheduled')
                 self.assertEqual(len(self.client.get('/api/v1/transport-stops/', {**query, 'circular_only': 'true'}).json()['features'][0]['properties']['outing_ids']), 1)

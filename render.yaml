@@ -1,29 +1,30 @@
-# Existing Render service identifiers stay stable to avoid provisioning replacements.
-# The application is Basoa; see RENAMING.md for dashboard rename steps.
-# Free pilot: the database is provisioned separately on Neon.
-# Free services require public HTTPS communication (no private inbound traffic).
+# Survivor: existing basoa-web (preserves its hostname). Neon stays separate.
+# Copy the existing backend secret/configuration to web before applying.
+# Removing basoa-api here does NOT suspend it: suspend after verified cutover.
 services:
   - type: web
-    name: basoa-api
+    name: basoa-web
     runtime: docker
     plan: free
     region: frankfurt
     branch: main
     autoDeployTrigger: commit
-    dockerfilePath: ./Dockerfile
+    dockerfilePath: ./Dockerfile.combined
     dockerContext: .
     # Free instances do not support preDeployCommand. One backend instance only.
     # Schema migrations run at startup; catalogue processing stays local.
-    dockerCommand: python -m basoa.deploy
-    healthCheckPath: /health/
+    dockerCommand: python deploy/combined.py
+    healthCheckPath: /live/
     envVars:
       - key: DJANGO_DEBUG
         value: "0"
       - key: DJANGO_SECRET_KEY
-        generateValue: true
+        sync: false
       - key: DJANGO_TRUST_PROXY
         value: "1"
-      # Set the exact frontend HTTPS origin after Render assigns its URL.
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "localhost,127.0.0.1,basoa.benjaminsinger.de"
+      # Preserve the existing public HTTPS origin.
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
         sync: false
       - key: PGHOST
@@ -42,20 +43,3 @@ services:
         sync: false
       - key: OPEN_METEO_ENABLED
         value: "1"
-
-  - type: web
-    name: basoa-web
-    runtime: docker
-    plan: free
-    region: frankfurt
-    branch: main
-    autoDeployTrigger: commit
-    dockerfilePath: ./frontend/Dockerfile
-    dockerContext: ./frontend
-    healthCheckPath: /frontend-health/
-    envVars:
-      - key: DJANGO_INTERNAL_ORIGIN
-        fromService:
-          name: basoa-api
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL

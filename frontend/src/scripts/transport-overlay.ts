@@ -49,9 +49,19 @@ export function createTransportOverlay(
     new URLSearchParams(initialQuery).get("public_transport_only") === "true";
   let lastTransportFilter = enabled;
   let selected: number | null = null;
-  let query = initialQuery;
-  let loadedQuery = initialFeatures !== undefined ? initialQuery : "";
+  function membershipQuery(value: string) {
+    const params = new URLSearchParams(value);
+    for (const key of ["sort", "order", "page", "include"]) params.delete(key);
+    params.sort();
+    return params.toString();
+  }
+  let query = membershipQuery(initialQuery);
+  let loadedQuery = initialFeatures !== undefined ? query : "";
   let features: Feature[] = initialFeatures || [];
+  const madridDay = () =>
+    new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Madrid" });
+  let loadedDay = madridDay();
+  let loadedAt = Date.now();
   let controller: AbortController | null = null;
   let generation = 0;
   let popup: Popup | null = null;
@@ -245,7 +255,11 @@ export function createTransportOverlay(
   }
   async function load() {
     if (!enabled) return;
-    if (loadedQuery === query) {
+    if (
+      loadedQuery === query &&
+      loadedDay === madridDay() &&
+      Date.now() - loadedAt < 300_000
+    ) {
       message.textContent = features.length
         ? ""
         : "No qualifying stops near these trails";
@@ -266,8 +280,20 @@ export function createTransportOverlay(
       if (!response.ok) throw Error();
       const data = await response.json();
       if (request !== generation) return;
-      features = data.features;
+      features = data.features.map((feature: Feature) => ({
+        ...feature,
+        properties: {
+          ...feature.properties,
+          websites: feature.properties.website_ids
+            ? feature.properties.website_ids.map(
+                (id: string) => data.websites[id],
+              )
+            : feature.properties.websites || [],
+        },
+      }));
       loadedQuery = query;
+      loadedDay = madridDay();
+      loadedAt = Date.now();
       selectedStatus = data.transport_data?.status;
       message.textContent = features.length
         ? ""
@@ -321,7 +347,12 @@ export function createTransportOverlay(
         params.set("lat", String(parameters.lat));
         params.set("lon", String(parameters.lon));
       }
-      query = params.toString();
+      const nextQuery = membershipQuery(params.toString());
+      if (nextQuery === query) {
+        if (enabled) void load();
+        return;
+      }
+      query = nextQuery;
       generation++;
       controller?.abort();
       features = [];

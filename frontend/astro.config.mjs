@@ -4,6 +4,12 @@ const backend = process.env.DJANGO_INTERNAL_ORIGIN || "http://127.0.0.1:8000";
 export default defineConfig({
   output: "server",
   adapter: node({ mode: "standalone" }),
+  security: {
+    allowedDomains: [
+      { hostname: "basoa.benjaminsinger.de" },
+      { hostname: "basoa-web.onrender.com" },
+    ],
+  },
   vite: {
     server: {
       proxy: {

@@ -62,6 +62,20 @@ class OriginSerializer(serializers.Serializer):
     longitude = serializers.FloatField()
 
 
+class MapOutingSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField()
+    route_code = serializers.CharField()
+    category = serializers.CharField()
+    route_shape = serializers.CharField()
+    walking_distance_m = serializers.IntegerField()
+    ascent_m = serializers.IntegerField(allow_null=True)
+    descent_m = serializers.IntegerField(allow_null=True)
+    notices = serializers.ListField(child=serializers.DictField())
+    trailhead = serializers.DictField()
+    geometry = serializers.DictField()
+
+
 class SearchResponseSerializer(serializers.Serializer):
     transport_data = serializers.DictField()
     count = serializers.IntegerField()
@@ -71,7 +85,7 @@ class SearchResponseSerializer(serializers.Serializer):
     next_page = serializers.IntegerField(allow_null=True)
     previous_page = serializers.IntegerField(allow_null=True)
     results = OutingSerializer(many=True)
-    map_results = OutingSerializer(many=True, required=False)
+    map_results = MapOutingSerializer(many=True, required=False)
 
 
 class DetailSerializer(OutingSerializer):

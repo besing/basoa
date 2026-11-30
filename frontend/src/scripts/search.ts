@@ -1,3 +1,4 @@
+import { createMapResultCache } from "./map-result-cache";
 import { websiteLinks } from "./public-transport";
 import { compactSearchParams, searchPath } from "./search-url";
 import {
@@ -9,6 +10,7 @@ import { transportIcon } from "./transport-overlay";
 import { createShapeBadge, routeColor } from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
+  const mapCache = createMapResultCache();
   const currentUrl = new URL(window.location.href);
   currentUrl.search = compactSearchParams(currentUrl.searchParams).toString();
   if (currentUrl.href !== window.location.href)
@@ -346,12 +348,16 @@ if (form) {
       query.set("lat", String(place.latitude));
       query.set("lon", String(place.longitude));
     }
+    const cachedMap = mapCache.get(query);
+    if (cachedMap) query.delete("include");
     try {
       const response = await fetch("/api/v1/outings/?" + query, {
         signal: controller.signal,
       });
       if (!response.ok) throw Error("Search unavailable");
       const data = await response.json();
+      if (cachedMap) data.map_results = cachedMap;
+      else if (data.map_results) mapCache.set(query, data.map_results);
       if (request !== version) return;
 
       const root = document.querySelector<HTMLElement>("[data-results]")!;

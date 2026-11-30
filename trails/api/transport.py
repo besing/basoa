@@ -1,3 +1,4 @@
+from .cache import public_json_cache
 """Map overlay for the same complete, filtered outing set as the overview."""
 from django.contrib.gis.geos import Point
 from drf_spectacular.utils import extend_schema
@@ -14,9 +15,11 @@ class TransportMapSerializer(serializers.Serializer):
     type = serializers.ChoiceField(choices=['FeatureCollection'])
     features = serializers.ListField(child=serializers.DictField())
     transport_data = serializers.DictField()
+    websites = serializers.DictField(child=serializers.DictField())
 
 
 @extend_schema(parameters=[SearchSerializer], responses=TransportMapSerializer)
+@public_json_cache
 @api_view(['GET'])
 def stops(request):
     query = SearchSerializer(data=request.query_params)
@@ -28,4 +31,19 @@ def stops(request):
         records = filter_transport(records)
     records = records.select_related(None).prefetch_related(None).only('pk', 'public_transport')
     features = station_features((outing.pk, outing_transport(outing, detail=True)) for outing in records.iterator(chunk_size=100))
-    return Response(dict(type='FeatureCollection', features=features, transport_data=catalogue_status()))
+    # Lookup by full website record, preserving distinct operator/source metadata.
+    import json
+    websites, identities = {}, {}
+    for feature in features:
+        properties = feature['properties']
+        properties.pop('members', None)
+        references = []
+        for website in properties.pop('websites', []):
+            identity = json.dumps(website, sort_keys=True)
+            if identity not in identities:
+                key = str(len(identities))
+                identities[identity] = key
+                websites[key] = website
+            references.append(identities[identity])
+        properties['website_ids'] = references
+    return Response(dict(type='FeatureCollection', features=features, websites=websites, transport_data=catalogue_status()))

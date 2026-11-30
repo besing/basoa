@@ -8,6 +8,12 @@ from trails.api import locations, transport
 from drf_spectacular.views import SpectacularAPIView
 
 
+def process_health(request):
+    response = JsonResponse({"process": "ready"})
+    response["Cache-Control"] = "no-store"
+    return response
+
+
 def health(request):
     try:
         with connection.cursor() as cursor:
@@ -32,5 +38,6 @@ urlpatterns = [
     path("api/v1/outings/<int:pk>/weather/", api.weather),
     path("outings/<int:pk>/track.gpx", views.gpx, name="outing-gpx"),
     path("health/", health, name="health"),
+    path("process-health/", process_health, name="process-health"),
     path("admin/", admin.site.urls),
 ]

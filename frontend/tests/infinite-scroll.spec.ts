@@ -34,7 +34,7 @@ test("appends exactly 25, keeps map results and resets the list on a new search"
   expect(new URL(request.url()).searchParams.has("include")).toBe(false);
   await expect(page.locator(".outings li")).toHaveCount(50);
   const ids = await page
-    .locator(".outings li a")
+    .locator(".outings li > a")
     .evaluateAll((links) =>
       links.map((a) => (a as HTMLAnchorElement).pathname),
     );

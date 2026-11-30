@@ -276,6 +276,25 @@ export interface components {
       results: components["schemas"]["Location"][];
       attribution: string;
     };
+    MapOuting: {
+      id: number;
+      name: string;
+      route_code: string;
+      category: string;
+      route_shape: string;
+      walking_distance_m: number;
+      ascent_m: number | null;
+      descent_m: number | null;
+      notices: {
+        [key: string]: unknown;
+      }[];
+      trailhead: {
+        [key: string]: unknown;
+      };
+      geometry: {
+        [key: string]: unknown;
+      };
+    };
     /**
      * @description * `asc` - asc
      *     * `desc` - desc
@@ -357,7 +376,7 @@ export interface components {
       next_page: number | null;
       previous_page: number | null;
       results: components["schemas"]["Outing"][];
-      map_results?: components["schemas"]["Outing"][];
+      map_results?: components["schemas"]["MapOuting"][];
     };
     /**
      * @description * `proximity` - proximity
@@ -383,6 +402,11 @@ export interface components {
       }[];
       transport_data: {
         [key: string]: unknown;
+      };
+      websites: {
+        [key: string]: {
+          [key: string]: unknown;
+        };
       };
     };
     /**

@@ -1,3 +1,4 @@
+from .cache import public_json_cache
 from urllib.parse import urlencode
 from django.contrib.gis.geos import Point
 from django.core.paginator import Paginator, EmptyPage
@@ -48,6 +49,16 @@ def present(outing, geometry=False):
     return result
 
 
+def present_map(outing):
+    ascent, descent, _, _ = track_elevation_summary(outing.trail)
+    return dict(id=outing.pk, name=display_name(outing.name), route_code=outing.trail.route_code,
+                category=outing.trail.category, route_shape=outing.route_shape,
+                walking_distance_m=outing.walking_length_m, ascent_m=ascent, descent_m=descent,
+                trailhead=dict(latitude=outing.walking_start.y, longitude=outing.walking_start.x),
+                notices=[dict(summary=n.summary, source_url=n.source_url) for n in outing.trail.current_notices],
+                geometry=dict(type='MultiLineString', coordinates=outing.map_geometry.coords))
+
+
 @extend_schema(responses=OriginSerializer(many=True))
 @api_view(["GET"])
 def origins(request):
@@ -55,6 +66,7 @@ def origins(request):
 
 
 @extend_schema(operation_id="search_outings", parameters=[SearchSerializer], responses=SearchResponseSerializer)
+@public_json_cache
 @api_view(["GET"])
 def search(request):
     query = SearchSerializer(data=request.query_params)
@@ -91,10 +103,14 @@ def search(request):
         from django.contrib.gis.db.models import MultiLineStringField
         from django.db.models import F, Func, Value
         # Display simplification only; full source tracks and distance filters remain unchanged.
-        mapped = records.defer('geometry').annotate(map_geometry=Func(
+        mapped = records.select_related(None).select_related('trail').only(
+            'id', 'name', 'route_shape', 'walking_length_m', 'walking_start', 'trail_id',
+            'trail__id', 'trail__route_code', 'trail__category', 'trail__track_ascent_m',
+            'trail__track_descent_m', 'trail__track_elevation_min_m', 'trail__track_elevation_max_m'
+        ).annotate(map_geometry=Func(
             F('geometry'), Value(0.00005), function='ST_SimplifyPreserveTopology',
             output_field=MultiLineStringField(srid=4326)))
-        payload['map_results'] = [present(record, True) for record in mapped]
+        payload['map_results'] = [present_map(record) for record in mapped]
     return Response(SearchResponseSerializer(payload).data)
 
 

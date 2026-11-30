@@ -1,0 +1,46 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT:10000} {
+	# Render terminates TLS. Overwrite client forwarding headers at this boundary.
+	# Set PUBLIC_SCHEME=http only for local container verification.
+	@compressible {
+		not path /admin/* /api/schema/*
+		not header Cookie *
+		not header Authorization *
+	}
+	encode @compressible {
+		gzip 1
+		minimum_length 512
+		match {
+			header Content-Type text/*
+			header Content-Type application/json*
+			header Content-Type application/javascript*
+			header Content-Type application/xhtml+xml*
+			header Content-Type image/svg+xml*
+			header Content-Type application/gpx+xml*
+		}
+	}
+	handle /live/ {
+		reverse_proxy 127.0.0.1:8001
+	}
+	@django path /api/* /admin /admin/* /health/ /process-health/ /outings/*/track.gpx
+	handle @django {
+		reverse_proxy 127.0.0.1:8000 {
+			header_up X-Forwarded-Proto {$PUBLIC_SCHEME:https}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+	handle /static/* {
+		root * /app/staticfiles
+		uri strip_prefix /static
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:4321 {
+			header_up X-Forwarded-Proto {$PUBLIC_SCHEME:https}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+}
