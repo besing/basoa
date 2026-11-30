@@ -16,6 +16,8 @@ services:
     dockerCommand: python deploy/combined.py
     healthCheckPath: /live/
     envVars:
+      - key: DJANGO_INTERNAL_ORIGIN
+        value: "http://127.0.0.1:8000"
       - key: DJANGO_DEBUG
         value: "0"
       - key: DJANGO_SECRET_KEY
