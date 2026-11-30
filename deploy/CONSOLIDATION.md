@@ -83,7 +83,9 @@ checks. Responses remain private/no-store at HTTP caches. Weather caching is unc
 6. Configure an external HTTP **GET** monitor for
    `https://basoa-web.onrender.com/live/` at five minutes, expecting 200 and
    `processes: ready`. Enable failure notifications through the monitor account.
-   UptimeRobot's published free plan supports this interval. Do not ping the
+   On UptimeRobot's free plan, use **Keyword monitoring**: it sends GET, while
+   free HTTP monitoring uses HEAD. Alert when `"processes": "ready"` is absent.
+   Keep email alerts enabled and the interval at five minutes. Do not ping the
    homepage or database diagnostic. Do not start the monitor before step 5.
 7. Observe idle Neon scale-to-zero and public Render responsiveness, then a real
    database wake on browsing. Check usage at 24–48 hours and after one week.
@@ -104,5 +106,23 @@ Playwright tests and two mobile consolidation tests passed. The final combined
 image handled 142 mixed requests from three continuous visitors in 90 seconds
 under 512 MiB and 0.1 CPU with no errors: p95 7.299 seconds, maximum 14.185
 seconds, cgroup memory peak 362.1 MiB, no OOM. Heavy cold searches can still take
-seconds on this CPU. Hosted account checks, cutover, old API suspension and
-external monitoring are pending; these local results are not a deployed-state claim.
+seconds on this CPU. The live cutover and external monitoring were subsequently verified as described below.
+
+## Live rollout verified
+
+On 30 November 2026 the combined service went live at
+https://basoa.benjaminsinger.de/ . The standalone API is suspended with automatic
+deploys off. The existing web service stays on the free plan; its automatic deploys
+and Blueprint auto-sync are restored. No additional Render service was created.
+
+Production checks passed for liveness, search, transport, elevation, full track, GPX,
+static files and admin CSRF. The image removes Caddy's inherited file capability so
+it executes in Render's restricted runtime. Admin responses carry
+`private, no-store, no-transform` to prevent edge compression.
+
+A free five-minute UptimeRobot keyword monitor checks the ready process response
+using GET and has email alerts enabled. Its initial check reported Up (234 ms).
+Neon was observed suspended while liveness still returned 200 in 0.23 seconds.
+A subsequent real homepage visit woke the database and rendered 25 route cards
+with HTTP 200 in 3.29 seconds. Platform restarts or missed monitor checks can still
+cause cold starts; later usage reviews remain manual.
