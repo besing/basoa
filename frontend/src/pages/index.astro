@@ -15,6 +15,7 @@ import {
 } from "../scripts/route-symbols";
 import TrailMetrics from "../components/TrailMetrics.astro";
 import RouteShape from "../components/RouteShape.astro";
+import MapCanvas from "../components/MapCanvas.astro";
 import Base from "../layouts/Base.astro";
 import { api } from "../server/django-api";
 const params = new URLSearchParams(Astro.url.searchParams);
@@ -305,7 +306,7 @@ const pageUrl = (page: number) => {
     data-radius={radius}
     data-endpoint={"/api/v1/outings/?" + query + "&include=map"}
   >
-    <div class="map-canvas"></div>
+    <MapCanvas />
     <p data-map-status></p>
     <noscript>Enable JavaScript to view the map.</noscript>
   </section>

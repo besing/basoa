@@ -2,6 +2,7 @@
 import { transportModeLinks } from "../../scripts/public-transport";
 import { routeColor } from "../../scripts/route-symbols";
 import RouteShape from "../../components/RouteShape.astro";
+import MapCanvas from "../../components/MapCanvas.astro";
 import Base from "../../layouts/Base.astro";
 import { api } from "../../server/django-api";
 let outing: any;
@@ -153,7 +154,7 @@ const measurement = (value: any, suffix = " m") =>
             <option value="satellite">Satellite</option>
           </select>
         </label>
-        <div class="map-canvas"></div>
+        <MapCanvas />
         <p data-map-status></p>
         <noscript>Enable JavaScript to view the map.</noscript>
       </section>

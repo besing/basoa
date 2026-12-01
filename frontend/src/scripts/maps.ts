@@ -9,6 +9,13 @@ import "maplibre-gl/dist/maplibre-gl.css";
 for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
   const status = section.querySelector<HTMLElement>("[data-map-status]")!;
   const canvas = section.querySelector<HTMLElement>(".map-canvas")!;
+  const loading = section.querySelector<HTMLElement>("[data-map-loading]")!;
+  loading.hidden = false;
+  let loadingTimeout: ReturnType<typeof setTimeout> | undefined;
+  function finishLoading() {
+    loading.hidden = true;
+    clearTimeout(loadingTimeout);
+  }
   section.querySelector("[data-layer]")?.closest("label")?.remove();
   const switcher = document.createElement("div");
   switcher.className = "map-layer-tiles";
@@ -17,6 +24,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
   section.append(switcher);
   status.setAttribute("role", "status");
   function showFailure(message: string) {
+    finishLoading();
     status.textContent = message + " ";
     const retry = document.createElement("a");
     retry.href = window.location.href;
@@ -99,9 +107,21 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         style: styles.terrain,
         attributionControl: { compact: false },
       });
+      let loadTimedOut = false;
+      loadingTimeout = setTimeout(() => {
+        loadTimedOut = true;
+        showFailure("The map is taking too long to load.");
+      }, 20000);
+      map.once("load", () => {
+        finishLoading();
+        if (loadTimedOut) status.textContent = "";
+      });
       if (center && !(latestResults || data).parameters?.trail_query)
         fitSearch();
-      map.on("error", () => showFailure("Some map data could not be loaded."));
+      map.on("error", () => {
+        loadTimedOut = false;
+        showFailure("Some map data could not be loaded.");
+      });
       let markers: import("maplibre-gl").Marker[] = [];
       let bounds = new ml.LngLatBounds();
       const transportOverlay =
@@ -626,6 +646,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
       window.addEventListener("pagehide", (event) => {
         // A cached page resumes without rerunning this module. Preserve its map.
         if (event.persisted) return;
+        finishLoading();
         resultsElement?.removeEventListener("pointerover", hoverRow);
         resultsElement?.removeEventListener("pointerout", leaveRow);
         resultsElement?.removeEventListener("focusin", hoverRow);
