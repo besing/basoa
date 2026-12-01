@@ -140,16 +140,6 @@ const measurement = (value: any, suffix = " m") =>
         </p>
         <div data-elevation-chart></div>
         <output data-elevation-readout aria-live="off"></output>
-        <input
-          data-elevation-scrubber
-          type="range"
-          min="0"
-          max="1"
-          step="1"
-          value="0"
-          aria-label="Explore elevation profile"
-          hidden
-        />
         <noscript>Enable JavaScript to view the elevation profile.</noscript>
       </section>
       <section data-weather={"/api/v1/outings/" + outing.id + "/weather/"}>
@@ -170,16 +160,23 @@ const measurement = (value: any, suffix = " m") =>
           {outing.trailhead.longitude.toFixed(5)}
         </p>
         <p>
-          <a href={outing.maps_url}>
-            Google Maps driving directions to trailhead
-          </a>{" "}
-          <a href={outing.osm_url}>(OSM)</a>
+          <a href={outing.maps_url}>Google Maps</a>
+          {" / "}
+          <a href={outing.osm_url}>OSM</a>
         </p>
       </section>
       <section class="trail-sources">
         <h2>Trail sources</h2>
         <p>
-          {outing.source.id} · {outing.source.edited_on}
+          FEDME trail ID {outing.source.id}
+          {outing.source.edited_on && (
+            <>
+              {" · Source edited "}
+              <time datetime={outing.source.edited_on}>
+                {outing.source.edited_on}
+              </time>
+            </>
+          )}
         </p>
         <a href={outing.source.url}>{outing.source.attribution}</a>
       </section>

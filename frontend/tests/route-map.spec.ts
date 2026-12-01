@@ -72,7 +72,7 @@ test("popup container has no inner focus border after keyboard or pointer openin
   await expect(popup).toHaveCSS("outline-style", "none");
 });
 
-test("elevation chart hover and keyboard highlight the corresponding track point", async ({
+test("elevation chart hover previews points and click and keyboard pin them", async ({
   page,
 }) => {
   await page.goto("/outings/1/");
@@ -90,10 +90,22 @@ test("elevation chart hover and keyboard highlight the corresponding track point
   );
   await page.mouse.move(0, 0);
   await expect(page.locator(".profile-map-marker")).toBeHidden();
-  await page.getByRole("slider", { name: "Explore elevation profile" }).focus();
-  await page
-    .getByRole("slider", { name: "Explore elevation profile" })
-    .press("ArrowRight");
+  const control = page.getByRole("slider", {
+    name: "Explore elevation profile",
+  });
+  await expect(control.locator("svg")).toBeVisible();
+  await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5);
+  const readout = page.locator("[data-elevation-readout]");
+  const pinned = await readout.textContent();
+  await expect(chart.locator(".profile-dot")).toBeVisible();
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.5);
+  await expect(readout).not.toHaveText(pinned!);
+  await page.mouse.move(0, 0);
+  await expect(readout).toHaveText(pinned!);
+  await expect(page.locator(".profile-map-marker")).toBeVisible();
+  await control.press("Escape");
+  await expect(page.locator(".profile-map-marker")).toBeHidden();
+  await control.press("ArrowRight");
   await expect(page.locator(".profile-map-marker")).toBeVisible();
 });
 

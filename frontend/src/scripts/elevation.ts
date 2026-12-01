@@ -12,9 +12,6 @@ for (const section of document.querySelectorAll<HTMLElement>(
   const readout = section.querySelector<HTMLOutputElement>(
     "[data-elevation-readout]",
   )!;
-  const scrubber = section.querySelector<HTMLInputElement>(
-    "[data-elevation-scrubber]",
-  )!;
   async function load() {
     try {
       const response = await fetch(section.dataset.endpoint!, {
@@ -33,8 +30,13 @@ for (const section of document.querySelectorAll<HTMLElement>(
         return;
       }
       status.textContent = "";
-      scrubber.hidden = false;
-      scrubber.max = String(points.length - 1);
+      host.tabIndex = 0;
+      host.setAttribute("role", "slider");
+      host.setAttribute("aria-label", "Explore elevation profile");
+      host.setAttribute("aria-valuemin", "0");
+      host.setAttribute("aria-valuemax", String(points.length - 1));
+      const left = 58;
+      const right = 18;
       const min = 0;
       let max = 0;
       for (const point of points) max = Math.max(max, point.elevation_m);
@@ -52,11 +54,10 @@ for (const section of document.querySelectorAll<HTMLElement>(
         return el;
       }
       let current: number | null = null;
+      let pinned: number | null = null;
       function draw() {
-        const width = Math.max(300, host.clientWidth),
+        const width = host.clientWidth,
           height = 260,
-          left = 58,
-          right = 18,
           top = 18,
           bottom = 45;
         const x = (d: number) =>
@@ -99,7 +100,7 @@ for (const section of document.querySelectorAll<HTMLElement>(
             node(
               "text",
               { x: x(d), y: height - 24, "text-anchor": "middle" },
-              (d / 1000).toFixed(1),
+              (d / 1000).toFixed(i === 4 ? 1 : 0),
             ),
           );
         }
@@ -130,33 +131,39 @@ for (const section of document.querySelectorAll<HTMLElement>(
         guide.setAttribute("visibility", "hidden");
         dot.setAttribute("visibility", "hidden");
         svg.append(guide, dot);
-        function select(index: number) {
+        function select(index: number | null) {
           current = index;
-          const point = points[index];
+          const point = points[index ?? 0];
+          const distance = (point.distance_m / 1000).toFixed(2);
+          const elevation = Math.round(point.elevation_m);
+          const visible = index !== null;
           guide.setAttribute("x1", String(x(point.distance_m)));
           guide.setAttribute("x2", String(x(point.distance_m)));
           dot.setAttribute("cx", String(x(point.distance_m)));
           dot.setAttribute("cy", String(y(point.elevation_m)));
-          guide.setAttribute("visibility", "visible");
-          dot.setAttribute("visibility", "visible");
-          scrubber.value = String(index);
-          scrubber.setAttribute(
+          guide.setAttribute("visibility", visible ? "visible" : "hidden");
+          dot.setAttribute("visibility", visible ? "visible" : "hidden");
+          host.setAttribute("aria-valuenow", String(index ?? 0));
+          host.setAttribute(
             "aria-valuetext",
-            `${(point.distance_m / 1000).toFixed(2)} kilometers, ${Math.round(point.elevation_m)} meters elevation`,
+            `${distance} kilometers, ${elevation} meters elevation`,
           );
-          readout.textContent = `${(point.distance_m / 1000).toFixed(2)} km · ${Math.round(point.elevation_m)} m elevation`;
+          readout.textContent = visible
+            ? `${distance} km · ${elevation} m elevation`
+            : "";
           window.dispatchEvent(
-            new CustomEvent("elevation-cursor", { detail: point }),
+            new CustomEvent("elevation-cursor", {
+              detail: visible ? point : null,
+            }),
           );
         }
-        svg.addEventListener("pointermove", (event) => {
-          const e = event as PointerEvent;
+        function pointAt(clientX: number) {
           const rect = svg.getBoundingClientRect();
           const distance = Math.max(
             0,
             Math.min(
               data.distance_m,
-              ((((e.clientX - rect.left) * width) / rect.width - left) /
+              ((((clientX - rect.left) * width) / rect.width - left) /
                 (width - left - right)) *
                 data.distance_m,
             ),
@@ -174,20 +181,45 @@ for (const section of document.querySelectorAll<HTMLElement>(
               points[low].distance_m - distance
           )
             low--;
-          select(low);
+          return low;
+        }
+        svg.addEventListener("pointermove", (event) => {
+          const pointer = event as PointerEvent;
+          if (pointer.pointerType === "mouse") select(pointAt(pointer.clientX));
         });
-        svg.addEventListener("pointerleave", () => {
-          current = null;
-          guide.setAttribute("visibility", "hidden");
-          dot.setAttribute("visibility", "hidden");
-          readout.textContent = "";
-          window.dispatchEvent(
-            new CustomEvent("elevation-cursor", { detail: null }),
-          );
+        svg.addEventListener("pointerleave", () => select(pinned));
+        svg.addEventListener("click", (event) => {
+          pinned = pointAt((event as MouseEvent).clientX);
+          select(pinned);
         });
-        scrubber.oninput = () => select(Number(scrubber.value));
+        host.onkeydown = (event) => {
+          const index = pinned ?? current ?? 0;
+          switch (event.key) {
+            case "ArrowLeft":
+            case "ArrowDown":
+              pinned = Math.max(0, index - 1);
+              break;
+            case "ArrowRight":
+            case "ArrowUp":
+              pinned = Math.min(points.length - 1, index + 1);
+              break;
+            case "Home":
+              pinned = 0;
+              break;
+            case "End":
+              pinned = points.length - 1;
+              break;
+            case "Escape":
+              pinned = null;
+              break;
+            default:
+              return;
+          }
+          event.preventDefault();
+          select(pinned);
+        };
         host.replaceChildren(svg);
-        if (current !== null) select(current);
+        select(current);
       }
       draw();
       const resize = new ResizeObserver(draw);

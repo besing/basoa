@@ -596,11 +596,25 @@ nav[aria-label="Result pages"] {
 }
 [data-elevation],
 [data-weather],
-.getting-there,
-.trail-sources {
+.getting-there {
   margin-block: 40px;
   padding-top: 28px;
   border-top: 1px solid var(--line);
+}
+.trail-sources {
+  margin-block: 24px;
+  color: var(--olive);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.trail-sources h2 {
+  margin-block: 0 4px;
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+.trail-sources p {
+  margin-block: 0 2px;
 }
 [data-elevation-chart] svg {
   display: block;
@@ -644,9 +658,8 @@ nav[aria-label="Result pages"] {
   pointer-events: none;
   z-index: 2;
 }
-[data-elevation-scrubber] {
-  width: 100%;
-  margin-top: 8px;
+[data-elevation-chart][tabindex] {
+  cursor: crosshair;
 }
 [data-elevation-readout] {
   display: block;
@@ -829,14 +842,9 @@ nav[aria-label="Result pages"] {
   .route-facts dd {
     font-size: 1rem;
   }
-  .weather-locations {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
   [data-elevation],
   [data-weather],
-  .getting-there,
-  .trail-sources {
+  .getting-there {
     margin-block: 28px;
     padding-top: 24px;
   }
