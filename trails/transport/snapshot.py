@@ -46,6 +46,7 @@ def summary(payload, reference=None, detail=False):
     unverified = payload.get('service_verification') == 'unverified'
     stops = []
     modes = set()
+    mode_stops = {}
     for stop in payload.get('stops', []):
         services = [s for s in stop.get('services', []) if qualifies(s['dates'], reference)]
         if unverified or services:
@@ -54,6 +55,10 @@ def summary(payload, reference=None, detail=False):
             item['operators'] = sorted({s['operator'] for s in services})
             item['websites'] = stop_websites(stop, services)
             item['booking_required'] = any(s.get('booking_required') for s in services)
+            if detail:
+                for mode in item['modes']:
+                    links = stop_websites(stop, [s for s in services if s['mode'] == mode])
+                    mode_stops.setdefault(mode, []).append({'websites': links})
             modes.update(item['modes'])
             stops.append(item)
     status = 'nearby_unverified' if unverified and stops else 'confirmed' if stops else 'no_service_found'
@@ -67,7 +72,9 @@ def summary(payload, reference=None, detail=False):
                   source_url='https://nap.transportes.gob.es/',
                   coverage_partial=payload.get('coverage_partial', False))
     result['websites'] = overview_websites(stops)
-    if detail: result['stops'] = stops
+    if detail:
+        result['stops'] = stops
+        result['mode_websites'] = {mode: overview_websites(items) for mode, items in mode_stops.items()}
     return result
 
 

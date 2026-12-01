@@ -43,6 +43,18 @@ export function transportWebsites(
   return [...links.values()];
 }
 
+export function transportModeLinks(transport: any) {
+  if (!transport?.stop_count) return [];
+  const modes: string[] = transport.modes || [];
+  if (!modes.length)
+    return [{ label: "Transit", url: transportWebsites(transport)[0]?.url }];
+  return modes.map((mode) => ({
+    label: mode.charAt(0).toUpperCase() + mode.slice(1),
+    url: transportWebsites({ websites: transport.mode_websites?.[mode] })[0]
+      ?.url,
+  }));
+}
+
 export function websiteLinks(data: any): HTMLElement | null {
   const links = transportWebsites(data);
   if (!links.length) return null;

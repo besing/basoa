@@ -565,17 +565,25 @@ nav[aria-label="Result pages"] {
 }
 .detail-heading {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
+}
+.detail-heading .breadcrumbs {
+  margin-bottom: 12px;
 }
 .detail-heading h1 {
   font-weight: 300;
 }
+.detail-heading .route-code {
+  margin-left: 0;
+}
 .detail-botanical {
-  width: 105px;
-  height: 130px;
+  width: min(145px, 34%);
+  height: auto;
+  max-height: 200px;
   object-fit: contain;
+  object-position: right center;
   flex-shrink: 0;
   mix-blend-mode: multiply;
 }
@@ -598,6 +606,14 @@ nav[aria-label="Result pages"] {
   margin: 6px 0 0;
   font-weight: 500;
   font-size: 1.15rem;
+}
+.route-facts .route-download {
+  grid-column: -2;
+  align-self: center;
+  padding-right: 0;
+}
+.route-download dd {
+  margin: 0;
 }
 .notice {
   padding: 16px 20px;
@@ -915,10 +931,6 @@ nav[aria-label="Result pages"] {
   }
   .detail-heading h1 {
     font-size: 2.5rem;
-  }
-  .detail-botanical {
-    width: 64px;
-    height: 100px;
   }
   .route-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

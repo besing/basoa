@@ -14,8 +14,8 @@ const empty = () => ({
   features: [] as Feature[],
 });
 
-export function transportIcon(): string {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>';
+function stopFallbackIcon(): string {
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8.5 7v10M15.5 7v10M8.5 12h7"/></svg>';
 }
 
 const modePaths: Record<string, string> = {
@@ -37,12 +37,16 @@ const modePaths: Record<string, string> = {
 const knownMode = (mode: string) => Object.hasOwn(modePaths, mode);
 
 function modeIcon(mode: string): string {
-  if (!knownMode(mode)) return transportIcon();
+  if (!knownMode(mode)) return stopFallbackIcon();
   return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${modePaths[mode]}</svg>`;
 }
 
-function stopIcon(modes: string[]): string {
-  return modes.length === 1 ? modeIcon(modes[0]) : transportIcon();
+function stopIcon(modes: string[], preferredMode?: string): string {
+  return modeIcon(
+    modes.find((mode) => mode === preferredMode && knownMode(mode)) ??
+      modes.find(knownMode) ??
+      "",
+  );
 }
 
 export function transportBadges(transport?: {
@@ -96,7 +100,7 @@ export function createTransportOverlay(
   control.className = "transport-overlay-control";
   const toggle = document.createElement("button");
   toggle.type = "button";
-  toggle.innerHTML = transportIcon();
+  toggle.innerHTML = stopFallbackIcon();
   toggle.setAttribute("aria-label", "Public transport");
   toggle.title = "Public transport";
   toggle.setAttribute("aria-pressed", String(enabled));
@@ -141,7 +145,7 @@ export function createTransportOverlay(
     header.className = "transport-stop-heading";
     const icon = document.createElement("span");
     icon.className = "transport-stop-icon";
-    icon.innerHTML = stopIcon(p.modes);
+    icon.innerHTML = stopIcon(p.modes, p.icon);
     const heading = document.createElement("div");
     const title = document.createElement("h3");
     title.textContent = p.name;
@@ -218,7 +222,7 @@ export function createTransportOverlay(
         button.className =
           "transport-map-marker" + (cluster ? " is-cluster" : "");
         if (cluster) {
-          button.innerHTML = transportIcon();
+          button.innerHTML = stopFallbackIcon();
           button.setAttribute(
             "aria-label",
             "Public transport. Zoom in to see stops",
@@ -231,7 +235,10 @@ export function createTransportOverlay(
               .then((zoom) => map.easeTo({ center: position, zoom }));
           };
         } else {
-          button.innerHTML = stopIcon(original!.properties.modes);
+          button.innerHTML = stopIcon(
+            original!.properties.modes,
+            original!.properties.icon,
+          );
           button.setAttribute(
             "aria-label",
             `Public transport: ${original!.properties.name}`,
