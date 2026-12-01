@@ -1,6 +1,8 @@
+export const DEFAULT_RADIUS_KM = 30;
+
 const defaults: Record<string, string> = {
   location: "bilbao",
-  radius: "50",
+  radius: String(DEFAULT_RADIUS_KM),
   page: "1",
   circular_only: "false",
   public_transport_only: "false",

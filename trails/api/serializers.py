@@ -9,7 +9,7 @@ class SearchSerializer(serializers.Serializer):
     public_transport_only = serializers.BooleanField(default=False)
     lat = serializers.FloatField(min_value=-90, max_value=90, required=False)
     lon = serializers.FloatField(min_value=-180, max_value=180, required=False)
-    radius_km = serializers.IntegerField(default=50, min_value=1, max_value=200)
+    radius_km = serializers.IntegerField(default=30, min_value=1, max_value=200)
     min_distance_km = serializers.DecimalField(max_digits=9, decimal_places=3, min_value=0, required=False)
     max_distance_km = serializers.DecimalField(max_digits=9, decimal_places=3, min_value=0, required=False)
     min_ascent_m = serializers.IntegerField(min_value=0, required=False)

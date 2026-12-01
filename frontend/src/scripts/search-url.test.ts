@@ -6,7 +6,7 @@ test("default search is the root URL", () => {
     searchPath(
       new URLSearchParams({
         location: "bilbao",
-        radius: "50",
+        radius: "30",
         page: "1",
         circular_only: "false",
         public_transport_only: "false",

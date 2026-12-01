@@ -55,12 +55,19 @@ test("filters wait for Update results and persist in the URL", async ({
     return route.continue();
   });
   await page.locator("#radius").focus();
+  const update = page.getByRole("button", {
+    name: "Update results",
+    exact: true,
+  });
+  await expect(update).not.toHaveAttribute("data-pending");
   await page.locator("#radius").press("ArrowRight");
-  await expect(page.locator("#radius-value")).toHaveText("51 km");
-  await page.locator('[name="min_distance_km"]').fill("3.5");
-  await page.locator('[name="max_distance_km"]').fill("15");
-  await page.locator('[name="min_ascent_m"]').fill("100");
-  await page.locator('[name="max_ascent_m"]').fill("600");
+  await expect(update).toHaveAttribute("data-pending", "");
+  await page.locator("#radius").press("ArrowLeft");
+  await expect(update).not.toHaveAttribute("data-pending");
+  await page.locator("#radius").press("ArrowRight");
+  await expect(page.locator("#radius-value")).toHaveText("31 km");
+  await page.getByRole("slider", { name: "Trail distance" }).fill("15");
+  await page.getByRole("slider", { name: "Total ascent" }).fill("600");
   await page.getByRole("checkbox", { name: "Only circular routes" }).check();
   await page.waitForTimeout(500);
   expect(requests).toEqual([]);
@@ -69,17 +76,24 @@ test("filters wait for Update results and persist in the URL", async ({
     .getByRole("button", { name: "Update results", exact: true })
     .click();
   await expect(page).toHaveURL(/max_ascent_m=600/);
+  await expect(update).not.toHaveAttribute("data-pending");
   expect(requests).toHaveLength(1);
   expect(Object.fromEntries(new URLSearchParams(requests[0]))).toMatchObject({
-    radius_km: "51",
+    radius_km: "31",
     circular_only: "true",
-    min_distance_km: "3.5",
     max_distance_km: "15",
-    min_ascent_m: "100",
     max_ascent_m: "600",
   });
   await page.reload();
-  await expect(page.locator('[name="max_ascent_m"]')).toHaveValue("600");
+  const ascent = page.getByRole("slider", { name: "Total ascent" });
+  await expect(ascent).toHaveValue("600");
+  await ascent.press("End");
+  await expect(ascent).toHaveAttribute("aria-valuetext", "> 2000 m");
+  await page.getByRole("slider", { name: "Trail distance" }).press("End");
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
+  await expect(page).not.toHaveURL(/max_(distance|ascent)/);
   await page.getByRole("button", { name: "Normal", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Normal", exact: true }),
@@ -148,7 +162,7 @@ test("moving the map offers a viewport search and preserves it on reload", async
   });
   await page.mouse.up();
   await expect(button).toBeVisible();
-  await page.locator('[name="max_distance_km"]').fill("20");
+  await page.getByRole("slider", { name: "Trail distance" }).fill("20");
   const requestPromise = page.waitForRequest(
     (r) => r.url().includes("/api/v1/outings/?") && r.url().includes("lat="),
   );
@@ -250,6 +264,13 @@ test("trail rows link across their full area and render separate elevation metri
       websites: [{ url: "https://example.com", operator: "Example" }],
     };
     data.results[1].public_transport = { stop_count: 0 };
+    data.results[0].route_shape = "linear";
+    data.results[1].route_shape = "circular";
+    data.results[2].route_shape = "unknown";
+    data.results[2].public_transport = {
+      stop_count: 1,
+      modes: ["public transport"],
+    };
     await route.fulfill({ response, json: data });
   });
   await page
@@ -263,6 +284,15 @@ test("trail rows link across their full area and render separate elevation metri
   await expect(
     page.locator(".outings li").nth(1).locator(".transport-badge"),
   ).toHaveCount(0);
+  await expect(row.locator(".tags > span").first()).toHaveText("Linear");
+  await expect(
+    page.locator(".outings li").nth(1).locator(".route-shape-badge"),
+  ).toHaveText("Circular");
+  const unknown = page.locator(".outings li").nth(2);
+  await expect(unknown.locator(".route-shape-badge")).toHaveCount(0);
+  await expect(
+    unknown.locator(".transport-badge svg circle[r='10']"),
+  ).toBeVisible();
   const href = await row.locator(":scope > a").getAttribute("href");
   await row.hover({ position: { x: 5, y: 10 } });
   await expect(row.locator(":scope > a")).toHaveCSS(

@@ -1,17 +1,24 @@
 ---
-import { searchPath } from "../scripts/search-url";
+import { DEFAULT_RADIUS_KM, searchPath } from "../scripts/search-url";
 import { transportBadges } from "../scripts/transport-overlay";
 import {
+  applyRouteSliders,
   copyRouteFilters,
   routeFilterKeys,
   routeFilters,
+  routeSliderLabel,
 } from "../scripts/route-filters";
-import { locationIcon, routeColor } from "../scripts/route-symbols";
+import {
+  locationIcon,
+  routeColor,
+  routeShapeBadge,
+} from "../scripts/route-symbols";
 import TrailMetrics from "../components/TrailMetrics.astro";
 import RouteShape from "../components/RouteShape.astro";
 import Base from "../layouts/Base.astro";
 import { api } from "../server/django-api";
-const params = Astro.url.searchParams;
+const params = new URLSearchParams(Astro.url.searchParams);
+applyRouteSliders(Astro.url.searchParams, params);
 let result: any;
 let error = "";
 let place: any = {
@@ -20,7 +27,7 @@ let place: any = {
   latitude: 43.263,
   longitude: -2.935,
 };
-let radius = params.get("radius") || "50";
+const radius = params.get("radius") || String(DEFAULT_RADIUS_KM);
 const circular = params.get("circular_only") === "true";
 let candidates: any[] = [];
 const query = new URLSearchParams({
@@ -100,8 +107,17 @@ const pageUrl = (page: number) => {
 
 <Base>
   <section class="home-hero" aria-labelledby="home-title">
-    <h1 id="home-title">Get out there!</h1>
-    <p>Discover official hiking trails in Spain.</p>
+    <div>
+      <h1 id="home-title">Get out there!</h1>
+      <p>Discover official hiking trails in Spain.</p>
+    </div>
+    <img
+      class="home-botanical"
+      src="/images/botanical-pine-heather.webp"
+      alt=""
+      width="640"
+      height="314"
+    />
   </section>
   <h2 class="search-heading">Find trails</h2>
   <form
@@ -191,37 +207,34 @@ const pageUrl = (page: number) => {
       </label>
     </div>
     <div class="route-filters">
-      {routeFilters.map(({ metric, label, unit, step }) => (
-        <fieldset>
-          <legend>
-            {label} ({unit})
-          </legend>
-          <div class="route-bound-fields">
-            <label>
-              Min
-              <input
-                type="number"
-                name={`min_${metric}`}
-                min="0"
-                step={step}
-                placeholder="0"
-                value={params.get(`min_${metric}`) || ""}
-              />
+      {routeFilters.map(({ metric, label, unit, step, ceiling }) => {
+        const name = `limit_${metric}`;
+        const applied = params.get(`max_${metric}`);
+        const max = ceiling + step;
+        const value =
+          applied === null || Number(applied) > ceiling
+            ? max
+            : Math.round(Number(applied) / step) * step;
+        const display = routeSliderLabel(value, ceiling, unit);
+        return (
+          <div class="route-limit">
+            <label for={name}>
+              {label}: <output for={name}>{display}</output>
             </label>
-            <label>
-              Max
-              <input
-                type="number"
-                name={`max_${metric}`}
-                min="0"
-                step={step}
-                placeholder="Any"
-                value={params.get(`max_${metric}`) || ""}
-              />
-            </label>
+            <input
+              id={name}
+              name={name}
+              type="range"
+              min="0"
+              max={max}
+              step={step}
+              value={value}
+              aria-label={label}
+              aria-valuetext={display}
+            />
           </div>
-        </fieldset>
-      ))}
+        );
+      })}
       <button class="button search-submit" data-search-submit aria-busy="false">
         <span class="search-spinner" aria-hidden="true"></span>
         <span>Update results</span>
@@ -351,7 +364,9 @@ const pageUrl = (page: number) => {
                   data-route-preview={x.id}
                   aria-hidden="true"
                 >
-                  <RouteShape shape={x.route_shape} />
+                  {["linear", "circular"].includes(x.route_shape) && (
+                    <RouteShape shape={x.route_shape} />
+                  )}
                 </div>
                 <a href={"/outings/" + x.id + "/"}>
                   {x.name}{" "}
@@ -374,8 +389,8 @@ const pageUrl = (page: number) => {
                   {(x.route_distance_m / 1000).toFixed(1)} km away
                 </p>
                 <div class="tags">
+                  <Fragment set:html={routeShapeBadge(x.route_shape)} />
                   <Fragment set:html={transportBadges(x.public_transport)} />
-                  <RouteShape shape={x.route_shape} />
                   {x.quality_flags.map((flag: string) => (
                     <span>{flag}</span>
                   ))}

@@ -1,8 +1,9 @@
 import { createMapResultCache } from "./map-result-cache";
 import {
-  copyRouteFilters,
+  applyRouteSliders,
   routeFilterKeys,
   routeFilters,
+  routeSliderLabel,
 } from "./route-filters";
 import { compactSearchParams, searchPath } from "./search-url";
 import {
@@ -11,7 +12,7 @@ import {
   metricIcon,
 } from "./trail-previews";
 import { transportBadges } from "./transport-overlay";
-import { createShapeBadge, routeColor } from "./route-symbols";
+import { createShapeBadge, routeColor, routeShapeBadge } from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
   const mapCache = createMapResultCache();
@@ -144,31 +145,35 @@ if (form) {
         },
       }),
     );
-  const bounds = routeFilters.map(({ metric }) => ({
-    min: form.elements.namedItem(`min_${metric}`) as HTMLInputElement,
-    max: form.elements.namedItem(`max_${metric}`) as HTMLInputElement,
-  }));
-  const validateBounds = () => {
-    for (const { min, max } of bounds) {
-      max.setCustomValidity(
-        max.value && min.valueAsNumber > max.valueAsNumber
-          ? "Maximum must be at least the minimum."
-          : "",
-      );
-    }
-    return form.reportValidity();
-  };
-  for (const { min, max } of bounds) {
-    for (const field of [min, max])
-      field.addEventListener("input", () => max.setCustomValidity(""));
-  }
+  const sliders = routeFilters.map(({ metric, ceiling, unit }) => {
+    const input = form.elements.namedItem(
+      `limit_${metric}`,
+    ) as HTMLInputElement;
+    const value = form.querySelector<HTMLOutputElement>(
+      `output[for="${input.id}"]`,
+    )!;
+    input.addEventListener("input", () => {
+      const label = routeSliderLabel(input.valueAsNumber, ceiling, unit);
+      value.value = label;
+      input.setAttribute("aria-valuetext", label);
+    });
+    return input;
+  });
   const routeLimits = () =>
-    new URLSearchParams(
-      bounds.flatMap(({ min, max }) => [
-        [min.name, min.value],
-        [max.name, max.value],
-      ]),
-    );
+    new URLSearchParams(sliders.map((slider) => [slider.name, slider.value]));
+  const filterState = () =>
+    JSON.stringify([
+      place.id || [Number(place.latitude), Number(place.longitude)],
+      radius.value,
+      transport.checked,
+      circular.checked,
+      ...sliders.map((slider) => slider.value),
+    ]);
+  let appliedFilters = filterState();
+  const updatePending = () =>
+    submit.toggleAttribute("data-pending", filterState() !== appliedFilters);
+  for (const control of [radius, transport, circular, ...sliders])
+    control.addEventListener("input", updatePending);
   function url(page = 1) {
     const params = new URLSearchParams({
       radius: radius.value,
@@ -178,7 +183,7 @@ if (form) {
       sort: sort.value,
       order: sortOrder.dataset.order || "asc",
     });
-    copyRouteFilters(routeLimits(), params);
+    applyRouteSliders(routeLimits(), params);
     if (place.id) params.set("location", place.id);
     else {
       params.set("origin", place.source || "gps");
@@ -207,7 +212,8 @@ if (form) {
       preview.className = "trail-preview";
       preview.dataset.routePreview = String(x.id);
       preview.setAttribute("aria-hidden", "true");
-      preview.append(createShapeBadge(x.route_shape));
+      if (x.route_shape === "linear" || x.route_shape === "circular")
+        preview.append(createShapeBadge(x.route_shape));
       const metrics = document.createElement("div");
       metrics.className = "trail-metrics";
       for (const [kind, label, value] of [
@@ -251,8 +257,8 @@ if (form) {
       p.textContent = `${(x.route_distance_m / 1000).toFixed(1)} km away`;
       const tags = document.createElement("div");
       tags.className = "tags";
-      tags.innerHTML = transportBadges(x.public_transport);
-      tags.append(createShapeBadge(x.route_shape));
+      tags.innerHTML =
+        routeShapeBadge(x.route_shape) + transportBadges(x.public_transport);
       for (const label of [
         ...x.quality_flags,
         ...(x.notices.length ? ["Access restriction"] : []),
@@ -328,12 +334,12 @@ if (form) {
   }
   setupMore();
   async function search({ sortOnly = false, fit = true } = {}) {
-    if (!sortOnly && !validateBounds()) return;
     if (!sortOnly && !confirmed) {
       locationStatus.textContent =
         "Select a location from the suggestions first.";
       return;
     }
+    const submittedFilters = filterState();
     observer.disconnect();
     moreController?.abort();
     listGeneration++;
@@ -363,7 +369,7 @@ if (form) {
     query.set("page", "1");
     query.set("include", "map");
     if (!sortOnly) {
-      copyRouteFilters(routeLimits(), query);
+      applyRouteSliders(routeLimits(), query);
       if (activeTrailQuery) query.set("trail_query", activeTrailQuery);
       if (place.id) query.set("location", place.id);
       else {
@@ -409,6 +415,7 @@ if (form) {
       window.dispatchEvent(new CustomEvent("search-results", { detail: data }));
       if (location.pathname + location.search !== target)
         history.pushState(null, "", target);
+      if (!sortOnly) appliedFilters = submittedFilters;
       status.textContent = "";
     } catch (error) {
       if (
@@ -424,7 +431,10 @@ if (form) {
       retry.onclick = () => void search({ sortOnly, fit });
       status.append(retry);
     } finally {
-      if (request === version) setLoading(false);
+      if (request === version) {
+        updatePending();
+        setLoading(false);
+      }
     }
   }
   function choose(p: any) {
@@ -437,9 +447,9 @@ if (form) {
     showSelectedLocation();
     close();
     locationStatus.textContent = "";
+    updatePending();
   }
   window.addEventListener("search-map-area", (event: Event) => {
-    if (!validateBounds()) return;
     const area = (event as CustomEvent).detail;
     originVersion++;
     suggestionVersion++;
@@ -458,6 +468,7 @@ if (form) {
     output.value = `${radius.value} km`;
     close();
     locationStatus.textContent = "";
+    updatePending();
     void search({ fit: false });
   });
   function drawOptions() {
@@ -554,7 +565,6 @@ if (form) {
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!validateBounds()) return;
     const sameOrigin = place.id
       ? place.id === listQuery.get("location")
       : !listQuery.has("location") &&

@@ -1,3 +1,4 @@
+import { DEFAULT_RADIUS_KM } from "./search-url";
 import { fitPopupInsideMap } from "./map-popups";
 import { createTransportOverlay } from "./transport-overlay";
 import { rememberRouteGeometries } from "./trail-previews";
@@ -86,7 +87,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
       let center = section.dataset.center
         ? JSON.parse(section.dataset.center)
         : null;
-      let radius = Number(section.dataset.radius || 50);
+      let radius = Number(section.dataset.radius || DEFAULT_RADIUS_KM);
       if (latestPreview) {
         center = latestPreview.center;
         radius = latestPreview.radius;

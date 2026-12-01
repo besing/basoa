@@ -31,6 +31,12 @@ export function createShapeBadge(shape: string): HTMLElement {
   badge.innerHTML = shapeIcon(shape);
   return badge;
 }
+export function routeShapeBadge(shape: string): string {
+  if (shape !== "circular" && shape !== "linear") return "";
+  const label = shape === "circular" ? "Circular" : "Linear";
+  return `<span class="route-shape-badge">${shapeIcon(shape)} ${label}</span>`;
+}
+
 export const routeColors: Record<string, string> = {
   GR: "#cf3e42",
   PR: "#e2b526",

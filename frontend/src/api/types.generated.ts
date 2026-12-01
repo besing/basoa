@@ -355,8 +355,14 @@ export interface components {
       lat?: number;
       /** Format: double */
       lon?: number;
-      /** @default 50 */
+      /** @default 30 */
       radius_km: number;
+      /** Format: decimal */
+      min_distance_km?: string;
+      /** Format: decimal */
+      max_distance_km?: string;
+      min_ascent_m?: number;
+      max_ascent_m?: number;
       /** @default proximity */
       sort: components["schemas"]["SortEnum"];
       /** @default asc */
@@ -371,12 +377,6 @@ export interface components {
       };
       count: number;
       page: number;
-      /** Format: decimal */
-      min_distance_km?: string;
-      /** Format: decimal */
-      max_distance_km?: string;
-      min_ascent_m?: number;
-      max_ascent_m?: number;
       pages: number;
       parameters: components["schemas"]["Search"];
       next_page: number | null;
@@ -672,6 +672,10 @@ export interface operations {
         lat?: number;
         location?: string;
         lon?: number;
+        max_ascent_m?: number;
+        max_distance_km?: string;
+        min_ascent_m?: number;
+        min_distance_km?: string;
         /**
          * @description * `asc` - asc
          *     * `desc` - desc
@@ -686,10 +690,6 @@ export interface operations {
          *     * `ascent` - ascent
          *     * `name` - name
          */
-        max_ascent_m?: number;
-        max_distance_km?: string;
-        min_ascent_m?: number;
-        min_distance_km?: string;
         sort?: "proximity" | "distance" | "ascent" | "name";
         trail_query?: string;
       };
@@ -805,6 +805,10 @@ export interface operations {
         lat?: number;
         location?: string;
         lon?: number;
+        max_ascent_m?: number;
+        max_distance_km?: string;
+        min_ascent_m?: number;
+        min_distance_km?: string;
         /**
          * @description * `asc` - asc
          *     * `desc` - desc
@@ -819,10 +823,6 @@ export interface operations {
          *     * `ascent` - ascent
          *     * `name` - name
          */
-        max_ascent_m?: number;
-        max_distance_km?: string;
-        min_ascent_m?: number;
-        min_distance_km?: string;
         sort?: "proximity" | "distance" | "ascent" | "name";
         trail_query?: string;
       };

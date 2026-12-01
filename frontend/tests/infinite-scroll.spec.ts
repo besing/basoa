@@ -122,7 +122,7 @@ test("URLs omit defaults while preserving non-default sorting on reload", async 
   page,
 }) => {
   await page.goto(
-    "/?location=bilbao&radius=50&page=1&circular_only=false&public_transport_only=false&sort=proximity&order=asc",
+    "/?location=bilbao&radius=30&page=1&circular_only=false&public_transport_only=false&sort=proximity&order=asc",
   );
   await expect(page).toHaveURL("/");
   const sort = page.getByLabel("Sort by", { exact: true });
