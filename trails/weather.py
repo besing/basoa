@@ -16,15 +16,12 @@ FIELDS = {
     "high": "temperature_2m_max",
     "rain_chance": "precipitation_probability_max",
     "rain_mm": "rain_sum",
+    "snow_cm": "snowfall_sum",
     "gusts": "wind_gusts_10m_max",
+    "wind": "wind_speed_10m_max",
+    "weather_code": "weather_code",
 }
-HOURLY_FIELDS = {
-    "temperature": "temperature_2m",
-    "rain_chance": "precipitation_probability",
-    "precipitation_mm": "precipitation",
-    "wind": "wind_speed_10m",
-    "gusts": "wind_gusts_10m",
-}
+FORECAST_DAYS = 14
 FRESH_FOR = timedelta(hours=3)
 RETRY_AFTER = timedelta(minutes=10)
 
@@ -64,8 +61,8 @@ def fetch_forecast(locations):
     parameters = {
         "latitude": ",".join(str(point["latitude"]) for point in locations),
         "longitude": ",".join(str(point["longitude"]) for point in locations),
-        "daily": ",".join(FIELDS.values()), "hourly": ",".join(HOURLY_FIELDS.values()),
-        "timezone": "auto", "timeformat": "unixtime", "forecast_days": 7,
+        "daily": ",".join(FIELDS.values()),
+        "timezone": "auto", "timeformat": "unixtime", "forecast_days": FORECAST_DAYS,
         "temperature_unit": "celsius", "wind_speed_unit": "kmh", "precipitation_unit": "mm",
     }
     # An unknown elevation uses the provider's terrain model.
@@ -81,24 +78,16 @@ def fetch_forecast(locations):
         zone = ZoneInfo(item["timezone"])
         daily = item["daily"]
         dates = [datetime.fromtimestamp(value, zone).date() for value in daily["time"]]
-        if len(dates) != 7 or any(b - a != timedelta(days=1) for a, b in zip(dates, dates[1:])):
-            raise ValueError("Expected seven consecutive forecast days.")
+        if not 1 <= len(dates) <= FORECAST_DAYS or any(b - a != timedelta(days=1) for a, b in zip(dates, dates[1:])):
+            raise ValueError("Expected up to fourteen consecutive forecast days.")
         days = [
             {"date": day.isoformat(), **{key: daily[field][i] for key, field in FIELDS.items()}}
             for i, day in enumerate(dates)
         ]
-        hourly = item["hourly"]
-        times = hourly["time"]
-        if not times or any(b - a != 3600 for a, b in zip(times, times[1:])):
-            raise ValueError("Expected consecutive hourly forecasts.")
-        hours = [
-            {"time": stamp, **{key: hourly[field][i] for key, field in HOURLY_FIELDS.items()}}
-            for i, stamp in enumerate(times)
-        ]
         forecasts.append({
             "timezone": item["timezone"], "elevation": item["elevation"],
             "grid_latitude": item["latitude"], "grid_longitude": item["longitude"],
-            "days": days, "hours": hours,
+            "days": days,
         })
     return forecasts
 
@@ -129,7 +118,13 @@ def weather_for(outing):
             "locations", "longitude", "latitude", "days", "forecasts", "fetched_at", "attempted_at",
         ])
     stale = snapshot.fetched_at is None or now - snapshot.fetched_at >= FRESH_FOR
-    if stale and now - snapshot.attempted_at >= RETRY_AFTER:
+    legacy_forecast = any(
+        "hours" in forecast or any(
+            "weather_code" not in day or "snow_cm" not in day for day in forecast["days"]
+        )
+        for forecast in snapshot.forecasts
+    )
+    if (stale or legacy_forecast) and now - snapshot.attempted_at >= RETRY_AFTER:
         claimed = ForecastSnapshot.objects.filter(
             pk=snapshot.pk, attempted_at=snapshot.attempted_at, locations=locations,
         ).update(attempted_at=now)
@@ -153,15 +148,18 @@ def weather_for(outing):
     for location, forecast in zip(locations, snapshot.forecasts):
         zone = ZoneInfo(forecast["timezone"])
         today = now.astimezone(zone).date()
-        hours_by_day = {}
-        for hour in forecast["hours"]:
-            local_time = datetime.fromtimestamp(hour["time"], zone)
-            hours_by_day.setdefault(local_time.date(), []).append({**hour, "time": local_time})
+        # Older snapshots can still supply daily wind while a refresh is pending.
+        legacy_winds = {}
+        for hour in forecast.get("hours", []):
+            wind = hour.get("wind")
+            if wind is not None:
+                day = datetime.fromtimestamp(hour["time"], zone).date()
+                legacy_winds[day] = max(wind, legacy_winds.get(day, wind))
         days = []
         for row in forecast["days"]:
             day = date.fromisoformat(row["date"])
-            if today <= day < today + timedelta(days=7):
-                days.append({**row, "date": day, "hours": hours_by_day.get(day, [])})
+            if today <= day < today + timedelta(days=FORECAST_DAYS):
+                days.append({**row, "date": day, "wind": row.get("wind", legacy_winds.get(day))})
         displayed.append({
             **location, "elevation": location["elevation"] if location["elevation"] is not None else forecast["elevation"],
             "timezone": forecast["timezone"], "days": days,

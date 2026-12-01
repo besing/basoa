@@ -205,8 +205,8 @@ class OutingTests(TestCase):
         self.assertEqual(ForecastSnapshot.objects.get(outing=self.outing).days, days)
 
     @override_settings(OPEN_METEO_ENABLED=True)
-    def test_highest_point_hourly_cache_and_failed_refresh(self):
-        from datetime import datetime, timedelta
+    def test_highest_point_daily_cache_and_failed_refresh(self):
+        from datetime import timedelta
         from unittest.mock import patch
         from zoneinfo import ZoneInfo
 
@@ -221,21 +221,23 @@ class OutingTests(TestCase):
         self.assertEqual(locations[1]["longitude"], -2.89)
         self.assertEqual(locations[1]["elevation"], 600)
         today = timezone.now().astimezone(ZoneInfo("Atlantic/Canary")).date()
-        stamp = int(datetime.combine(today, datetime.min.time(), ZoneInfo("Atlantic/Canary")).timestamp())
         forecasts = [
             {"timezone": "Atlantic/Canary", "elevation": location["elevation"],
              "days": [{"date": (today + timedelta(days=i)).isoformat(), "low": 5, "high": 12,
-                       "rain_chance": 0, "rain_mm": 0, "gusts": 20} for i in range(7)],
-             "hours": [{"time": stamp, "temperature": 5, "rain_chance": 0,
-                        "precipitation_mm": 0, "wind": 10, "gusts": 20}]}
+                       "rain_chance": 0, "rain_mm": 0, "wind": 10, "gusts": 20,
+                       "weather_code": 0} for i in range(14)]}
             for location in locations
         ]
         url = f"/api/v1/outings/{self.outing.pk}/weather/"
         with patch("trails.weather.fetch_forecast", return_value=forecasts) as fetch:
             self.assertContains(self.client.get(url), "Highest point on route")
             response = self.client.get(url)
-            self.assertTrue(response.json()["forecast"]["locations"][0]["days"][0]["hours"][0]["time"].endswith(("+00:00", "Z")))
-            self.assertEqual(len(response.json()["forecast"]["locations"]), 2)
+            locations = response.json()["forecast"]["locations"]
+            self.assertEqual(len(locations), 2)
+            for location in locations:
+                self.assertEqual(len(location["days"]), 14)
+                self.assertEqual(location["days"][0]["wind"], 10)
+                self.assertNotIn("hours", location["days"][0])
         fetch.assert_called_once()
         snapshot = ForecastSnapshot.objects.get(outing=self.outing)
         self.assertEqual(snapshot.forecasts, forecasts)

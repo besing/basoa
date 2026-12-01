@@ -1,9 +1,163 @@
-import { localHour } from "../api/time";
 function element(tag: string, text?: string) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
   return node;
 }
+type ForecastDay = {
+  date: string;
+  low: number | null;
+  high: number | null;
+  rain_chance: number | null;
+  rain_mm: number | null;
+  snow_cm?: number | null;
+  wind?: number | null;
+  gusts: number | null;
+  weather_code?: number | null;
+};
+type ForecastLocation = {
+  label: string;
+  elevation: number | null;
+  timezone: string;
+  days: ForecastDay[];
+};
+
+const dateFormat = new Intl.DateTimeFormat("en", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+const numberFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+
+function measurement(value: number | null | undefined, unit: string) {
+  return value == null ? "—" : numberFormat.format(value) + unit;
+}
+
+function precipitationAmount(amount: number | null, unit: string): string {
+  if (amount == null || amount <= 0) return "–";
+  return `${amount < 0.1 ? "<0.1" : numberFormat.format(amount)} ${unit}`;
+}
+
+function condition(code?: number | null): [string, string] {
+  switch (code) {
+    case 0:
+      return ["clear", "Clear"];
+    case 1:
+    case 2:
+      return ["partly-cloudy", "Partly cloudy"];
+    case 3:
+      return ["overcast", "Overcast"];
+    case 45:
+    case 48:
+      return ["fog", "Fog"];
+    case 51:
+    case 53:
+    case 55:
+      return ["drizzle", "Drizzle"];
+    case 56:
+    case 57:
+    case 66:
+    case 67:
+      return ["freezing-precipitation", "Freezing precipitation"];
+    case 61:
+    case 63:
+    case 65:
+    case 80:
+    case 81:
+    case 82:
+      return ["rain", "Rain"];
+    case 71:
+    case 73:
+    case 75:
+    case 77:
+    case 85:
+    case 86:
+      return ["snow", "Snow"];
+    case 95:
+    case 96:
+    case 99:
+      return ["thunderstorms", "Thunderstorms"];
+    default:
+      return ["", "Conditions unavailable"];
+  }
+}
+
+function renderWeek(view: HTMLElement, location: ForecastLocation) {
+  const tiles = element("ul");
+  const extraTiles = element("ul");
+  tiles.className = extraTiles.className = "weather-week";
+  const extended = document.createElement("details");
+  extended.className = "weather-extended";
+  extended.open =
+    view.querySelector<HTMLDetailsElement>(".weather-extended")?.open ?? false;
+  const summary = element("summary");
+  const updateLabel = () => {
+    summary.textContent = extended.open
+      ? "Show 7 days weather"
+      : "Show 14 days weather";
+  };
+  updateLabel();
+  extended.addEventListener("toggle", updateLabel);
+  extended.append(summary, extraTiles);
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: location.timezone,
+  }).format(new Date());
+
+  for (const [index, day] of location.days.entries()) {
+    const tile = element("li");
+    tile.classList.toggle("weather-today", day.date === today);
+    const date = dateFormat.format(new Date(day.date + "T00:00:00Z"));
+    tile.append(element("strong", day.date === today ? "Today" : date));
+    const [iconName, label] = condition(day.weather_code);
+    if (iconName) {
+      const icon = document.createElement("img");
+      icon.className = "weather-icon";
+      icon.src = `/images/weather/${iconName}.svg`;
+      icon.alt = "";
+      icon.width = 40;
+      icon.height = 40;
+      tile.append(icon);
+    }
+    tile.append(element("span", label));
+    const temperature = element("div");
+    temperature.className = "weather-temperature";
+    const low = element("span", `${measurement(day.low, "°")} / `);
+    low.className = "weather-temperature-low";
+    temperature.append(low, element("strong", measurement(day.high, "°")));
+    temperature.setAttribute(
+      "aria-label",
+      `Low ${measurement(day.low, "°C")}, high ${measurement(day.high, "°C")}`,
+    );
+    tile.append(temperature);
+
+    const metrics = element("dl");
+    const rows = [
+      ["Rain chance", measurement(day.rain_chance, "%")],
+      ["Rain", precipitationAmount(day.rain_mm, "mm")],
+      ["Wind max.", measurement(day.wind, " km/h")],
+      ["Gusts max.", measurement(day.gusts, " km/h")],
+    ];
+    if (day.snow_cm != null && day.snow_cm > 0)
+      rows.push(["Snow", precipitationAmount(day.snow_cm, "cm")]);
+    for (const [name, value] of rows) {
+      const row = element("div");
+      row.append(element("dt", name), element("dd", value));
+      metrics.append(row);
+    }
+    tile.append(metrics);
+
+    (index < 7 ? tiles : extraTiles).append(tile);
+  }
+  view.replaceChildren(
+    tiles,
+    ...(extraTiles.childElementCount ? [extended] : []),
+  );
+  if (!location.days.length)
+    view.replaceChildren(
+      element("p", "Forecast currently unavailable for this location."),
+    );
+}
+
 for (const section of document.querySelectorAll<HTMLElement>(
   "[data-weather]",
 )) {
@@ -32,109 +186,39 @@ for (const section of document.querySelectorAll<HTMLElement>(
         (forecast.stale ? "Showing the last available forecast. " : "") +
         "Retrieved " +
         new Date(forecast.fetched_at).toLocaleString();
-      const source = element("a", "Weather by Open-Meteo") as HTMLAnchorElement;
-      source.href = "https://open-meteo.com/";
-      content.append(source);
-      const columns = element("div");
-      columns.className = "weather-locations";
-      for (const location of forecast.locations) {
-        const column = element("section");
-        column.className = "weather-location";
-        column.append(
-          element("h3", location.label),
-          element(
-            "p",
-            Math.round(location.elevation) +
-              " m · " +
-              location.latitude.toFixed(5) +
-              ", " +
-              location.longitude.toFixed(5) +
-              " · " +
-              location.timezone,
-          ),
-        );
-        for (const day of location.days) {
-          const details = element("details");
-          details.className = "weather-day";
-          details.append(
-            element(
-              "summary",
-              day.date +
-                " · " +
-                (day.low ?? "—") +
-                " to " +
-                (day.high ?? "—") +
-                " °C",
-            ),
+      const picker = element("div");
+      picker.className = "weather-picker";
+      picker.setAttribute("role", "group");
+      picker.setAttribute("aria-label", "Forecast location");
+      const view = element("div");
+      const locations: ForecastLocation[] = forecast.locations;
+      const buttons = locations.map((location, index) => {
+        const elevation =
+          location.elevation == null
+            ? ""
+            : ` · ${Math.round(location.elevation)} m`;
+        const button = element("button", location.label + elevation);
+        button.setAttribute("type", "button");
+        button.setAttribute("aria-pressed", String(index === 0));
+        button.addEventListener("click", () => {
+          buttons.forEach((option, i) =>
+            option.setAttribute("aria-pressed", String(i === index)),
           );
-          details.append(
-            element(
-              "p",
-              "Precipitation chance " +
-                (day.rain_chance ?? "—") +
-                "% · Rain " +
-                (day.rain_mm ?? "—") +
-                " mm · Gusts " +
-                (day.gusts ?? "—") +
-                " km/h",
-            ),
-          );
-          const scroll = element("div");
-          scroll.className = "hourly-scroll";
-          scroll.tabIndex = 0;
-          scroll.setAttribute("role", "region");
-          scroll.setAttribute(
-            "aria-label",
-            location.label + " hourly weather " + day.date,
-          );
-          const table = element("table");
-          table.className = "hourly-weather";
-          table.append(element("caption", "Hourly forecast · " + day.date));
-          const head = element("thead");
-          const headings = element("tr");
-          for (const label of [
-            "Time",
-            "°C",
-            "Precip. %",
-            "Precip. mm",
-            "Wind km/h",
-            "Gusts km/h",
-          ]) {
-            const cell = element("th", label);
-            cell.setAttribute("scope", "col");
-            headings.append(cell);
-          }
-          head.append(headings);
-          table.append(head);
-          const body = element("tbody");
-          for (const hour of day.hours) {
-            const row = element("tr");
-            const time = localHour(hour.time, location.timezone);
-            const cell = element("th", time);
-            cell.setAttribute("scope", "row");
-            row.append(cell);
-            for (const key of [
-              "temperature",
-              "rain_chance",
-              "precipitation_mm",
-              "wind",
-              "gusts",
-            ])
-              row.append(element("td", String(hour[key] ?? "—")));
-            body.append(row);
-          }
-          table.append(body);
-          scroll.append(table);
-          details.append(scroll);
-          column.append(details);
-        }
-        columns.append(column);
+          renderWeek(view, location);
+        });
+        picker.append(button);
+        return button;
+      });
+      if (locations.length) {
+        if (locations.length > 1) content.append(picker);
+        content.append(view);
+        renderWeek(view, locations[0]);
       }
-      content.append(columns);
-      if (forecast.locations.length === 1)
-        content.append(
-          element("p", "Highest-point forecast unavailable for this track."),
-        );
+      const source = document.createElement("a");
+      source.className = "weather-attribution";
+      source.href = "https://open-meteo.com/";
+      source.textContent = "Weather by Open-Meteo";
+      content.append(source);
       if (forecast.stale) retry.hidden = false;
     } catch {
       status.textContent = "Forecast currently unavailable.";
