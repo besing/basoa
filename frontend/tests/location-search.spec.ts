@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test("dropdown selects a place, slider debounces after release, layers and empty map work", async ({
+test("filters wait for Update results and persist in the URL", async ({
   page,
 }) => {
   await page.route("**/api/v1/locations/?q=**", (route) =>
@@ -48,30 +48,42 @@ test("dropdown selects a place, slider debounces after release, layers and empty
     page.getByRole("combobox", { name: "Location", exact: true }),
   ).toHaveValue("Bilbao · Bizkaia");
   await expect(page).toHaveURL("/");
-  let requests = 0;
-  page.on("request", (r) => {
-    if (r.url().includes("/api/v1/outings/?")) requests++;
+  const requests: string[] = [];
+  await page.route("**/api/v1/outings/?**", (route) => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("page") === "1") requests.push(url.search);
+    return route.continue();
   });
-  const before = requests;
-  await page.locator("#radius").evaluate((el: HTMLInputElement) => {
-    el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-    el.value = "70";
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+  await page.locator("#radius").focus();
+  await page.locator("#radius").press("ArrowRight");
+  await expect(page.locator("#radius-value")).toHaveText("51 km");
+  await page.locator('[name="min_distance_km"]').fill("3.5");
+  await page.locator('[name="max_distance_km"]').fill("15");
+  await page.locator('[name="min_ascent_m"]').fill("100");
+  await page.locator('[name="max_ascent_m"]').fill("600");
+  await page.getByRole("checkbox", { name: "Only circular routes" }).check();
   await page.waitForTimeout(500);
-  expect(requests).toBe(before);
-  await expect(page.locator("#radius-value")).toHaveText("70 km");
-  await page.evaluate(() =>
-    window.dispatchEvent(new PointerEvent("pointerup")),
-  );
-  await expect(page).toHaveURL(/radius=70/);
-  expect(requests - before).toBe(1);
+  expect(requests).toEqual([]);
+  await expect(page).toHaveURL("/");
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
+  await expect(page).toHaveURL(/max_ascent_m=600/);
+  expect(requests).toHaveLength(1);
+  expect(Object.fromEntries(new URLSearchParams(requests[0]))).toMatchObject({
+    radius_km: "51",
+    circular_only: "true",
+    min_distance_km: "3.5",
+    max_distance_km: "15",
+    min_ascent_m: "100",
+    max_ascent_m: "600",
+  });
+  await page.reload();
+  await expect(page.locator('[name="max_ascent_m"]')).toHaveValue("600");
   await page.getByRole("button", { name: "Normal", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Normal", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("checkbox", { name: "Only circular routes" }).check();
-  await expect(page).toHaveURL(/circular_only=true/);
   await page.goto("/?origin=custom&latitude=0&longitude=0&radius=5");
   await expect(
     page.getByText("No trails found within this radius."),
@@ -100,6 +112,10 @@ test("GPS retains exact browser coordinates and names the location", async ({
   await expect(
     page.getByRole("combobox", { name: "Location", exact: true }),
   ).toHaveValue("Current location · near Bilbao · Bizkaia");
+  await expect(page).toHaveURL("/");
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
   await expect(page).toHaveURL(/origin=gps/);
   expect(new URL(page.url()).searchParams.get("latitude")).toBe("43.25");
   expect(new URL(page.url()).searchParams.get("longitude")).toBe("-2.94");
@@ -124,7 +140,7 @@ test("moving the map offers a viewport search and preserves it on reload", async
   const canvas = page.locator(".maplibregl-canvas");
   await expect(canvas).toBeVisible();
   await canvas.scrollIntoViewIfNeeded();
-  let box = (await canvas.boundingBox())!;
+  const box = (await canvas.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.65);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.65, {
@@ -132,33 +148,17 @@ test("moving the map offers a viewport search and preserves it on reload", async
   });
   await page.mouse.up();
   await expect(button).toBeVisible();
-  await page
-    .getByRole("button", { name: "Update results", exact: true })
-    .click();
-  await expect(button).toBeHidden();
-  await expect(
-    page.getByRole("combobox", { name: "Location", exact: true }),
-  ).toHaveValue("Bilbao · Bizkaia");
-  await expect(page.locator("[data-search-submit]")).toHaveAttribute(
-    "aria-busy",
-    "false",
-  );
-  await canvas.scrollIntoViewIfNeeded();
-  box = (await canvas.boundingBox())!;
-  await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.65);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.65, {
-    steps: 12,
-  });
-  await page.mouse.up();
-  await expect(button).toBeVisible();
+  await page.locator('[name="max_distance_km"]').fill("20");
   const requestPromise = page.waitForRequest(
     (r) => r.url().includes("/api/v1/outings/?") && r.url().includes("lat="),
   );
-  await button.click();
+  await page
+    .getByRole("button", { name: "Update results", exact: true })
+    .click();
   const request = await requestPromise;
   const query = new URL(request.url()).searchParams;
   expect(query.get("location")).toBeNull();
+  expect(query.get("max_distance_km")).toBe("20");
   expect(Number(query.get("radius_km"))).toBeGreaterThanOrEqual(5);
   expect(Number(query.get("radius_km"))).toBeLessThanOrEqual(200);
   expect(Number(query.get("lon"))).not.toBe(-2.935);
@@ -205,7 +205,12 @@ test("updating results shows a CTA spinner without shifting the form", async ({
   await page.goto("/");
   const button = page.locator("[data-search-submit]");
   const form = page.locator("[data-search]");
-  const before = await form.boundingBox();
+  const formBounds = () =>
+    form.evaluate((element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x: x + window.scrollX, y: y + window.scrollY, width, height };
+    });
+  const before = await formBounds();
   let release!: () => void;
   const gate = new Promise<void>((resolve) => {
     release = resolve;
@@ -218,13 +223,13 @@ test("updating results shows a CTA spinner without shifting the form", async ({
   await expect(button).toHaveAttribute("aria-busy", "true");
   await expect(button.locator(".search-spinner")).toBeVisible();
   await expect(page.locator("[data-search-status]")).toHaveClass(/sr-only/);
-  expect(await form.boundingBox()).toEqual(before);
+  expect(await formBounds()).toEqual(before);
   release();
   await expect(button).toHaveAttribute("aria-busy", "false");
   await expect(button.locator(".search-spinner")).toBeHidden();
   await page.getByRole("combobox", { name: "Location", exact: true }).click();
   await expect(page.locator("[data-location-status]")).toBeEmpty();
-  expect(await form.boundingBox()).toEqual(before);
+  expect(await formBounds()).toEqual(before);
 });
 
 test("trail rows link across their full area and render separate elevation metrics", async ({
@@ -239,7 +244,11 @@ test("trail rows link across their full area and render separate elevation metri
     const data = await response.json();
     data.results[0].ascent_m = 123;
     data.results[0].descent_m = 456;
-    data.results[0].public_transport = { stop_count: 1 };
+    data.results[0].public_transport = {
+      stop_count: 1,
+      modes: ["bus", "train"],
+      websites: [{ url: "https://example.com", operator: "Example" }],
+    };
     data.results[1].public_transport = { stop_count: 0 };
     await route.fulfill({ response, json: data });
   });
@@ -248,8 +257,9 @@ test("trail rows link across their full area and render separate elevation metri
     .click();
   await expect(row.locator(".trail-metrics")).toContainText("Ascent: 123 m");
   await expect(row.locator(".trail-metrics")).toContainText("Descent: 456 m");
-  await expect(row.locator(".transport-badge")).toHaveText("Public Transport");
-  await expect(row.locator(".transport-badge svg")).toBeVisible();
+  await expect(row.locator(".transport-badge")).toHaveText(["Bus", "Train"]);
+  await expect(row.locator(".transport-badge svg")).toHaveCount(2);
+  await expect(row.locator(".transport-websites")).toHaveCount(0);
   await expect(
     page.locator(".outings li").nth(1).locator(".transport-badge"),
   ).toHaveCount(0);

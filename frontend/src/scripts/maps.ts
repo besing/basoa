@@ -115,6 +115,8 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
               detail ? detail.public_transport?.map_features || [] : undefined,
             )
           : null;
+      if (!detail && latestResults?.parameters)
+        transportOverlay?.results(latestResults.parameters);
       let nameSearch = Boolean((latestResults || data).parameters?.trail_query);
       let hoveredRoute: number | null = null;
       let selectedRoute: number | null = null;
@@ -349,7 +351,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           useArea.hidden = !changed;
           section.classList.toggle("has-area-choice", changed);
         });
-        useArea.addEventListener("click", () => {
+        const applyArea = () => {
           const next = map.getCenter();
           const width = canvas.clientWidth,
             height = canvas.clientHeight;
@@ -358,16 +360,24 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           const km =
             Math.min(next.distanceTo(top), next.distanceTo(bottom)) / 1000;
           const nextRadius = Math.max(5, Math.min(200, Math.floor(km)));
-          hideChoice();
           window.dispatchEvent(
             new CustomEvent("search-map-area", {
               detail: { center: [next.lng, next.lat], radius: nextRadius },
             }),
           );
-        });
+        };
+        const applyPendingArea = (event: Event) => {
+          if (useArea.hidden) return;
+          event.preventDefault();
+          applyArea();
+        };
+        useArea.addEventListener("click", applyArea);
+        window.addEventListener("apply-map-area", applyPendingArea);
         window.addEventListener("search-preview", hideChoice);
-        clearAreaControl = () =>
+        clearAreaControl = () => {
+          window.removeEventListener("apply-map-area", applyPendingArea);
           window.removeEventListener("search-preview", hideChoice);
+        };
       }
       const originMarker = center
         ? new ml.Marker({ color: "#252d20" }).setLngLat(center).addTo(map)

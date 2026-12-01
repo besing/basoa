@@ -1,4 +1,5 @@
 from .cache import public_json_cache
+from .route_metrics import filter_route_metrics
 """Map overlay for the same complete, filtered outing set as the overview."""
 from django.contrib.gis.geos import Point
 from drf_spectacular.utils import extend_schema
@@ -29,6 +30,7 @@ def stops(request):
                                                values['radius_km'], values['circular_only'], values.get('trail_query', '')))
     if values['public_transport_only']:
         records = filter_transport(records)
+    records = filter_route_metrics(records, values)
     records = records.select_related(None).prefetch_related(None).only('pk', 'public_transport')
     features = station_features((outing.pk, outing_transport(outing, detail=True)) for outing in records.iterator(chunk_size=100))
     # Lookup by full website record, preserving distinct operator/source metadata.

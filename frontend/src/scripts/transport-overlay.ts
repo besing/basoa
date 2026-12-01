@@ -1,3 +1,4 @@
+import { copyRouteFilters } from "./route-filters";
 import { websiteLinks } from "./public-transport";
 import { fitPopupInsideMap } from "./map-popups";
 import type { Map, Marker, Popup, GeoJSONSource } from "maplibre-gl";
@@ -14,27 +15,52 @@ const empty = () => ({
 });
 
 export function transportIcon(): string {
-  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M8 2h8a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4ZM7 6v6h10V6H7Zm1 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/><path d="m8 19-2 3m10-3 2 3M7 21h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg>';
 }
 
-export function modeIcon(mode: string): string {
-  const paths: Record<string, string> = {
-    bus: '<rect x="5" y="3" width="14" height="16" rx="3"/><path d="M8 6h8v6H8zM8 19v2m8-2v2M3 8v4m18-4v4"/><circle cx="8.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/>',
-    coach:
-      '<rect x="5" y="3" width="14" height="16" rx="3"/><path d="M8 6h8v6H8zM8 19v2m8-2v2M3 8v4m18-4v4"/><circle cx="8.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/>',
-    train:
-      '<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M8 6h8v5H8zM9 18l-3 4m9-4 3 4M8 20h8"/><circle cx="8.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/>',
-    metro: '<circle cx="12" cy="12" r="9"/><path d="M7 16V8l5 6 5-6v8"/>',
-    tram: '<rect x="6" y="6" width="12" height="13" rx="2"/><path d="M6 12h12M9 6l3-4 3 4M9 19l-2 3m8-3 2 3"/>',
-    ferry: '<path d="M4 12l8 8 8-8-8-3-8 3Zm3-1V5h10v6M3 21q3-3 6 0t6 0t6 0"/>',
-    funicular: '<path d="M3 20L21 4M5 13l9-8 5 5-9 8-5-5Zm3-2 5 5m-1-9 5 5"/>',
-    "cable transport": '<path d="M2 3h20M12 3v5M7 8h10l3 10H4L7 8Zm5 0v10"/>',
-    trolleybus:
-      '<rect x="5" y="6" width="14" height="13" rx="2"/><path d="M5 12h14M8 6l3-4m5 4 3-4M8 19v3m8-3v3"/>',
-    monorail:
-      '<rect x="5" y="4" width="14" height="14" rx="4"/><path d="M5 11h14M12 18v4"/>',
-  };
-  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[mode] || paths.bus}</svg>`;
+const modePaths: Record<string, string> = {
+  bus: '<rect x="5" y="3" width="14" height="16" rx="3"/><path d="M8 6h8v6H8zM8 19v2m8-2v2M3 8v4m18-4v4"/><circle cx="8.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/>',
+  coach:
+    '<rect x="5" y="3" width="14" height="16" rx="3"/><path d="M8 6h8v6H8zM8 19v2m8-2v2M3 8v4m18-4v4"/><circle cx="8.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor" stroke="none"/>',
+  train:
+    '<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M8 6h8v5H8zM9 18l-3 4m9-4 3 4M8 20h8"/><circle cx="8.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r=".8" fill="currentColor" stroke="none"/>',
+  metro: '<circle cx="12" cy="12" r="9"/><path d="M7 16V8l5 6 5-6v8"/>',
+  tram: '<rect x="6" y="6" width="12" height="13" rx="2"/><path d="M6 12h12M9 6l3-4 3 4M9 19l-2 3m8-3 2 3"/>',
+  ferry: '<path d="M4 12l8 8 8-8-8-3-8 3Zm3-1V5h10v6M3 21q3-3 6 0t6 0t6 0"/>',
+  funicular: '<path d="M3 20L21 4M5 13l9-8 5 5-9 8-5-5Zm3-2 5 5m-1-9 5 5"/>',
+  "cable transport": '<path d="M2 3h20M12 3v5M7 8h10l3 10H4L7 8Zm5 0v10"/>',
+  trolleybus:
+    '<rect x="5" y="6" width="14" height="13" rx="2"/><path d="M5 12h14M8 6l3-4m5 4 3-4M8 19v3m8-3v3"/>',
+  monorail:
+    '<rect x="5" y="4" width="14" height="14" rx="4"/><path d="M5 11h14M12 18v4"/>',
+};
+const knownMode = (mode: string) => Object.hasOwn(modePaths, mode);
+
+function modeIcon(mode: string): string {
+  if (!knownMode(mode)) return transportIcon();
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${modePaths[mode]}</svg>`;
+}
+
+function stopIcon(modes: string[]): string {
+  return modes.length === 1 ? modeIcon(modes[0]) : transportIcon();
+}
+
+export function transportBadges(transport?: {
+  stop_count: number;
+  modes?: string[];
+}): string {
+  if (!transport?.stop_count) return "";
+  const modes = [
+    ...new Set(
+      (transport.modes || []).map((mode) => (knownMode(mode) ? mode : "")),
+    ),
+  ];
+  return (modes.length ? modes : [""])
+    .map((mode) => {
+      const label = mode ? mode[0].toUpperCase() + mode.slice(1) : "Transit";
+      return `<span class="transport-badge">${modeIcon(mode)} ${label}</span>`;
+    })
+    .join("");
 }
 
 export function createTransportOverlay(
@@ -115,7 +141,7 @@ export function createTransportOverlay(
     header.className = "transport-stop-heading";
     const icon = document.createElement("span");
     icon.className = "transport-stop-icon";
-    icon.innerHTML = transportIcon();
+    icon.innerHTML = stopIcon(p.modes);
     const heading = document.createElement("div");
     const title = document.createElement("h3");
     title.textContent = p.name;
@@ -205,7 +231,7 @@ export function createTransportOverlay(
               .then((zoom) => map.easeTo({ center: position, zoom }));
           };
         } else {
-          button.innerHTML = transportIcon();
+          button.innerHTML = stopIcon(original!.properties.modes);
           button.setAttribute(
             "aria-label",
             `Public transport: ${original!.properties.name}`,
@@ -340,6 +366,8 @@ export function createTransportOverlay(
         circular_only: String(parameters.circular_only),
         public_transport_only: String(parameters.public_transport_only),
       });
+      const limits = new URLSearchParams(parameters);
+      copyRouteFilters(limits, params);
       if (parameters.trail_query)
         params.set("trail_query", parameters.trail_query);
       if (parameters.location) params.set("location", parameters.location);

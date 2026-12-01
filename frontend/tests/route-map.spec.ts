@@ -350,7 +350,7 @@ test("cleaned trail popup sits above controls and stays inside the map", async (
   ).toBe(true);
 });
 
-test("detail maps reuse solid train markers and station popups", async ({
+test("detail maps reuse square transit markers and station popups", async ({
   page,
   request,
 }) => {
@@ -367,7 +367,9 @@ test("detail maps reuse solid train markers and station popups", async ({
   ).toHaveAttribute("aria-pressed", "true");
   const marker = page.locator(".transport-map-marker").first();
   await expect(marker).toBeAttached();
-  await expect(marker.locator('svg path[fill-rule="evenodd"]')).toBeAttached();
+  await expect(marker.locator("svg")).toBeAttached();
+  await expect(marker).toHaveCSS("width", "26px");
+  await expect(marker).toHaveCSS("height", "26px");
   const stop = page.locator(".transport-map-marker:not(.is-cluster)").first();
   if (!(await stop.count())) {
     await marker.dispatchEvent("click");

@@ -145,8 +145,10 @@ test("URLs omit defaults while preserving non-default sorting on reload", async 
   await expect(page).toHaveURL("/");
   const circular = page.getByRole("checkbox", { name: "Only circular routes" });
   await circular.check();
+  await page.getByRole("button", { name: "Update results" }).click();
   await expect(page).toHaveURL("/?circular_only=true");
   await circular.uncheck();
+  await page.getByRole("button", { name: "Update results" }).click();
   await expect(page).toHaveURL("/");
 });
 

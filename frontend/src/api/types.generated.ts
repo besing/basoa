@@ -371,6 +371,12 @@ export interface components {
       };
       count: number;
       page: number;
+      /** Format: decimal */
+      min_distance_km?: string;
+      /** Format: decimal */
+      max_distance_km?: string;
+      min_ascent_m?: number;
+      max_ascent_m?: number;
       pages: number;
       parameters: components["schemas"]["Search"];
       next_page: number | null;
@@ -680,6 +686,10 @@ export interface operations {
          *     * `ascent` - ascent
          *     * `name` - name
          */
+        max_ascent_m?: number;
+        max_distance_km?: string;
+        min_ascent_m?: number;
+        min_distance_km?: string;
         sort?: "proximity" | "distance" | "ascent" | "name";
         trail_query?: string;
       };
@@ -809,6 +819,10 @@ export interface operations {
          *     * `ascent` - ascent
          *     * `name` - name
          */
+        max_ascent_m?: number;
+        max_distance_km?: string;
+        min_ascent_m?: number;
+        min_distance_km?: string;
         sort?: "proximity" | "distance" | "ascent" | "name";
         trail_query?: string;
       };

@@ -195,9 +195,10 @@ p {
 }
 .nearby-search {
   display: grid;
-  grid-template-columns:
-    minmax(220px, 1.6fr) minmax(150px, 1fr) minmax(200px, auto)
-    auto;
+  grid-template-columns: minmax(220px, 1.6fr) minmax(150px, 1fr) minmax(
+      200px,
+      1fr
+    );
   align-items: center;
   gap: 24px;
   padding: 22px;
@@ -961,17 +962,10 @@ nav[aria-label="Result pages"] {
   .nearby-search {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
-  .nearby-search > .button {
-    grid-column: auto;
-    justify-self: start;
-  }
 }
 @media (max-width: 600px) {
   .nearby-search {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .nearby-search > .button {
-    justify-self: stretch;
   }
 }
 
@@ -1021,21 +1015,22 @@ nav[aria-label="Result pages"] {
   max-width: 220px;
 }
 .transport-map-marker {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
   border: 1px solid var(--olive);
-  border-radius: 4px;
-  background: var(--paper);
+  border-radius: 1px;
+  background: #fff;
   color: var(--forest);
   box-shadow: 0 1px 4px #252d2026;
   display: grid;
   place-items: center;
-  padding: 4px;
+  padding: 0;
   cursor: pointer;
 }
 .transport-map-marker svg {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
 }
 
 .transport-map-marker.is-dimmed {
@@ -1429,4 +1424,51 @@ details.transport-websites > span {
   border-inline-start: 3px solid var(--olive);
   padding: 12px 16px;
   background: var(--wash);
+}
+
+.route-filters {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.route-filters fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.route-filters legend {
+  padding: 0;
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.route-bound-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.route-bound-fields label {
+  margin: 0;
+}
+
+.route-bound-fields input {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+}
+
+@media (max-width: 600px) {
+  .route-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
 }

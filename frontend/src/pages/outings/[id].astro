@@ -109,15 +109,9 @@ const measurement = (value: any, suffix = " m") =>
           Download GPX
         </a>
       )}
-      <p>
-        {outing.public_transport?.stop_count
-          ? transportLabel(outing.public_transport)
-          : outing.public_transport?.status === "not_loaded"
-            ? "Transport data has not been loaded yet."
-            : outing.public_transport?.status === "outdated"
-              ? "Transport data needs refreshing."
-              : "Public transport: no qualifying service found in imported data."}
-      </p>
+      {outing.public_transport?.stop_count > 0 && (
+        <p>{transportLabel(outing.public_transport)}</p>
+      )}
       <TransportWebsites transport={outing.public_transport} />
       <section
         data-map

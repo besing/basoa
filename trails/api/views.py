@@ -1,4 +1,5 @@
 from .cache import public_json_cache
+from .route_metrics import filter_route_metrics
 from urllib.parse import urlencode
 from django.contrib.gis.geos import Point
 from django.core.paginator import Paginator, EmptyPage
@@ -78,10 +79,8 @@ def search(request):
         records = filter_transport(records)
     if values.get("include") != "geometry":
         records = records.defer("geometry")
-    from django.db.models import F, Case, When, Value, IntegerField
-    records = records.annotate(sort_ascent=Case(
-        When(trail__track_ascent_m=0, trail__track_descent_m=0, trail__track_elevation_min_m=0, trail__track_elevation_max_m=0, then=Value(None)),
-        default=F('trail__track_ascent_m'), output_field=IntegerField()))
+    from django.db.models import F
+    records = filter_route_metrics(records, values)
     from django.db.models.functions import Lower
     records = records.annotate(sort_name=Lower('name'))
     sort_field = {'proximity': 'route_distance', 'distance': 'walking_length_m', 'ascent': 'sort_ascent', 'name': 'sort_name'}[values['sort']]

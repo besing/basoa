@@ -1,12 +1,16 @@
 import { createMapResultCache } from "./map-result-cache";
-import { websiteLinks } from "./public-transport";
+import {
+  copyRouteFilters,
+  routeFilterKeys,
+  routeFilters,
+} from "./route-filters";
 import { compactSearchParams, searchPath } from "./search-url";
 import {
   fillRoutePreviews,
   rememberRouteGeometries,
   metricIcon,
 } from "./trail-previews";
-import { transportIcon } from "./transport-overlay";
+import { transportBadges } from "./transport-overlay";
 import { createShapeBadge, routeColor } from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
@@ -62,14 +66,7 @@ if (form) {
   )!;
   const sortSearch = () => {
     sort.closest(".results-toolbar")?.scrollIntoView({ block: "nearest" });
-    if (!confirmed) {
-      input.value = place.label;
-      confirmed = true;
-      showSelectedLocation();
-      close();
-      locationStatus.textContent = "";
-    }
-    void search();
+    void search({ sortOnly: true });
   };
   sort.addEventListener("change", sortSearch);
   sortOrder.addEventListener("click", () => {
@@ -89,7 +86,6 @@ if (form) {
   const transport = form.querySelector<HTMLInputElement>(
     '[name="public_transport_only"]',
   )!;
-  transport.addEventListener("change", () => void search());
   const list = form.querySelector<HTMLElement>("[role=listbox]")!;
   const locationStatus = form.querySelector<HTMLElement>(
     "[data-location-status]",
@@ -128,10 +124,8 @@ if (form) {
   let suggestionVersion = 0;
   let originVersion = 0;
   let version = 0;
-  let timer: ReturnType<typeof setTimeout>;
   let suggestTimer: ReturnType<typeof setTimeout>;
   let controller: AbortController | undefined;
-  let dragging = false;
   let composing = false;
   gps.hidden = false;
   const close = () => {
@@ -140,15 +134,40 @@ if (form) {
     input.removeAttribute("aria-activedescendant");
     active = -1;
   };
-  const preview = (fit = false) =>
+  const preview = (parameters: any, fit: boolean) =>
     window.dispatchEvent(
       new CustomEvent("search-preview", {
         detail: {
-          center: [Number(place.longitude), Number(place.latitude)],
-          radius: Number(radius.value),
+          center: [parameters.lon, parameters.lat],
+          radius: parameters.radius_km,
           fit,
         },
       }),
+    );
+  const bounds = routeFilters.map(({ metric }) => ({
+    min: form.elements.namedItem(`min_${metric}`) as HTMLInputElement,
+    max: form.elements.namedItem(`max_${metric}`) as HTMLInputElement,
+  }));
+  const validateBounds = () => {
+    for (const { min, max } of bounds) {
+      max.setCustomValidity(
+        max.value && min.valueAsNumber > max.valueAsNumber
+          ? "Maximum must be at least the minimum."
+          : "",
+      );
+    }
+    return form.reportValidity();
+  };
+  for (const { min, max } of bounds) {
+    for (const field of [min, max])
+      field.addEventListener("input", () => max.setCustomValidity(""));
+  }
+  const routeLimits = () =>
+    new URLSearchParams(
+      bounds.flatMap(({ min, max }) => [
+        [min.name, min.value],
+        [max.name, max.value],
+      ]),
     );
   function url(page = 1) {
     const params = new URLSearchParams({
@@ -159,6 +178,7 @@ if (form) {
       sort: sort.value,
       order: sortOrder.dataset.order || "asc",
     });
+    copyRouteFilters(routeLimits(), params);
     if (place.id) params.set("location", place.id);
     else {
       params.set("origin", place.source || "gps");
@@ -231,15 +251,7 @@ if (form) {
       p.textContent = `${(x.route_distance_m / 1000).toFixed(1)} km away`;
       const tags = document.createElement("div");
       tags.className = "tags";
-      if (x.public_transport?.stop_count > 0) {
-        const badge = document.createElement("span");
-        badge.className = "transport-badge";
-        badge.innerHTML = transportIcon();
-        badge.append("Public Transport");
-        tags.append(badge);
-      }
-      const websites = websiteLinks(x.public_transport);
-      if (websites) tags.append(websites);
+      tags.innerHTML = transportBadges(x.public_transport);
       tags.append(createShapeBadge(x.route_shape));
       for (const label of [
         ...x.quality_flags,
@@ -315,9 +327,9 @@ if (form) {
     }
   }
   setupMore();
-  async function search(page = 1, push = true) {
-    clearTimeout(timer);
-    if (!confirmed) {
+  async function search({ sortOnly = false, fit = true } = {}) {
+    if (!sortOnly && !validateBounds()) return;
+    if (!sortOnly && !confirmed) {
       locationStatus.textContent =
         "Select a location from the suggestions first.";
       return;
@@ -332,21 +344,32 @@ if (form) {
     status.classList.add("sr-only");
     status.textContent = "Updating trails…";
     setLoading(true);
-    const target = url(page);
-    const query = new URLSearchParams({
-      radius_km: radius.value,
-      public_transport_only: String(transport.checked),
-      circular_only: String(circular.checked),
-      page: String(page),
-      sort: sort.value,
-      order: sortOrder.dataset.order || "asc",
-      include: "map",
-    });
-    if (activeTrailQuery) query.set("trail_query", activeTrailQuery);
-    if (place.id) query.set("location", place.id);
-    else {
-      query.set("lat", String(place.latitude));
-      query.set("lon", String(place.longitude));
+    const targetParams = sortOnly
+      ? new URLSearchParams(location.search)
+      : new URL(url(), location.origin).searchParams;
+    targetParams.delete("page");
+    targetParams.set("sort", sort.value);
+    targetParams.set("order", sortOrder.dataset.order || "asc");
+    const target = searchPath(targetParams);
+    const query = sortOnly
+      ? new URLSearchParams(listQuery)
+      : new URLSearchParams({
+          radius_km: radius.value,
+          public_transport_only: String(transport.checked),
+          circular_only: String(circular.checked),
+        });
+    query.set("sort", sort.value);
+    query.set("order", sortOrder.dataset.order || "asc");
+    query.set("page", "1");
+    query.set("include", "map");
+    if (!sortOnly) {
+      copyRouteFilters(routeLimits(), query);
+      if (activeTrailQuery) query.set("trail_query", activeTrailQuery);
+      if (place.id) query.set("location", place.id);
+      else {
+        query.set("lat", String(place.latitude));
+        query.set("lon", String(place.longitude));
+      }
     }
     const cachedMap = mapCache.get(query);
     if (cachedMap) query.delete("include");
@@ -370,9 +393,11 @@ if (form) {
       root.append(ul);
       if (!data.results.length) {
         const empty = document.createElement("p");
-        empty.textContent = activeTrailQuery
+        empty.textContent = query.has("trail_query")
           ? "No trails found matching this name or ID."
-          : "No trails found within this radius.";
+          : routeFilterKeys.some((key) => query.has(key))
+            ? "No trails match these filters."
+            : "No trails found within this radius.";
         root.append(empty);
       }
       listQuery = new URLSearchParams(query);
@@ -380,8 +405,9 @@ if (form) {
       listQuery.delete("page");
       nextPage = data.next_page;
       setupMore();
+      if (!sortOnly && !query.has("trail_query")) preview(data.parameters, fit);
       window.dispatchEvent(new CustomEvent("search-results", { detail: data }));
-      if (push && location.pathname + location.search !== target)
+      if (location.pathname + location.search !== target)
         history.pushState(null, "", target);
       status.textContent = "";
     } catch (error) {
@@ -391,10 +417,11 @@ if (form) {
       )
         return;
       status.classList.remove("sr-only");
-      status.textContent = `Could not update trails for ${place.label}, ${radius.value} km. Previous results are shown. `;
+      status.textContent =
+        "Could not update trails. Previous results are shown. ";
       const retry = document.createElement("button");
       retry.textContent = "Retry";
-      retry.onclick = () => void search(page);
+      retry.onclick = () => void search({ sortOnly, fit });
       status.append(retry);
     } finally {
       if (request === version) setLoading(false);
@@ -410,15 +437,13 @@ if (form) {
     showSelectedLocation();
     close();
     locationStatus.textContent = "";
-    preview(true);
-    void search();
   }
   window.addEventListener("search-map-area", (event: Event) => {
+    if (!validateBounds()) return;
     const area = (event as CustomEvent).detail;
     originVersion++;
     suggestionVersion++;
     clearTimeout(suggestTimer);
-    invalidate();
     activeTrailQuery = "";
     place = {
       source: "map",
@@ -433,8 +458,7 @@ if (form) {
     output.value = `${radius.value} km`;
     close();
     locationStatus.textContent = "";
-    preview(false);
-    void search();
+    void search({ fit: false });
   });
   function drawOptions() {
     list.replaceChildren();
@@ -525,67 +549,24 @@ if (form) {
       locationStatus.textContent = "";
     }
   });
-  function invalidate() {
-    version++;
-    controller?.abort();
-    setLoading(false);
-    clearTimeout(timer);
-    observer.disconnect();
-    moreController?.abort();
-    listGeneration++;
-    loadingMore = false;
-  }
-  radius.addEventListener("pointerdown", () => {
-    dragging = true;
-    invalidate();
-  });
   radius.addEventListener("input", () => {
-    activeTrailQuery = "";
-    invalidate();
-    output.value = radius.value + " km";
-    preview();
-    status.textContent = "";
-    if (!dragging)
-      timer = setTimeout(() => {
-        preview(true);
-        void search();
-      }, 350);
+    output.value = `${radius.value} km`;
   });
-  radius.addEventListener("keydown", (event) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!validateBounds()) return;
+    const sameOrigin = place.id
+      ? place.id === listQuery.get("location")
+      : !listQuery.has("location") &&
+        Number(place.latitude) === Number(listQuery.get("lat")) &&
+        Number(place.longitude) === Number(listQuery.get("lon"));
     if (
-      [
-        "ArrowLeft",
-        "ArrowRight",
-        "ArrowUp",
-        "ArrowDown",
-        "Home",
-        "End",
-        "PageUp",
-        "PageDown",
-      ].includes(event.key)
-    ) {
-      dragging = true;
-      invalidate();
-    }
-  });
-  radius.addEventListener("keyup", () => finish());
-  const finish = () => {
-    if (!dragging) return;
-    dragging = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      preview(true);
-      void search();
-    }, 350);
-  };
-  window.addEventListener("pointerup", finish);
-  window.addEventListener("pointercancel", finish);
-  radius.addEventListener("blur", finish);
-  circular.addEventListener("change", () => void search());
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+      confirmed &&
+      sameOrigin &&
+      !window.dispatchEvent(new Event("apply-map-area", { cancelable: true }))
+    )
+      return;
     activeTrailQuery = "";
-    if (confirmed) preview(true);
     void search();
   });
   gps.addEventListener("click", async () => {

@@ -1,7 +1,11 @@
 ---
-import TransportWebsites from "../components/TransportWebsites.astro";
 import { searchPath } from "../scripts/search-url";
-import { transportIcon } from "../scripts/transport-overlay";
+import { transportBadges } from "../scripts/transport-overlay";
+import {
+  copyRouteFilters,
+  routeFilterKeys,
+  routeFilters,
+} from "../scripts/route-filters";
 import { locationIcon, routeColor } from "../scripts/route-symbols";
 import TrailMetrics from "../components/TrailMetrics.astro";
 import RouteShape from "../components/RouteShape.astro";
@@ -27,6 +31,7 @@ const query = new URLSearchParams({
   sort: params.get("sort") || "proximity",
   order: params.get("order") || "asc",
 });
+copyRouteFilters(params, query);
 if (params.get("trail_query"))
   query.set("trail_query", params.get("trail_query")!);
 try {
@@ -185,10 +190,43 @@ const pageUrl = (page: number) => {
         Only circular routes
       </label>
     </div>
-    <button class="button search-submit" data-search-submit aria-busy="false">
-      <span class="search-spinner" aria-hidden="true"></span>
-      <span>Update results</span>
-    </button>
+    <div class="route-filters">
+      {routeFilters.map(({ metric, label, unit, step }) => (
+        <fieldset>
+          <legend>
+            {label} ({unit})
+          </legend>
+          <div class="route-bound-fields">
+            <label>
+              Min
+              <input
+                type="number"
+                name={`min_${metric}`}
+                min="0"
+                step={step}
+                placeholder="0"
+                value={params.get(`min_${metric}`) || ""}
+              />
+            </label>
+            <label>
+              Max
+              <input
+                type="number"
+                name={`max_${metric}`}
+                min="0"
+                step={step}
+                placeholder="Any"
+                value={params.get(`max_${metric}`) || ""}
+              />
+            </label>
+          </div>
+        </fieldset>
+      ))}
+      <button class="button search-submit" data-search-submit aria-busy="false">
+        <span class="search-spinner" aria-hidden="true"></span>
+        <span>Update results</span>
+      </button>
+    </div>
     <div class="trail-name-search">
       <label for="trail-name">
         Or: name of trail <span>(optional)</span>
@@ -219,6 +257,11 @@ const pageUrl = (page: number) => {
             <a
               href={searchPath(
                 new URLSearchParams({
+                  ...Object.fromEntries(
+                    [...params].filter(([key]) =>
+                      routeFilterKeys.includes(key),
+                    ),
+                  ),
                   location: p.id,
                   radius,
                   public_transport_only:
@@ -331,12 +374,7 @@ const pageUrl = (page: number) => {
                   {(x.route_distance_m / 1000).toFixed(1)} km away
                 </p>
                 <div class="tags">
-                  {x.public_transport?.stop_count > 0 && (
-                    <span class="transport-badge">
-                      <Fragment set:html={transportIcon()} /> Public Transport
-                    </span>
-                  )}
-                  <TransportWebsites transport={x.public_transport} />
+                  <Fragment set:html={transportBadges(x.public_transport)} />
                   <RouteShape shape={x.route_shape} />
                   {x.quality_flags.map((flag: string) => (
                     <span>{flag}</span>
@@ -350,7 +388,9 @@ const pageUrl = (page: number) => {
             <p>
               {params.get("trail_query")
                 ? "No trails found matching this name or ID."
-                : "No trails found within this radius."}
+                : routeFilterKeys.some((key) => query.has(key))
+                  ? "No trails match these filters."
+                  : "No trails found within this radius."}
             </p>
           )}
           <div data-load-more hidden={!result.next_page}>

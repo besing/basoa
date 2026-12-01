@@ -10,6 +10,10 @@ class SearchSerializer(serializers.Serializer):
     lat = serializers.FloatField(min_value=-90, max_value=90, required=False)
     lon = serializers.FloatField(min_value=-180, max_value=180, required=False)
     radius_km = serializers.IntegerField(default=50, min_value=1, max_value=200)
+    min_distance_km = serializers.DecimalField(max_digits=9, decimal_places=3, min_value=0, required=False)
+    max_distance_km = serializers.DecimalField(max_digits=9, decimal_places=3, min_value=0, required=False)
+    min_ascent_m = serializers.IntegerField(min_value=0, required=False)
+    max_ascent_m = serializers.IntegerField(min_value=0, required=False)
     sort = serializers.ChoiceField(choices=['proximity', 'distance', 'ascent', 'name'], default='proximity')
     order = serializers.ChoiceField(choices=['asc', 'desc'], default='asc')
     page = serializers.IntegerField(default=1, min_value=1)
@@ -32,6 +36,11 @@ class SearchSerializer(serializers.Serializer):
         for field in ("lat", "lon"):
             if not isfinite(values[field]):
                 raise serializers.ValidationError({field: "Enter a finite coordinate."})
+        for metric in ("distance_km", "ascent_m"):
+            minimum = values.get(f"min_{metric}")
+            maximum = values.get(f"max_{metric}")
+            if minimum is not None and maximum is not None and minimum > maximum:
+                raise serializers.ValidationError({f"max_{metric}": "Maximum must be at least the minimum."})
         return values
 
 
