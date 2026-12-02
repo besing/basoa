@@ -4,6 +4,8 @@
 services:
   - type: web
     name: basoa-web
+    domains:
+      - basoa.eu
     runtime: docker
     plan: free
     region: frankfurt
@@ -25,10 +27,9 @@ services:
       - key: DJANGO_TRUST_PROXY
         value: "1"
       - key: DJANGO_ALLOWED_HOSTS
-        value: "localhost,127.0.0.1,basoa.benjaminsinger.de"
-      # Preserve the existing public HTTPS origin.
+        value: "localhost,127.0.0.1,basoa.eu"
       - key: DJANGO_CSRF_TRUSTED_ORIGINS
-        sync: false
+        value: "https://basoa.eu"
       - key: PGHOST
         sync: false
       - key: PGDATABASE
@@ -47,6 +48,6 @@ services:
         value: "1"
       # Public Web Analytics site identifier, not an account credential.
       - key: CLOUDFLARE_WEB_ANALYTICS_TOKEN
-        value: "7fd0d7eca51045c5a3e9ba08bc041566"
+        value: "f32c943604504d3092110149cb81962e"
       - key: CLOUDFLARE_WEB_ANALYTICS_HOSTNAME
-        value: basoa.benjaminsinger.de
+        value: basoa.eu
