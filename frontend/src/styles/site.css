@@ -1,11 +1,4 @@
 @font-face {
-  font-family: "Sekuya";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/sekuya.ttf") format("truetype");
-}
-@font-face {
   font-family: "DM Sans";
   font-style: normal;
   font-weight: 300 700;
@@ -111,21 +104,13 @@ main,
   border-bottom: 1px solid var(--olive);
 }
 .wordmark {
-  color: var(--brand);
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-family: "Sekuya", "DM Sans", sans-serif;
-  font-size: 1.65rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-decoration: none;
+  flex-shrink: 0;
 }
-.wordmark-tree {
-  width: 24px;
-  height: 24px;
-  color: inherit;
-  flex: none;
+.wordmark img,
+.footer-wordmark img {
+  display: block;
 }
 .site-header nav a {
   font-size: 0.9rem;
@@ -869,9 +854,14 @@ nav[aria-label="Result pages"] {
 }
 .site-footer a {
   color: var(--brand);
-  font-family: "Sekuya", "DM Sans", sans-serif;
   text-decoration: none;
   font-weight: 400;
+}
+.footer-wordmark {
+  align-self: center;
+}
+.site-footer i {
+  font-synthesis: style;
 }
 .site-footer p {
   margin: 0;
@@ -916,8 +906,9 @@ nav[aria-label="Result pages"] {
   .site-header {
     min-height: 74px;
   }
-  .wordmark {
-    font-size: 1.65rem;
+  .wordmark img {
+    width: 134px;
+    height: 20px;
   }
   main {
     padding-block: 24px 40px;

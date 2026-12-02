@@ -4,6 +4,11 @@ const {
   title = "Basoa - Discover official hiking trails in Spain",
   noindex = false,
 } = Astro.props;
+const description = "Discover official hiking trails in Spain.";
+const shareUrl = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL("/images/basoa-share.png", Astro.site);
+const shareImageAlt = "Basoa wordmark with a fir tree";
+const showShareMetadata = !noindex && (Astro.response.status ?? 200) < 400;
 Astro.response.headers.set("Cache-Control", "no-store");
 // Runtime settings keep development and preview hosts out of analytics.
 const analyticsToken = process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
@@ -21,19 +26,32 @@ const analyticsEnabled =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f3eb" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {showShareMetadata && (
+      <>
+        <meta name="description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Basoa" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={shareUrl.href} />
+        <meta property="og:image" content={shareImage.href} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={shareImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={shareImage.href} />
+        <meta name="twitter:image:alt" content={shareImageAlt} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
       href="/fonts/dm-sans-latin.woff2"
       as="font"
       type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/sekuya.ttf"
-      as="font"
-      type="font/ttf"
       crossorigin
     />
     <title>{title}</title>
@@ -44,18 +62,7 @@ const analyticsEnabled =
     </a>
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Basoa home">
-        Basoa
-        <svg
-          class="wordmark-tree"
-          aria-hidden="true"
-          viewBox="0 0 32 32"
-          width="24"
-          height="24"
-          fill="currentColor"
-        >
-          <path d="m16 2-6 9h3l-6 8h4l-5 7h20l-5-7h4l-6-8h3Z" />
-          <path d="M14.7 25h2.6v5h-2.6z" />
-        </svg>
+        <img src="/images/basoa-logo.svg" alt="" width="162" height="24" />
       </a>
       <nav aria-label="Main navigation">
         <a href="/">Discover official hiking trails in Spain.</a>
@@ -65,8 +72,12 @@ const analyticsEnabled =
       <slot />
     </main>
     <footer class="site-footer">
-      <a href="/">Basoa</a>
-      <p>Discover official hiking trails in Spain.</p>
+      <a class="footer-wordmark" href="/">
+        <img src="/images/basoa-logo.svg" alt="Basoa" width="101" height="15" />
+      </a>
+      <p>
+        "<i lang="eu">Basoa</i>" (<i>basque</i>): "The forest"
+      </p>
       <nav class="footer-legal" aria-label="Legal information">
         <a href="/legal/">Legal notice</a>
         <a href="/privacy/">Privacy</a>

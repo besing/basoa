@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import node from "@astrojs/node";
 const backend = process.env.DJANGO_INTERNAL_ORIGIN || "http://127.0.0.1:8000";
 export default defineConfig({
+  site: "https://basoa.eu",
   output: "server",
   adapter: node({ mode: "standalone" }),
   security: {
