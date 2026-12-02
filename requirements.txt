@@ -4,3 +4,4 @@ djangorestframework==3.18.3
 drf-spectacular==0.30.0
 gunicorn>=23,<24
 whitenoise>=6.9,<7
+django-otp[qrcode]==1.7.5

@@ -18,10 +18,11 @@ if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
 ROOT_URLCONF = "basoa.urls"
 WSGI_APPLICATION = "basoa.wsgi.application"
 INSTALLED_APPS = [
-    "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
+    "basoa.admin.BasoaAdminConfig", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "django.contrib.gis",
     "rest_framework", "drf_spectacular", "trails",
+    "django_otp", "django_otp.plugins.otp_totp", "django_otp.plugins.otp_static",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -30,6 +31,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -57,6 +59,8 @@ if os.environ.get("PGSSLMODE"):
 for setting in ("GDAL_LIBRARY_PATH", "GEOS_LIBRARY_PATH"):
     if setting in os.environ:
         globals()[setting] = os.environ[setting]
+OTP_TOTP_ISSUER = "Basoa"
+
 TIME_ZONE = "Europe/Madrid"
 USE_TZ = True
 STATIC_URL = "/static/"
