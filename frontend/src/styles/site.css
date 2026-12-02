@@ -144,27 +144,30 @@ p {
   max-width: 78ch;
 }
 .home-hero {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(86px, 23%, 230px);
+  grid-template-areas: "title botanical" "subtitle botanical";
   align-items: center;
-  gap: 12px;
+  column-gap: 12px;
   padding-block: 8px 28px;
 }
 .home-botanical {
-  width: clamp(86px, 23%, 230px);
+  grid-area: botanical;
+  width: 100%;
   height: auto;
-  flex-shrink: 0;
   mix-blend-mode: multiply;
 }
 .home-hero h1 {
+  grid-area: title;
   font-weight: 300;
   font-size: clamp(2.8rem, 6.5vw, 4rem);
   line-height: 1.06;
 }
 .home-hero p {
+  grid-area: subtitle;
   font-size: 1.125rem;
   color: var(--olive);
-  margin-block: 12px 0;
+  margin: 0;
 }
 .route-code {
   display: inline-block;
@@ -839,9 +842,6 @@ nav[aria-label="Result pages"] {
   .weather-week {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .weather-week .weather-today {
-    grid-column: 1 / -1;
-  }
 }
 .site-footer {
   border-top: 1px solid var(--olive);
@@ -914,7 +914,11 @@ nav[aria-label="Result pages"] {
     padding-block: 24px 40px;
   }
   .home-hero {
+    grid-template-areas: "title botanical" "subtitle subtitle";
     padding-block: 8px 24px;
+  }
+  .home-hero p {
+    max-width: none;
   }
   .nearby-search {
     grid-template-columns: 1fr;
