@@ -100,7 +100,7 @@ export function createTransportOverlay(
   control.className = "transport-overlay-control";
   const toggle = document.createElement("button");
   toggle.type = "button";
-  toggle.innerHTML = stopFallbackIcon();
+  toggle.innerHTML = modeIcon("train");
   toggle.setAttribute("aria-label", "Public transport");
   toggle.title = "Public transport";
   toggle.setAttribute("aria-pressed", String(enabled));

@@ -27,7 +27,10 @@ const dateFormat = new Intl.DateTimeFormat("en", {
   month: "short",
   timeZone: "UTC",
 });
-const numberFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+const numberFormat = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 0,
+  signDisplay: "negative",
+});
 
 function measurement(value: number | null | undefined, unit: string) {
   return value == null ? "—" : numberFormat.format(value) + unit;
@@ -35,7 +38,7 @@ function measurement(value: number | null | undefined, unit: string) {
 
 function precipitationAmount(amount: number | null, unit: string): string {
   if (amount == null || amount <= 0) return "–";
-  return `${amount < 0.1 ? "<0.1" : numberFormat.format(amount)} ${unit}`;
+  return `${amount < 1 ? "<1" : numberFormat.format(amount)} ${unit}`;
 }
 
 function condition(code?: number | null): [string, string] {
@@ -185,7 +188,14 @@ for (const section of document.querySelectorAll<HTMLElement>(
       status.textContent =
         (forecast.stale ? "Showing the last available forecast. " : "") +
         "Retrieved " +
-        new Date(forecast.fetched_at).toLocaleString();
+        new Date(forecast.fetched_at).toLocaleString(undefined, {
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        });
       const picker = element("div");
       picker.className = "weather-picker";
       picker.setAttribute("role", "group");

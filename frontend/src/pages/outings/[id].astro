@@ -1,7 +1,6 @@
 ---
 import { transportModeLinks } from "../../scripts/public-transport";
-import { routeColor } from "../../scripts/route-symbols";
-import RouteShape from "../../components/RouteShape.astro";
+import { routeColor, routeShapeBadge } from "../../scripts/route-symbols";
 import MapCanvas from "../../components/MapCanvas.astro";
 import Base from "../../layouts/Base.astro";
 import { api } from "../../server/django-api";
@@ -82,13 +81,7 @@ const measurement = (value: any, suffix = " m") =>
         </div>
         <div>
           <dt>Route type</dt>
-          <dd>
-            {["linear", "circular"].includes(outing.route_shape) ? (
-              <RouteShape shape={outing.route_shape} />
-            ) : (
-              "Unknown"
-            )}
-          </dd>
+          <dd set:html={routeShapeBadge(outing.route_shape) || "Unknown"} />
         </div>
         <div>
           <dt>Ascent / descent</dt>
@@ -170,6 +163,18 @@ const measurement = (value: any, suffix = " m") =>
         <output data-elevation-readout aria-live="off"></output>
         <noscript>Enable JavaScript to view the elevation profile.</noscript>
       </section>
+      <section class="getting-there">
+        <h2>Getting there</h2>
+        <p>
+          <a href={outing.maps_url}>Google Maps</a>
+          {" / "}
+          <a href={outing.osm_url}>OSM</a>{" "}
+          <span class="trailhead-coordinates">
+            ({outing.trailhead.latitude.toFixed(5)},{" "}
+            {outing.trailhead.longitude.toFixed(5)})
+          </span>
+        </p>
+      </section>
       <section data-weather={"/api/v1/outings/" + outing.id + "/weather/"}>
         <h2>Daily weather forecast</h2>
         <p data-weather-status role="status">
@@ -180,18 +185,6 @@ const measurement = (value: any, suffix = " m") =>
           Retry weather
         </button>
         <noscript>Enable JavaScript to load forecasts.</noscript>
-      </section>
-      <section class="getting-there">
-        <h2>Getting there</h2>
-        <p>
-          Trailhead {outing.trailhead.latitude.toFixed(5)},{" "}
-          {outing.trailhead.longitude.toFixed(5)}
-        </p>
-        <p>
-          <a href={outing.maps_url}>Google Maps</a>
-          {" / "}
-          <a href={outing.osm_url}>OSM</a>
-        </p>
       </section>
       <section class="trail-sources">
         <h2>Trail sources</h2>
