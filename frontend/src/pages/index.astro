@@ -85,14 +85,21 @@ try {
   if (params.get("q")) {
     const response = await api(
       "/api/v1/locations/?q=" + encodeURIComponent(params.get("q")!),
+      Astro.request,
     );
-    if (!response.ok)
+    if (!response.ok) {
+      Astro.response.status = response.status;
+      const retryAfter = response.headers.get("retry-after");
+      if (retryAfter) Astro.response.headers.set("retry-after", retryAfter);
       throw Error("Location search is temporarily unavailable.");
+    }
     candidates = (await response.json()).results;
   }
-  const response = await api("/api/v1/outings/?" + query);
+  const response = await api("/api/v1/outings/?" + query, Astro.request);
   if (!response.ok) {
     Astro.response.status = response.status;
+    const retryAfter = response.headers.get("retry-after");
+    if (retryAfter) Astro.response.headers.set("retry-after", retryAfter);
     error = "Could not load trails. Check your search and try again.";
   } else result = await response.json();
 } catch (failure) {

@@ -6,9 +6,10 @@ from urllib.request import urlopen
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
 
-from .models import ForecastSnapshot
+from .models import ForecastSnapshot, GeocodeBudget
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 FIELDS = {
@@ -22,8 +23,9 @@ FIELDS = {
     "weather_code": "weather_code",
 }
 FORECAST_DAYS = 14
-FRESH_FOR = timedelta(hours=3)
-RETRY_AFTER = timedelta(minutes=10)
+FRESH_FOR = timedelta(hours=24)
+DAILY_LOCATION_LIMIT = 2000
+MINUTE_LOCATION_LIMIT = 60
 
 
 def forecast_locations(outing):
@@ -92,6 +94,27 @@ def fetch_forecast(locations):
     return forecasts
 
 
+def claim_refresh(snapshot, locations, now):
+    cost = len(locations)
+    with transaction.atomic():
+        budget, _ = GeocodeBudget.objects.select_for_update().get_or_create(key="open-meteo")
+        counters = budget.counters
+        day = now.date().isoformat()
+        minute = int(now.timestamp()) // 60
+        daily = counters.get("daily", 0) if counters.get("day") == day else 0
+        burst = counters.get("burst", 0) if counters.get("minute") == minute else 0
+        if daily + cost > DAILY_LOCATION_LIMIT or burst + cost > MINUTE_LOCATION_LIMIT:
+            return False
+        claimed = ForecastSnapshot.objects.filter(
+            pk=snapshot.pk, attempted_at=snapshot.attempted_at, locations=locations,
+        ).update(attempted_at=now)
+        if not claimed:
+            return False
+        budget.counters = dict(day=day, daily=daily + cost, minute=minute, burst=burst + cost)
+        budget.save(update_fields=["counters"])
+    return True
+
+
 def weather_for(outing):
     if not settings.OPEN_METEO_ENABLED:
         return None
@@ -103,7 +126,7 @@ def weather_for(outing):
         outing=outing,
         defaults={
             "longitude": longitude, "latitude": latitude,
-            "attempted_at": now - RETRY_AFTER,
+            "attempted_at": now - FRESH_FOR,
         },
     )
     if snapshot.locations != locations:
@@ -113,9 +136,8 @@ def weather_for(outing):
         snapshot.days = []
         snapshot.forecasts = []
         snapshot.fetched_at = None
-        snapshot.attempted_at = now - RETRY_AFTER
         snapshot.save(update_fields=[
-            "locations", "longitude", "latitude", "days", "forecasts", "fetched_at", "attempted_at",
+            "locations", "longitude", "latitude", "days", "forecasts", "fetched_at",
         ])
     stale = snapshot.fetched_at is None or now - snapshot.fetched_at >= FRESH_FOR
     legacy_forecast = any(
@@ -124,11 +146,8 @@ def weather_for(outing):
         )
         for forecast in snapshot.forecasts
     )
-    if (stale or legacy_forecast) and now - snapshot.attempted_at >= RETRY_AFTER:
-        claimed = ForecastSnapshot.objects.filter(
-            pk=snapshot.pk, attempted_at=snapshot.attempted_at, locations=locations,
-        ).update(attempted_at=now)
-        if claimed:
+    if (stale or legacy_forecast) and now - snapshot.attempted_at >= FRESH_FOR:
+        if claim_refresh(snapshot, locations, now):
             try:
                 forecasts = fetch_forecast(locations)
             except (OSError, ValueError, KeyError, TypeError, IndexError, ZoneInfoNotFoundError):

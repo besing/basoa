@@ -24,8 +24,11 @@ INSTALLED_APPS = [
     "rest_framework", "drf_spectacular", "trails",
     "django_otp", "django_otp.plugins.otp_totp", "django_otp.plugins.otp_static",
 ]
+TRUST_INGRESS_CLIENT_IP = bool(os.environ.get("RENDER_EXTERNAL_HOSTNAME"))
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "trails.api.rate_limit.PublicApiRateLimit",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",

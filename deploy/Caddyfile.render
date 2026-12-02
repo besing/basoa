@@ -32,6 +32,7 @@
 		reverse_proxy 127.0.0.1:8000 {
 			header_up X-Forwarded-Proto {$PUBLIC_SCHEME:https}
 			header_up X-Forwarded-Host {host}
+			header_up X-Basoa-Client-IP {http.request.header.CF-Connecting-IP}
 		}
 	}
 	handle /static/* {
@@ -43,6 +44,7 @@
 		reverse_proxy 127.0.0.1:4321 {
 			header_up X-Forwarded-Proto {$PUBLIC_SCHEME:https}
 			header_up X-Forwarded-Host {host}
+			header_up X-Basoa-Client-IP {http.request.header.CF-Connecting-IP}
 		}
 	}
 }
