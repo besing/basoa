@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .env
 .env.*
+!/.env.example
 .DS_Store
 staticfiles/
 
@@ -14,7 +15,7 @@ frontend/playwright-report/
 frontend/test-results/
 
 # Local planning documents and development helper (intentionally unpublished).
-/README.md
+/README.local.md
 /implementation-plans
 /dev.sh
 
