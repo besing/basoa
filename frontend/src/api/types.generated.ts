@@ -219,6 +219,7 @@ export interface components {
       geometry?: {
         [key: string]: unknown;
       };
+      photos: components["schemas"]["OutingPhoto"][];
       circular: boolean;
       elevation: {
         [key: string]: unknown;
@@ -337,6 +338,19 @@ export interface components {
       geometry?: {
         [key: string]: unknown;
       };
+    };
+    OutingPhoto: {
+      /** Format: uri */
+      url: string;
+      /** Format: uri */
+      source_url: string;
+      caption: string;
+      author: string;
+      license: string;
+      license_url: string;
+      capture_date: string;
+      width: number;
+      height: number;
     };
     ReverseLocation: {
       /** Format: double */

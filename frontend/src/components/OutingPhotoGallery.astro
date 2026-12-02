@@ -1,0 +1,351 @@
+---
+import type { components } from "../api/types.generated";
+
+interface Props {
+  photos: components["schemas"]["OutingPhoto"][];
+}
+
+const { photos } = Astro.props;
+const multiple = photos.length > 1;
+---
+
+<outing-photo-gallery>
+  <section class="trail-photos" aria-labelledby="trail-photos-heading">
+    <h2 id="trail-photos-heading">
+      Trail photos <span>{photos.length}</span>
+    </h2>
+    <div class="thumbnails">
+      {photos.map((photo) => (
+        <a data-photo href={photo.source_url}>
+          <img
+            src={photo.url}
+            alt={photo.caption}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      ))}
+    </div>
+  </section>
+  <dialog aria-labelledby="trail-photo-viewer-heading">
+    <div class="viewer">
+      <header>
+        <h2 id="trail-photo-viewer-heading">Trail photos</h2>
+        <span data-position role="status"></span>
+        <button
+          type="button"
+          class="icon"
+          data-close
+          aria-label="Close gallery"
+          autofocus
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </header>
+      <div class="stage">
+        <img data-current alt="" />
+        {multiple && (
+          <>
+            <button
+              type="button"
+              class="icon previous"
+              data-previous
+              aria-label="Previous photo"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M15 5l-7 7 7 7"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="icon next"
+              data-next
+              aria-label="Next photo"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M9 5l7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </>
+        )}
+      </div>
+      {photos.map((photo) => (
+        <div class="photo-credit" data-credit hidden>
+          <p>{photo.caption}</p>
+          <small>
+            {photo.capture_date && `Taken ${photo.capture_date} · `}
+            {photo.author} ·{" "}
+            {photo.license_url ? (
+              <a href={photo.license_url}>{photo.license}</a>
+            ) : (
+              photo.license
+            )}
+            {" · "}
+            <a href={photo.source_url}>Source</a>
+            {" · Resized and recompressed"}
+          </small>
+        </div>
+      ))}
+    </div>
+  </dialog>
+</outing-photo-gallery>
+
+<script>
+  class OutingPhotoGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector("dialog")!;
+      const photoLinks = [
+        ...this.querySelectorAll<HTMLAnchorElement>("[data-photo]"),
+      ];
+      const credits = [
+        ...dialog.querySelectorAll<HTMLElement>("[data-credit]"),
+      ];
+      const photo = dialog.querySelector<HTMLImageElement>("[data-current]")!;
+      const position = dialog.querySelector("[data-position]")!;
+      const close = dialog.querySelector<HTMLButtonElement>("[data-close]")!;
+      let current = 0;
+      let opener: HTMLAnchorElement | undefined;
+
+      function show(index: number) {
+        current = (index + photoLinks.length) % photoLinks.length;
+        const thumbnail = photoLinks[current].querySelector("img")!;
+        photo.alt = thumbnail.alt;
+        photo.width = Number(thumbnail.getAttribute("width"));
+        photo.height = Number(thumbnail.getAttribute("height"));
+        photo.src = thumbnail.src;
+        position.textContent = `${current + 1} / ${photoLinks.length}`;
+        credits.forEach((credit, i) => (credit.hidden = i !== current));
+      }
+
+      photoLinks.forEach((link, index) => {
+        link.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          opener = link;
+          dialog.showModal();
+          show(index);
+        });
+      });
+      close.addEventListener("click", () => dialog.close());
+      dialog
+        .querySelector("[data-previous]")
+        ?.addEventListener("click", () => show(current - 1));
+      dialog
+        .querySelector("[data-next]")
+        ?.addEventListener("click", () => show(current + 1));
+      dialog.addEventListener("keydown", (event) => {
+        if (
+          photoLinks.length < 2 ||
+          !["ArrowLeft", "ArrowRight"].includes(event.key)
+        )
+          return;
+        event.preventDefault();
+        show(current + (event.key === "ArrowLeft" ? -1 : 1));
+      });
+      dialog.addEventListener("close", () => opener?.focus());
+      let backdropPressed = false;
+      dialog.addEventListener("pointerdown", (event) => {
+        backdropPressed = event.target === dialog;
+      });
+      dialog.addEventListener("click", (event) => {
+        if (backdropPressed && event.target === dialog) dialog.close();
+        backdropPressed = false;
+      });
+    }
+  }
+
+  customElements.define("outing-photo-gallery", OutingPhotoGallery);
+</script>
+
+<style>
+  outing-photo-gallery {
+    display: block;
+    margin-bottom: 16px;
+  }
+  .trail-photos h2,
+  .viewer h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+  .trail-photos h2 span {
+    margin-left: 5px;
+    color: var(--olive);
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+  .thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 7px;
+  }
+  .thumbnails a {
+    display: block;
+    flex: none;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--wash);
+  }
+  .thumbnails img {
+    display: block;
+    width: 96px;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  dialog {
+    /* Allow a 1500 × 1000 photo at native size when the viewport fits it. */
+    width: min(1538px, calc(100% - 24px), max(320px, calc(150dvh - 172px)));
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: #202920;
+    color: var(--paper);
+    box-shadow: 0 12px 60px #171e1860;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: #1b211bd0;
+  }
+  :global(html:has(outing-photo-gallery dialog[open])) {
+    overflow: hidden;
+  }
+  .viewer {
+    position: relative;
+    padding: 15px 19px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding-right: 36px;
+    margin-bottom: 10px;
+  }
+  header h2 {
+    color: inherit;
+    margin-right: auto;
+  }
+  [data-close] {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+  }
+  [data-position] {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    border-radius: 4px;
+    background: #151c16;
+  }
+  .stage img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: scale-down;
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .stage .icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .icon::before {
+    content: "";
+    box-sizing: border-box;
+    grid-area: 1 / 1;
+    width: 34px;
+    height: 34px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: #202920;
+  }
+  .icon svg {
+    grid-area: 1 / 1;
+    position: relative;
+    width: 22px;
+    height: 22px;
+  }
+  .previous {
+    left: 10px;
+  }
+  .next {
+    right: 10px;
+  }
+  .photo-credit {
+    margin-top: 8px;
+  }
+  .photo-credit p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+  .photo-credit small {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+  .photo-credit a {
+    color: inherit;
+  }
+  dialog :focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .trail-photos img {
+      width: 65px;
+    }
+    .viewer {
+      padding: 11px;
+    }
+  }
+</style>

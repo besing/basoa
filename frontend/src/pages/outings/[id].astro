@@ -1,6 +1,7 @@
 ---
 import { transportModeLinks } from "../../scripts/public-transport";
 import { routeColor, routeShapeBadge } from "../../scripts/route-symbols";
+import OutingPhotoGallery from "../../components/OutingPhotoGallery.astro";
 import MapCanvas from "../../components/MapCanvas.astro";
 import Base from "../../layouts/Base.astro";
 import { api } from "../../server/django-api";
@@ -134,6 +135,9 @@ const measurement = (value: any, suffix = " m") =>
           {n.summary} <a href={n.source_url}>Official notice</a>
         </p>
       ))}
+      {outing.photos?.length > 0 && (
+        <OutingPhotoGallery photos={outing.photos} />
+      )}
       <section
         data-map
         data-endpoint={"/api/v1/outings/" + outing.id + "/track/"}
