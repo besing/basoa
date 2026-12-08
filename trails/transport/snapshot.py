@@ -18,7 +18,7 @@ def geometry_hash(geometry):
     return hashlib.md5(bytes(geometry.ewkb), usedforsecurity=False).hexdigest()
 
 
-def spatial_matches(stops):
+def spatial_matches(stops, outing_ids=None):
     if not stops: return []
     with transaction.atomic(), connection.cursor() as cursor:
         cursor.execute('CREATE TEMP TABLE pt_import_stops (stop_id text PRIMARY KEY, point geography(Point,4326)) ON COMMIT DROP')
@@ -27,13 +27,17 @@ def spatial_matches(stops):
                 copy.write_row((stop['stop_id'], f"SRID=4326;POINT({stop['longitude']} {stop['latitude']})"))
         cursor.execute('CREATE INDEX ON pt_import_stops USING gist(point)')
         cursor.execute('ANALYZE pt_import_stops')
-        cursor.execute('''SELECT o.id, s.stop_id, ST_Distance(o.geometry::geography,s.point),
+        query = '''SELECT o.id, s.stop_id, ST_Distance(o.geometry::geography,s.point),
             ST_Distance(o.walking_start,s.point),
             ST_X(ST_ClosestPoint(o.geometry,s.point::geometry)),
             ST_Y(ST_ClosestPoint(o.geometry,s.point::geometry)),
             md5(ST_AsEWKB(o.geometry))
             FROM trails_outing o JOIN pt_import_stops s
-            ON ST_DWithin(o.geometry::geography,s.point,1000)''')
+            ON ST_DWithin(o.geometry::geography,s.point,1000)'''
+        if outing_ids is None:
+            cursor.execute(query)
+        else:
+            cursor.execute(query + ' WHERE o.id = ANY(%s)', [outing_ids])
         rows = cursor.fetchall()
         cursor.execute("DROP TABLE pt_import_stops")
         return rows
@@ -102,15 +106,20 @@ def finalize(stops, reference, *, verified, geometry, feeds, checked_at, partial
                 coverage_partial=partial, evidence_until=(reference + timedelta(days=28)).isoformat())
 
 
-def publish(records, dry_run=False, metadata=None):
+def publish(records, dry_run=False, metadata=None, *, missing_only=False):
     """Validate all trail identities/geometry before any updates, then activate atomically."""
     with transaction.atomic():
-        current = {o.trail.source_id: o for o in Outing.objects.select_related('trail').only('pk', 'geometry', 'trail__source_id').select_for_update(of=('self',))}
+        candidates = Outing.objects.select_related('trail').filter(trail__source_id__in=records).order_by('pk')
+        current = {o.trail.source_id: o for o in candidates.only(
+            'pk', 'geometry', 'public_transport', 'trail__source_id'
+        ).select_for_update(of=('self',))}
         updates = []
         for source_id, payload in records.items():
             outing = current.get(source_id)
             if not outing or geometry_hash(outing.geometry) != payload.get('geometry_hash'):
                 raise ValueError(f'Trail geometry or identity changed: {source_id}; rebuild the snapshot.')
+            if missing_only and outing.public_transport:
+                continue
             outing.public_transport = payload
             updates.append(outing)
         if not dry_run:

@@ -40,9 +40,9 @@ from io import StringIO
 from unittest.mock import patch
 from django.contrib.gis.geos import LineString, MultiLineString, Point
 from django.test import TestCase
-from trails.models import Trail, Outing
+from trails.models import Trail, Outing, TransportCatalogue
 from trails.transport.gtfs import GTFS, qualifies, date_ranges
-from trails.transport.snapshot import finalize, geometry_hash, publish, summary
+from trails.transport.snapshot import finalize, geometry_hash, publish, read_snapshot, summary
 from trails.transport.nap import NAPClient
 
 
@@ -185,6 +185,42 @@ class TransportIntegrationTests(TestCase):
             with self.assertRaises(CommandError):
                 call_command('import_public_transport', str(path), str(bad), reference_date=date(2026, 11, 29), stdout=StringIO())
         self.outing.refresh_from_db(); self.assertEqual(self.outing.public_transport, {'sentinel': True})
+
+    def test_missing_only_snapshot_leaves_previously_checked_outings_and_metadata_intact(self):
+        trail = Trail.objects.create(
+            source_id='previously-checked', name='Previously checked', category='PR',
+            geometry=self.geometry, source_url='https://example.com/',
+        )
+        previous = {'stop_count': 0, 'geometry_hash': geometry_hash(self.geometry)}
+        checked = Outing.objects.create(
+            trail=trail, name=trail.name, geometry=self.geometry,
+            walking_start=self.outing.walking_start, walking_length_m=3300,
+            public_transport=previous,
+        )
+        metadata = {'created_at': '2026-11-28T00:00:00+00:00'}
+        TransportCatalogue.objects.create(pk='active', metadata=metadata)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'feed.zip'
+            snapshot = Path(directory) / 'increment.json'
+            write_feed(path)
+            call_command(
+                'import_public_transport', str(path), missing_only=True,
+                reference_date=date(2026, 11, 29), output=snapshot,
+                cache_directory=Path(directory) / 'cache', stdout=StringIO(),
+            )
+            self.assertEqual(list(read_snapshot(snapshot)['outings']), [self.outing.trail.source_id])
+            call_command('load_public_transport', str(snapshot), stdout=StringIO())
+            self.outing.refresh_from_db()
+            self.assertEqual(self.outing.public_transport['stop_count'], 1)
+            # A second load must preserve a transport result published after the export.
+            self.outing.public_transport = previous
+            self.outing.save(update_fields=['public_transport'])
+            call_command('load_public_transport', str(snapshot), stdout=StringIO())
+        self.outing.refresh_from_db()
+        checked.refresh_from_db()
+        self.assertEqual(self.outing.public_transport, previous)
+        self.assertEqual(checked.public_transport, previous)
+        self.assertEqual(TransportCatalogue.objects.get(pk='active').metadata, metadata)
 
     def test_overlay_includes_all_matching_outings_and_groups_colocated_records(self):
         with tempfile.TemporaryDirectory() as directory:

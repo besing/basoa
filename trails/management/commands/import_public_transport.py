@@ -21,6 +21,7 @@ class Command(BaseCommand):
         parser.add_argument('--manifest', type=Path)
         parser.add_argument('--output', type=Path, help='Export without modifying outing records')
         parser.add_argument('--dry-run', action='store_true')
+        parser.add_argument('--missing-only', action='store_true', help='Build and publish results only for outings without a prior transport check')
         parser.add_argument('--allow-partial', action='store_true', help='Publish valid feeds while explicitly reporting invalid feeds; retain last-good matched evidence where available')
         parser.add_argument('--cache-directory', type=Path, default=Path('.local/transport/build-cache'))
         parser.add_argument('--unverified', action='store_true', help='Explicit stop-only fallback; no timetable verification')
@@ -54,8 +55,15 @@ class Command(BaseCommand):
             if not feeds: raise ValueError('Supply GTFS archives or a manifest.')
             records = defaultdict(list)
             metadata, failures = [], []
-            catalogue = list(Outing.objects.select_related('trail').only('pk', 'geometry', 'public_transport', 'trail__source_id'))
+            candidates = Outing.objects.select_related('trail').only('pk', 'geometry', 'public_transport', 'trail__source_id')
+            if options['missing_only']:
+                candidates = candidates.filter(public_transport={})
+            catalogue = list(candidates)
             hashes = {o.pk: geometry_hash(o.geometry) for o in catalogue}
+            outing_ids = list(hashes) if options['missing_only'] else None
+            if options['missing_only'] and not catalogue:
+                self.stdout.write('All outings already have a transport check.')
+                return
             signature = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
             cache_dir = options['cache_directory']; cache_dir.mkdir(parents=True, exist_ok=True)
             for path, feed in feeds:
@@ -71,7 +79,7 @@ class Command(BaseCommand):
                     else:
                         reader = GTFS(path)
                         stops = reader.stops()
-                        matches = spatial_matches(stops)
+                        matches = spatial_matches(stops, outing_ids) if outing_ids is not None else spatial_matches(stops)
                         evidence = {} if options['unverified'] or not matches else reader.services({x[1] for x in matches}, reference)
                         matched = defaultdict(list)
                         for pk, stop_id, distance, trailhead, lon, lat, track_hash in matches:
@@ -128,6 +136,8 @@ class Command(BaseCommand):
                     feeds=metadata, checked_at=checked, partial=partial)
             result = dict(version=VERSION, created_at=checked, feeds=metadata, outings=outings,
                           failures=failures, coverage_partial=partial, service_verification='unverified' if options['unverified'] else 'scheduled')
+            if options['missing_only']:
+                result['missing_only'] = True
             size = len(json.dumps(result).encode())
             self.stdout.write(f'{len(outings)} outings; {len(records)} with transport evidence; snapshot {size / 1024 / 1024:.2f} MB')
             if options['dry_run']: return
@@ -138,7 +148,8 @@ class Command(BaseCommand):
                 temporary.replace(options['output'])
                 self.stdout.write(f"Exported {options['output']}; database unchanged")
             else:
-                publish(outings, metadata={k: v for k, v in result.items() if k != "outings"})
-                self.stdout.write(self.style.SUCCESS('Transport snapshot published atomically.'))
+                metadata = None if options['missing_only'] else {k: v for k, v in result.items() if k != "outings"}
+                count = publish(outings, metadata=metadata, missing_only=options['missing_only'])
+                self.stdout.write(self.style.SUCCESS(f'Transport snapshot published atomically for {count} outings.'))
         except (OSError, ValueError, KeyError, zipfile.BadZipFile, UnicodeError) as error:
             raise CommandError(str(error)) from error

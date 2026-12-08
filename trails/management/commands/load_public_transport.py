@@ -13,8 +13,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         try:
             snapshot = read_snapshot(options['snapshot'])
+            missing_only = snapshot.get('missing_only', False)
+            metadata = None if missing_only else {k: v for k, v in snapshot.items() if k != 'outings'}
             count = publish(snapshot['outings'], dry_run=options['dry_run'],
-                            metadata={k: v for k, v in snapshot.items() if k != 'outings'})
+                            metadata=metadata, missing_only=missing_only)
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise CommandError(str(error)) from error
         self.stdout.write(f"{count} outings {'validated' if options['dry_run'] else 'published'}")
