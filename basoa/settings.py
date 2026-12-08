@@ -21,7 +21,7 @@ INSTALLED_APPS = [
     "basoa.admin.BasoaAdminConfig", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "django.contrib.gis",
-    "rest_framework", "drf_spectacular", "trails",
+    "rest_framework", "drf_spectacular", "trails", "basoa.catalogue",
     "django_otp", "django_otp.plugins.otp_totp", "django_otp.plugins.otp_static",
 ]
 TRUST_INGRESS_CLIENT_IP = bool(os.environ.get("RENDER_EXTERNAL_HOSTNAME"))
