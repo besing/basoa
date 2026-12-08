@@ -265,7 +265,10 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         details.className = "button";
         details.href = `/outings/${x.id}/`;
         details.textContent = "Details";
-        content.append(title, meta, distance, vertical, details);
+        const metrics = document.createElement("div");
+        metrics.className = "route-popup-metrics";
+        metrics.append(distance, vertical);
+        content.append(title, meta, metrics, details);
         for (const notice of x.notices || []) {
           const text = document.createElement("p");
           text.className = "notice";
@@ -275,13 +278,12 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         activePopup = new ml.Popup({
           className: "transport-popup-shell route-popup-shell",
           offset: 12,
-          maxWidth: `${Math.min(300, canvas.clientWidth - 24)}px`,
           focusAfterOpen: false,
         })
           .setLngLat([x.trailhead.longitude, x.trailhead.latitude])
           .setDOMContent(content)
           .addTo(map);
-        fitPopupInsideMap(activePopup, map);
+        fitPopupInsideMap(activePopup, map, 460, x.geometry.coordinates);
         content.tabIndex = -1;
         content.focus({ preventScroll: true });
         content.addEventListener("keydown", (event) => {

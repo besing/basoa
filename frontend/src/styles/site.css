@@ -490,7 +490,8 @@ p {
   width: 100%;
   justify-content: center;
   font-size: 0.85rem;
-  padding: 0.5rem 0.8rem;
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
 }
 .maptoolkit-logo img {
   display: block;
@@ -1198,6 +1199,9 @@ nav[aria-label="Result pages"] {
   outline: 3px solid #e2b526;
   outline-offset: 3px;
 }
+.route-popup-shell .maplibregl-popup-tip {
+  display: none;
+}
 .transport-popup-shell .maplibregl-popup-content {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1509,10 +1513,19 @@ nav[aria-label="Result pages"] {
   border-radius: 3px;
   padding: 3px 6px;
 }
-.route-popup .route-popup-distance {
+.route-popup-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
   border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-top: 14px;
+  padding-top: 10px;
+  margin-top: 12px;
+}
+.route-popup-metrics p {
+  margin: 0;
+}
+.route-popup .route-popup-distance {
   font-size: 1.15rem;
   font-weight: 500;
 }
