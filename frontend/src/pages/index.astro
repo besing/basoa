@@ -1,5 +1,12 @@
 ---
-import { DEFAULT_RADIUS_KM, searchPath } from "../scripts/search-url";
+import {
+  DEFAULT_RADIUS_KM,
+  MADRID,
+  SPAIN,
+  WHOLE_COUNTRY,
+  isCountrySearch,
+  searchPath,
+} from "../scripts/search-url";
 import { transportBadges } from "../scripts/transport-overlay";
 import {
   applyRouteSliders,
@@ -10,6 +17,7 @@ import {
 } from "../scripts/route-filters";
 import {
   locationIcon,
+  networkLabels,
   routeColor,
   routeShapeBadge,
 } from "../scripts/route-symbols";
@@ -22,21 +30,23 @@ const params = new URLSearchParams(Astro.url.searchParams);
 applyRouteSliders(Astro.url.searchParams, params);
 let result: any;
 let error = "";
-let place: any = {
-  id: "bilbao",
-  label: "Bilbao · Bizkaia",
-  latitude: 43.263,
-  longitude: -2.935,
-};
-const radius = params.get("radius") || String(DEFAULT_RADIUS_KM);
+const nationwide = isCountrySearch(params);
+let place: any = nationwide ? SPAIN : MADRID;
+const radius = nationwide
+  ? String(WHOLE_COUNTRY)
+  : params.get("radius") || String(DEFAULT_RADIUS_KM);
 const circular = params.get("circular_only") === "true";
 let candidates: any[] = [];
 const query = new URLSearchParams({
-  radius_km: radius,
+  radius_km: nationwide ? String(DEFAULT_RADIUS_KM) : radius,
+  nationwide: String(nationwide),
   page: params.get("page") || "1",
   public_transport_only: params.get("public_transport_only") || "false",
   circular_only: String(circular),
-  sort: params.get("sort") || "proximity",
+  sort:
+    nationwide && params.get("sort") === "proximity"
+      ? "name"
+      : params.get("sort") || (nationwide ? "name" : "proximity"),
   order: params.get("order") || "asc",
 });
 copyRouteFilters(params, query);
@@ -44,7 +54,12 @@ if (params.get("trail_query"))
   query.set("trail_query", params.get("trail_query")!);
 try {
   const source = params.get("origin");
-  if (source === "gps" || source === "custom" || source === "map") {
+  if (nationwide) {
+    // The full catalogue has no distance origin.
+  } else if (source === "madrid" || (!source && !params.get("location"))) {
+    query.set("lat", String(MADRID.latitude));
+    query.set("lon", String(MADRID.longitude));
+  } else if (source === "gps" || source === "custom" || source === "map") {
     place = {
       label:
         source === "map"
@@ -169,34 +184,35 @@ const pageUrl = (page: number) => {
         OpenStreetMap contributors
       </small>
       <input type="hidden" name="location" value={place.id || ""} />
-      {!place.id && (
+      {!place.id && !nationwide && (
         <>
           <input
             type="hidden"
             name="origin"
-            value={params.get("origin") || "gps"}
+            value={place.source || params.get("origin") || ""}
           />
           <input type="hidden" name="latitude" value={place.latitude} />
           <input type="hidden" name="longitude" value={place.longitude} />
         </>
       )}
     </div>
-    <div class="radius-field">
-      <label for="radius">
-        Radius:{" "}
+    <div class="radius-field" data-whole-country={nationwide ? "" : undefined}>
+      <label for="radius">Radius</label>
+      <div class="radius-input-row">
         <output id="radius-value" for="radius">
-          {radius} km
+          {nationwide ? "Whole Country" : `${radius} km`}
         </output>
-      </label>
-      <input
-        id="radius"
-        name="radius"
-        type="range"
-        min="5"
-        max="200"
-        step="1"
-        value={radius}
-      />
+        <input
+          id="radius"
+          name="radius"
+          type="range"
+          min="0"
+          max={WHOLE_COUNTRY}
+          step="1"
+          value={radius}
+          aria-valuetext={nationwide ? "Whole Country" : `${radius} km`}
+        />
+      </div>
     </div>
     <div class="search-filters">
       <label class="filter-option">
@@ -220,31 +236,70 @@ const pageUrl = (page: number) => {
     </div>
     <div class="route-filters">
       {routeFilters.map(({ metric, label, unit, step, ceiling }) => {
-        const name = `limit_${metric}`;
-        const applied = params.get(`max_${metric}`);
         const max = ceiling + step;
-        const value =
-          applied === null || Number(applied) > ceiling
+        const minimum = Math.min(
+          ceiling,
+          Math.max(
+            0,
+            Math.round((Number(params.get(`min_${metric}`)) || 0) / step) *
+              step,
+          ),
+        );
+        const applied = params.get(`max_${metric}`);
+        const maximum =
+          applied === null ||
+          !Number.isFinite(Number(applied)) ||
+          Number(applied) > ceiling
             ? max
-            : Math.round(Number(applied) / step) * step;
-        const display = routeSliderLabel(value, ceiling, unit);
+            : Math.max(minimum, Math.round(Number(applied) / step) * step);
+        const bounds = [
+          {
+            name: `lower_${metric}`,
+            label: `Minimum ${label.toLowerCase()}`,
+            value: minimum,
+          },
+          {
+            name: `limit_${metric}`,
+            label: `Maximum ${label.toLowerCase()}`,
+            value: maximum,
+          },
+        ];
         return (
-          <div class="route-limit">
-            <label for={name}>
-              {label}: <output for={name}>{display}</output>
-            </label>
-            <input
-              id={name}
-              name={name}
-              type="range"
-              min="0"
-              max={max}
-              step={step}
-              value={value}
-              aria-label={label}
-              aria-valuetext={display}
-            />
-          </div>
+          <fieldset class="route-limit" data-route-range={metric}>
+            <legend>{label}</legend>
+            <div class="route-range-values">
+              {bounds.map(({ name, value }) => (
+                <output for={name}>
+                  {routeSliderLabel(value, ceiling, unit)}
+                </output>
+              ))}
+            </div>
+            <div
+              class="route-range-track"
+              style={{
+                "--range-start": `${(100 * minimum) / max}%`,
+                "--range-end": `${(100 * maximum) / max}%`,
+              }}
+            >
+              {bounds.map(({ name, label, value }) => (
+                <input
+                  id={name}
+                  name={name}
+                  type="range"
+                  min="0"
+                  max={max}
+                  step={step}
+                  value={value}
+                  aria-label={label}
+                  aria-valuetext={
+                    value === max
+                      ? `Unlimited, over ${ceiling} ${unit}`
+                      : routeSliderLabel(value, ceiling, unit)
+                  }
+                />
+              ))}
+            </div>
+          </fieldset>
         );
       })}
       <button class="button search-submit" data-search-submit aria-busy="false">
@@ -288,12 +343,12 @@ const pageUrl = (page: number) => {
                     ),
                   ),
                   location: p.id,
-                  radius,
+                  radius: nationwide ? "200" : radius,
                   public_transport_only:
                     params.get("public_transport_only") || "false",
                   circular_only: String(circular),
-                  sort: query.get("sort") || "proximity",
-                  order: query.get("order") || "asc",
+                  sort: "proximity",
+                  order: "asc",
                 }),
               )}
             >
@@ -310,11 +365,13 @@ const pageUrl = (page: number) => {
   </p>
   <section
     data-map
-    data-center={JSON.stringify([
-      Number(place.longitude),
-      Number(place.latitude),
-    ])}
-    data-radius={radius}
+    data-country={nationwide ? "" : undefined}
+    data-center={
+      nationwide
+        ? undefined
+        : JSON.stringify([Number(place.longitude), Number(place.latitude)])
+    }
+    data-radius={nationwide ? undefined : radius}
     data-endpoint={"/api/v1/outings/?" + query + "&include=map"}
   >
     <MapCanvas />
@@ -332,6 +389,7 @@ const pageUrl = (page: number) => {
         <select id="trail-sort" data-sort>
           <option
             value="proximity"
+            disabled={nationwide}
             selected={query.get("sort") === "proximity"}
           >
             Distance from location
@@ -391,15 +449,26 @@ const pageUrl = (page: number) => {
                       {x.route_code}
                     </span>
                   )}
+                  {(x.networks ?? []).map((network: string) => (
+                    <span
+                      class="route-code"
+                      style={{ backgroundColor: routeColor(network) }}
+                      data-category={network}
+                    >
+                      {networkLabels[network]}
+                    </span>
+                  ))}
                 </a>
                 <TrailMetrics
                   distance={x.walking_distance_m}
                   ascent={x.ascent_m}
                   descent={x.descent_m}
                 />
-                <p class="trail-meta">
-                  {(x.route_distance_m / 1000).toFixed(1)} km away
-                </p>
+                {x.route_distance_m != null && (
+                  <p class="trail-meta">
+                    {(x.route_distance_m / 1000).toFixed(1)} km away
+                  </p>
+                )}
                 <div class="tags">
                   <Fragment set:html={routeShapeBadge(x.route_shape)} />
                   <Fragment set:html={transportBadges(x.public_transport)} />
@@ -415,7 +484,7 @@ const pageUrl = (page: number) => {
             <p>
               {params.get("trail_query")
                 ? "No trails found matching this name or ID."
-                : routeFilterKeys.some((key) => query.has(key))
+                : nationwide || routeFilterKeys.some((key) => query.has(key))
                   ? "No trails match these filters."
                   : "No trails found within this radius."}
             </p>

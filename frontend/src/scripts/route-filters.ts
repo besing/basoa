@@ -36,8 +36,13 @@ export function applyRouteSliders(
 ) {
   for (const { metric, ceiling } of routeFilters) {
     const value = source.get(`limit_${metric}`);
+    const lower = source.get(`lower_${metric}`);
+    if (lower !== null) {
+      target.delete(`min_${metric}`);
+      if (Number(lower) > 0 && Number(lower) <= ceiling)
+        target.set(`min_${metric}`, lower);
+    }
     if (value === null) continue;
-    target.delete(`min_${metric}`);
     target.delete(`max_${metric}`);
     if (value !== "" && Number(value) >= 0 && Number(value) <= ceiling)
       target.set(`max_${metric}`, value);

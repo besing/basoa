@@ -5,12 +5,10 @@ test("default search is the root URL", () => {
   expect(
     searchPath(
       new URLSearchParams({
-        location: "bilbao",
-        radius: "30",
         page: "1",
         circular_only: "false",
         public_transport_only: "false",
-        sort: "proximity",
+        sort: "name",
         order: "asc",
       }),
     ),
@@ -32,10 +30,26 @@ test("preserves non-default sort, direction, filters, pagination and coordinates
   expect(searchPath(params)).toBe("/?" + params);
 });
 test("sort direction can override the default field independently", () => {
-  expect(searchPath(new URLSearchParams("sort=proximity&order=desc"))).toBe(
+  expect(searchPath(new URLSearchParams("sort=name&order=desc"))).toBe(
     "/?order=desc",
   );
   expect(searchPath(new URLSearchParams("sort=distance&order=asc"))).toBe(
     "/?sort=distance",
   );
+});
+
+test("explicit Bilbao and Madrid searches preserve their location", () => {
+  expect(
+    searchPath(new URLSearchParams("location=bilbao&radius=30&sort=proximity")),
+  ).toBe("/?location=bilbao");
+  expect(
+    searchPath(
+      new URLSearchParams(
+        "origin=madrid&latitude=40.4168&longitude=-3.7038&radius=0",
+      ),
+    ),
+  ).toContain("radius=0");
+  expect(
+    searchPath(new URLSearchParams("location=bilbao&radius=201&sort=name")),
+  ).toBe("/");
 });

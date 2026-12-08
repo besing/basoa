@@ -369,6 +369,8 @@ export interface components {
       lat?: number;
       /** Format: double */
       lon?: number;
+      /** @default false */
+      nationwide: boolean;
       /** @default 30 */
       radius_km: number;
       /** Format: decimal */
@@ -690,6 +692,7 @@ export interface operations {
         max_distance_km?: string;
         min_ascent_m?: number;
         min_distance_km?: string;
+        nationwide?: boolean;
         /**
          * @description * `asc` - asc
          *     * `desc` - desc
@@ -823,6 +826,7 @@ export interface operations {
         max_distance_km?: string;
         min_ascent_m?: number;
         min_distance_km?: string;
+        nationwide?: boolean;
         /**
          * @description * `asc` - asc
          *     * `desc` - desc

@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 test("appends exactly 25, keeps map results and resets the list on a new search", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?location=bilbao");
   await expect(
     page.getByRole("button", { name: "Update results", exact: true }),
   ).toBeVisible();
@@ -74,7 +74,7 @@ test("sort changes reset pagination and persist across later pages and reload", 
 }) => {
   await page.goto("/");
   const sort = page.getByLabel("Sort by", { exact: true });
-  await expect(sort).toHaveValue("proximity");
+  await expect(sort).toHaveValue("name");
   await page.locator("[data-load-more]").scrollIntoViewIfNeeded();
   await expect(page.locator(".outings li")).toHaveCount(50);
   await sort.selectOption("distance");
@@ -122,7 +122,7 @@ test("URLs omit defaults while preserving non-default sorting on reload", async 
   page,
 }) => {
   await page.goto(
-    "/?location=bilbao&radius=30&page=1&circular_only=false&public_transport_only=false&sort=proximity&order=asc",
+    "/?radius=201&page=1&circular_only=false&public_transport_only=false&sort=name&order=asc",
   );
   await expect(page).toHaveURL("/");
   const sort = page.getByLabel("Sort by", { exact: true });
@@ -141,7 +141,7 @@ test("URLs omit defaults while preserving non-default sorting on reload", async 
     .getByRole("button", { name: "Sort ascending", exact: true })
     .click();
   await expect(page).toHaveURL("/?sort=ascent");
-  await sort.selectOption("proximity");
+  await sort.selectOption("name");
   await expect(page).toHaveURL("/");
   const circular = page.getByRole("checkbox", { name: "Only circular routes" });
   await circular.check();

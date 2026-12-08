@@ -27,7 +27,7 @@ test("filters wait for Update results and persist in the URL", async ({
       },
     }),
   );
-  await page.goto("/");
+  await page.goto("/?location=bilbao");
   await expect(page.locator(".outings li")).toHaveCount(25);
   await expect(page.locator("[data-search-status]")).toHaveText("");
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
@@ -47,7 +47,7 @@ test("filters wait for Update results and persist in the URL", async ({
   await expect(
     page.getByRole("combobox", { name: "Location", exact: true }),
   ).toHaveValue("Bilbao · Bizkaia");
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/?location=bilbao");
   const requests: string[] = [];
   await page.route("**/api/v1/outings/?**", (route) => {
     const url = new URL(route.request().url());
@@ -66,12 +66,14 @@ test("filters wait for Update results and persist in the URL", async ({
   await expect(update).not.toHaveAttribute("data-pending");
   await page.locator("#radius").press("ArrowRight");
   await expect(page.locator("#radius-value")).toHaveText("31 km");
-  await page.getByRole("slider", { name: "Trail distance" }).fill("15");
-  await page.getByRole("slider", { name: "Total ascent" }).fill("600");
+  await page.getByRole("slider", { name: "Maximum trail distance" }).fill("15");
+  await page.getByRole("slider", { name: "Maximum total ascent" }).fill("600");
+  await page.getByRole("slider", { name: "Minimum trail distance" }).fill("4");
+  await page.getByRole("slider", { name: "Minimum total ascent" }).fill("100");
   await page.getByRole("checkbox", { name: "Only circular routes" }).check();
   await page.waitForTimeout(500);
   expect(requests).toEqual([]);
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/?location=bilbao");
   await page
     .getByRole("button", { name: "Update results", exact: true })
     .click();
@@ -81,15 +83,22 @@ test("filters wait for Update results and persist in the URL", async ({
   expect(Object.fromEntries(new URLSearchParams(requests[0]))).toMatchObject({
     radius_km: "31",
     circular_only: "true",
+    min_distance_km: "4",
+    min_ascent_m: "100",
     max_distance_km: "15",
     max_ascent_m: "600",
   });
   await page.reload();
-  const ascent = page.getByRole("slider", { name: "Total ascent" });
+  const ascent = page.getByRole("slider", { name: "Maximum total ascent" });
   await expect(ascent).toHaveValue("600");
   await ascent.press("End");
-  await expect(ascent).toHaveAttribute("aria-valuetext", "> 2000 m");
-  await page.getByRole("slider", { name: "Trail distance" }).press("End");
+  await expect(ascent).toHaveAttribute(
+    "aria-valuetext",
+    "Unlimited, over 2000 m",
+  );
+  await page
+    .getByRole("slider", { name: "Maximum trail distance" })
+    .press("End");
   await page
     .getByRole("button", { name: "Update results", exact: true })
     .click();
@@ -138,7 +147,7 @@ test("GPS retains exact browser coordinates and names the location", async ({
 test("moving the map offers a viewport search and preserves it on reload", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?location=bilbao");
   await expect(
     page.getByRole("combobox", { name: "Location", exact: true }),
   ).toHaveValue("Bilbao · Bizkaia");
@@ -162,7 +171,7 @@ test("moving the map offers a viewport search and preserves it on reload", async
   });
   await page.mouse.up();
   await expect(button).toBeVisible();
-  await page.getByRole("slider", { name: "Trail distance" }).fill("20");
+  await page.getByRole("slider", { name: "Maximum trail distance" }).fill("20");
   const requestPromise = page.waitForRequest(
     (r) => r.url().includes("/api/v1/outings/?") && r.url().includes("lat="),
   );
@@ -194,7 +203,7 @@ test("moving the map offers a viewport search and preserves it on reload", async
 test("location focus clears the selection without losing the current search", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?location=bilbao");
   const input = page.getByRole("combobox", { name: "Location", exact: true });
   await expect(input).toHaveValue("Bilbao · Bizkaia");
   const province = page.locator(".location-province");
@@ -341,6 +350,67 @@ test("trail name search is nationwide, persists on reload, and Update results ig
   await expect(page.locator(".outings li")).not.toHaveCount(0);
 });
 
+test("trail-name matches appear together on the map in Whole Country mode", async ({
+  page,
+}) => {
+  await page.goto("/?max_distance_km=0");
+  const name = page.locator("[data-trail-name]");
+  await name.fill("Olatz");
+  const mapResponse = page.waitForResponse((response) => {
+    const params = new URL(response.url()).searchParams;
+    return (
+      params.get("trail_query") === "Olatz" && params.get("include") === "map"
+    );
+  });
+  await name.press("Enter");
+  const { map_results: matches, count } = await (await mapResponse).json();
+  expect(count).toBeGreaterThan(0);
+  expect(matches).toHaveLength(count);
+  await expect(page.locator(".outings")).toContainText("Barrio de Olatz");
+  await expect(page.locator(".map-canvas .route-start")).toHaveCount(count);
+  const map = (await page.locator(".map-canvas").boundingBox())!;
+  for (const marker of await page.locator(".map-canvas .route-start").all()) {
+    const point = (await marker.boundingBox())!;
+    expect(point.x).toBeGreaterThan(map.x);
+    expect(point.x + point.width).toBeLessThan(map.x + map.width);
+    expect(point.y).toBeGreaterThan(map.y);
+    expect(point.y + point.height).toBeLessThan(map.y + map.height);
+  }
+});
+
+test("clearing a trail name restores the applied search", async ({ page }) => {
+  for (const useClearIcon of [false, true]) {
+    const filters = useClearIcon
+      ? ""
+      : "origin=custom&latitude=0&longitude=0&radius=5&";
+    await page.goto("/?" + filters + "trail_query=pr-gi-47");
+    const name = page.locator("[data-trail-name]");
+    await expect(name).toHaveValue("pr-gi-47");
+    const request = page.waitForRequest((request) => {
+      const url = new URL(request.url());
+      return (
+        url.pathname === "/api/v1/outings/" &&
+        !url.searchParams.has("trail_query")
+      );
+    });
+    if (useClearIcon) {
+      await name.focus();
+      const bounds = (await name.boundingBox())!;
+      await name.click({
+        position: { x: bounds.width - 18, y: bounds.height / 2 },
+      });
+    } else {
+      await name.fill("");
+      await page.locator("[data-trail-name-submit]").click();
+    }
+    await expect(name).toHaveValue("");
+    await expect(page).not.toHaveURL(/trail_query/);
+    const params = new URL((await request).url()).searchParams;
+    expect(params.get("nationwide")).toBe(String(useClearIcon));
+    if (!useClearIcon) expect(params.get("radius_km")).toBe("5");
+  }
+});
+
 test("saved GPS radius survives a delayed basemap camera on reload", async ({
   page,
 }) => {
@@ -374,4 +444,33 @@ test("saved GPS radius survives a delayed basemap camera on reload", async ({
   await expect(page.locator(".layer-preview")).toHaveCount(3);
   await page.waitForTimeout(600);
   expect(parseFloat((await scale.textContent()) || "")).toBeLessThanOrEqual(3);
+});
+
+test("whole-country search switches to Madrid at 200 km and back again", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const location = page.getByRole("combobox", { name: "Location" });
+  const sort = page.getByLabel("Sort by");
+  const radius = page.getByRole("slider", { name: "Radius", exact: true });
+  await expect(location).toHaveValue("Spain");
+  await expect(sort).toHaveValue("name");
+  await expect(radius).toHaveAttribute("aria-valuetext", "Whole Country");
+  await expect(page.locator(".outings .trail-meta")).toHaveCount(0);
+  await radius.press("ArrowLeft");
+  await expect(location).toHaveValue("Madrid");
+  await expect(radius).toHaveAttribute("aria-valuetext", "200 km");
+  await expect(sort).toHaveValue("proximity");
+  await expect(page).toHaveURL("/");
+  await page.getByRole("button", { name: "Update results" }).click();
+  await expect(page).toHaveURL(/origin=madrid/, { timeout: 15000 });
+  await page.reload();
+  await expect(location).toHaveValue("Madrid");
+  await radius.press("Home");
+  await expect(radius).toHaveAttribute("aria-valuetext", "0 km");
+  await radius.press("End");
+  await expect(location).toHaveValue("Spain");
+  await expect(sort).toHaveValue("name");
+  await page.getByRole("button", { name: "Update results" }).click();
+  await expect(page).toHaveURL("/");
 });

@@ -370,6 +370,7 @@ export function createTransportOverlay(
     results(parameters: any) {
       const params = new URLSearchParams({
         radius_km: String(parameters.radius_km),
+        nationwide: String(Boolean(parameters.nationwide)),
         circular_only: String(parameters.circular_only),
         public_transport_only: String(parameters.public_transport_only),
       });
@@ -378,7 +379,7 @@ export function createTransportOverlay(
       if (parameters.trail_query)
         params.set("trail_query", parameters.trail_query);
       if (parameters.location) params.set("location", parameters.location);
-      else {
+      else if (!parameters.nationwide) {
         params.set("lat", String(parameters.lat));
         params.set("lon", String(parameters.lon));
       }

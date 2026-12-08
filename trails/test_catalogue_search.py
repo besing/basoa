@@ -13,6 +13,20 @@ class CatalogueSearchTests(TestCase):
     def sync(self):
         call_command('sync_catalogue_outings', stdout=StringIO())
 
+    def test_nationwide_search_includes_island_trails_without_an_origin(self):
+        self.trail("Zaragoza", [[(-1, 41), (-1.1, 41)]])
+        self.trail("Anaga", [[(-16, 28), (-16.1, 28)]])
+        self.sync()
+
+        response = self.client.get('/api/v1/outings/', {'nationwide': 'true', 'include': 'map'})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual([row['name'] for row in data['results']], ['Anaga', 'Zaragoza'])
+        self.assertEqual(data['parameters']['sort'], 'name')
+        self.assertTrue(all(row['route_distance_m'] is None for row in data['results']))
+        self.assertEqual({row['id'] for row in data['results']},
+                         {row['id'] for row in data['map_results']})
+
     def test_full_geometry_crosses_circle_without_any_vertex_inside(self):
         track = self.trail('crossing', [[(-3,43),(-1,43)]], published_length_m=300000)
         outside = self.trail('outside', [[(-3,44),(-1,44)]])

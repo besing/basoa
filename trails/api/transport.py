@@ -26,7 +26,8 @@ def stops(request):
     query = SearchSerializer(data=request.query_params)
     query.is_valid(raise_exception=True)
     values = query.validated_data
-    records = with_transport_hash(nearby_outings(Point(values['lon'], values['lat'], srid=4326),
+    origin = None if values['nationwide'] else Point(values['lon'], values['lat'], srid=4326)
+    records = with_transport_hash(nearby_outings(origin,
                                                values['radius_km'], values['circular_only'], values.get('trail_query', '')))
     if values['public_transport_only']:
         records = filter_transport(records)

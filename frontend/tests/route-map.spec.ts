@@ -10,11 +10,49 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/api/v1/outings/*/weather/", (r) => r.abort());
 });
 
+test("unapplied map movement survives reload and browser Back", async ({
+  page,
+}) => {
+  await page.route(/\/api\/v1\/outings\/\?.*include=map/, (route) =>
+    route.fulfill({
+      json: { map_results: [], parameters: { nationwide: true } },
+    }),
+  );
+  await page.goto("/");
+  const canvas = page.locator(".maplibregl-canvas");
+  await canvas.press("+");
+  await expect(page).toHaveURL(/[?&]map=/);
+  const zoomedView = new URL(page.url()).searchParams.get("map");
+  await canvas.press("ArrowRight");
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("map"))
+    .not.toBe(zoomedView);
+  const saved = page.url();
+  expect([...new URL(saved).searchParams.keys()]).toEqual(["map"]);
+  const scale = page.locator(".maplibregl-ctrl-scale");
+  const zoomedScale = await scale.textContent();
+  await page.reload();
+  await expect(scale).toHaveText(zoomedScale!);
+  await expect(
+    page.getByRole("button", { name: "Use this area" }),
+  ).toBeVisible();
+
+  await page.locator(".outings li > a").first().click();
+  await expect(page).toHaveURL(/\/outings\/\d+/);
+  await page.goBack();
+  await expect(page).toHaveURL(saved);
+  await expect(scale).toHaveText(zoomedScale!);
+});
+
 test("trailhead opens a colored route popup; Details is the navigation action", async ({
   page,
 }) => {
-  await page.goto("/");
-  const marker = page.locator(".route-start").first();
+  await page.goto("/?location=bilbao&radius=12");
+  const marker = page
+    .locator(
+      '.route-start:is([data-category="GR"], [data-category="PR"], [data-category="SL"])',
+    )
+    .first();
   await expect(marker).toBeVisible();
   const original = page.url();
   const category = await marker.getAttribute("data-category");
@@ -53,7 +91,7 @@ test("trailhead opens a colored route popup; Details is the navigation action", 
 test("popup container has no inner focus border after keyboard or pointer opening", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?location=bilbao&radius=12");
   const marker = page.locator(".route-start").first();
   await expect(marker).toBeVisible();
   await marker.focus();
@@ -130,11 +168,23 @@ test("map includes all search matches across list pages and selected marker clea
     (r) =>
       r.url().includes("/api/v1/outings/?") && r.url().includes("include=map"),
   );
-  await page.goto("/");
+  await page.goto("/?location=bilbao");
   const data = await (await responsePromise).json();
   expect(data.count).toBeGreaterThan(25);
   await expect(page.locator(".outings li")).toHaveCount(25);
-  await expect(page.locator(".route-start")).toHaveCount(data.count);
+  expect(data.map_results).toHaveLength(data.count);
+  const markers = page.locator(".route-start");
+  await expect(markers).toHaveCount(0);
+  const original = new URL(page.url());
+  const appliedSearch = () => {
+    const current = new URL(page.url());
+    current.searchParams.delete("map");
+    return current.href;
+  };
+  const canvas = page.locator(".maplibregl-canvas");
+  await canvas.press("+");
+  await expect(markers.first()).toBeAttached();
+  expect(appliedSearch()).toBe(original.href);
   const marker = page.locator(".route-start").first();
   await marker.focus();
   await marker.press("Enter");
@@ -143,7 +193,10 @@ test("map includes all search matches across list pages and selected marker clea
   await expect(marker).not.toHaveClass(/is-selected/);
   await page.locator("[data-load-more]").scrollIntoViewIfNeeded();
   await expect(page.locator(".outings li")).toHaveCount(50);
-  await expect(page.locator(".route-start")).toHaveCount(data.count);
+  await expect(markers.first()).toBeAttached();
+  await canvas.press("-");
+  await expect(markers).toHaveCount(0);
+  expect(appliedSearch()).toBe(original.href);
 });
 
 test("unclassified routes use purple markers without an Other legend entry", async ({
@@ -159,7 +212,7 @@ test("unclassified routes use purple markers without an Other legend entry", asy
     data.map_results[0].category = "FUTURE";
     await route.fulfill({ response, json: data });
   });
-  await page.goto("/");
+  await page.goto("/?location=bilbao&radius=12");
   const marker = page.locator('.route-start[data-category="FUTURE"]');
   await expect(marker).toHaveCSS("background-color", "rgb(136, 84, 189)");
   await expect(page.locator(".route-map-legend")).not.toContainText("Other");
@@ -196,7 +249,7 @@ test("transport groups show an icon and expand into stops when zoomed", async ({
       },
     }),
   );
-  await page.goto("/");
+  await page.goto("/?location=bilbao");
   await page
     .getByRole("button", { name: "Public transport", exact: true })
     .click();
@@ -241,7 +294,7 @@ test("transport groups show an icon and expand into stops when zoomed", async ({
 test("hovering trail rows fades other map routes and restores them on leaving", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?location=bilbao&radius=12");
   await expect(page.locator(".route-start").first()).toBeAttached();
   const row = page.locator(".outings li").first();
   const id = await row
@@ -277,7 +330,7 @@ test("hovering trail rows fades other map routes and restores them on leaving", 
 test("map selection fades other routes until its popup closes", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?location=bilbao&radius=12");
   const marker = page.locator(".route-start").first();
   await expect(marker).toBeAttached();
   const id = await marker.getAttribute("data-route-id");

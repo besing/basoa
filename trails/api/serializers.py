@@ -9,7 +9,8 @@ class SearchSerializer(serializers.Serializer):
     public_transport_only = serializers.BooleanField(default=False)
     lat = serializers.FloatField(min_value=-90, max_value=90, required=False)
     lon = serializers.FloatField(min_value=-180, max_value=180, required=False)
-    radius_km = serializers.IntegerField(default=30, min_value=1, max_value=200)
+    nationwide = serializers.BooleanField(default=False)
+    radius_km = serializers.IntegerField(default=30, min_value=0, max_value=200)
     min_distance_km = serializers.DecimalField(max_digits=9, decimal_places=3, min_value=0, required=False)
     max_distance_km = serializers.DecimalField(max_digits=9, decimal_places=3, min_value=0, required=False)
     min_ascent_m = serializers.IntegerField(min_value=0, required=False)
@@ -28,13 +29,16 @@ class SearchSerializer(serializers.Serializer):
                 place = Location.objects.get(pk=values['location'])
             except Location.DoesNotExist:
                 raise serializers.ValidationError({'location': 'Unknown location.'})
-            if values['radius_km'] < 5:
-                raise serializers.ValidationError({'radius_km': 'Minimum radius is 5 km.'})
             values['lat'], values['lon'] = place.point.y, place.point.x
-        if 'lat' not in values or 'lon' not in values:
+        if values['nationwide']:
+            if 'lat' in values or 'lon' in values:
+                raise serializers.ValidationError('Nationwide searches do not take a location.')
+            if values['sort'] == 'proximity':
+                values['sort'] = 'name'
+        elif 'lat' not in values or 'lon' not in values:
             raise serializers.ValidationError('Latitude and longitude are required together.')
         for field in ("lat", "lon"):
-            if not isfinite(values[field]):
+            if field in values and not isfinite(values[field]):
                 raise serializers.ValidationError({field: "Enter a finite coordinate."})
         for metric in ("distance_km", "ascent_m"):
             minimum = values.get(f"min_{metric}")

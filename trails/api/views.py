@@ -73,14 +73,17 @@ def search(request):
     query = SearchSerializer(data=request.query_params)
     query.is_valid(raise_exception=True)
     values = query.validated_data
-    origin = Point(values["lon"], values["lat"], srid=4326)
-    records = with_transport_hash(nearby_outings(origin, values["radius_km"], values["circular_only"], values.get("trail_query", "")))
-    if values["public_transport_only"]:
+    origin = None if values["nationwide"] else Point(values["lon"], values["lat"], srid=4326)
+    trail_query = values.get("trail_query", "")
+    records = with_transport_hash(nearby_outings(
+        origin, values["radius_km"], values["circular_only"] and not trail_query, trail_query,
+    ))
+    if not trail_query and values["public_transport_only"]:
         records = filter_transport(records)
     if values.get("include") != "geometry":
         records = records.defer("geometry")
     from django.db.models import F
-    records = filter_route_metrics(records, values)
+    records = filter_route_metrics(records, {} if trail_query else values)
     from django.db.models.functions import Lower
     records = records.annotate(sort_name=Lower('name'))
     sort_field = {'proximity': 'route_distance', 'distance': 'walking_length_m', 'ascent': 'sort_ascent', 'name': 'sort_name'}[values['sort']]
@@ -107,7 +110,8 @@ def search(request):
             'trail__id', 'trail__route_code', 'trail__category', 'trail__track_ascent_m',
             'trail__track_descent_m', 'trail__track_elevation_min_m', 'trail__track_elevation_max_m'
         ).annotate(map_geometry=Func(
-            F('geometry'), Value(0.00005), function='ST_SimplifyPreserveTopology',
+            F('geometry'), Value(0.002 if values['nationwide'] else 0.00005),
+            function='ST_SimplifyPreserveTopology',
             output_field=MultiLineStringField(srid=4326)))
         payload['map_results'] = [present_map(record) for record in mapped]
     return Response(SearchResponseSerializer(payload).data)

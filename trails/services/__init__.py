@@ -40,10 +40,12 @@ def nearby_outings(origin, radius_km, circular_only=False, trail_query=""):
             When(forecast__isnull=True, then=Value('Weather not loaded')),
             When(forecast__fetched_at__isnull=True, then=Value('Weather unavailable')),
             When(forecast__fetched_at__lt=timezone.now()-timedelta(hours=3), then=Value('Weather outdated')),
-            default=Value('Weather cached'), output_field=CharField()),
+            default=Value('Weather cached'), output_field=CharField())))
+    if origin is not None:
+        records = records.annotate(
             origin_distance=Distance("walking_start", origin, spheroid=True),
-                  route_distance=Distance("search_track", origin, spheroid=True))
-        .order_by("route_distance", "pk"))
+            route_distance=Distance("search_track", origin, spheroid=True),
+        ).order_by("route_distance", "pk")
     if trail_query:
         import re
         from django.db.models.functions import Lower
@@ -54,7 +56,7 @@ def nearby_outings(origin, radius_km, circular_only=False, trail_query=""):
         if compact:
             match |= Q(search_code__contains=compact)
         records = records.filter(match)
-    else:
+    elif origin is not None:
         records = records.filter(search_track__dwithin=(origin, D(km=radius_km)))
     if circular_only:
         records = records.filter(route_shape="circular")

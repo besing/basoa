@@ -5,14 +5,26 @@ import {
   routeFilters,
   routeSliderLabel,
 } from "./route-filters";
-import { compactSearchParams, searchPath } from "./search-url";
+import {
+  compactSearchParams,
+  searchPath,
+  DEFAULT_RADIUS_KM,
+  MADRID,
+  SPAIN,
+  WHOLE_COUNTRY,
+} from "./search-url";
 import {
   fillRoutePreviews,
   rememberRouteGeometries,
   metricIcon,
 } from "./trail-previews";
 import { transportBadges } from "./transport-overlay";
-import { createShapeBadge, routeColor, routeShapeBadge } from "./route-symbols";
+import {
+  createNetworkBadge,
+  createShapeBadge,
+  routeColor,
+  routeShapeBadge,
+} from "./route-symbols";
 const form = document.querySelector<HTMLFormElement>("[data-search]");
 if (form) {
   const mapCache = createMapResultCache();
@@ -31,18 +43,30 @@ if (form) {
   )!;
   let activeTrailQuery =
     new URLSearchParams(location.search).get("trail_query") || "";
+  const clearTrailName = () => {
+    if (!activeTrailQuery && !listQuery.has("trail_query")) return;
+    activeTrailQuery = "";
+    void search({ clearName: true });
+  };
   const searchByName = () => {
-    if (trailName.value.trim().length < 2) {
+    const name = trailName.value.trim();
+    if (!name) {
+      clearTrailName();
+      return;
+    }
+    if (name.length < 2) {
       trailName.setCustomValidity("Enter at least two characters.");
       trailName.reportValidity();
       trailName.setCustomValidity("");
       return;
     }
-    activeTrailQuery = trailName.value.trim();
-    locationSearchReady();
-    void search();
+    activeTrailQuery = name;
+    void search({ nameOnly: true });
   };
   trailName.addEventListener("input", () => trailName.setCustomValidity(""));
+  trailName.addEventListener("search", () => {
+    if (!trailName.value.trim()) clearTrailName();
+  });
   nameSubmit.addEventListener("click", searchByName);
   trailName.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
@@ -50,21 +74,19 @@ if (form) {
       searchByName();
     }
   });
-  function locationSearchReady() {
-    if (!confirmed) {
-      input.value = place.label;
-      confirmed = true;
-      showSelectedLocation();
-      close();
-      locationStatus.textContent = "";
-    }
-  }
   const sort = document.querySelector<HTMLSelectElement>("[data-sort]")!;
   const sortOrder =
     document.querySelector<HTMLButtonElement>("[data-sort-order]")!;
   const resultCount = document.querySelector<HTMLElement>(
     "[data-result-count]",
   )!;
+  const setSortOrder = (descending: boolean) => {
+    sortOrder.dataset.order = descending ? "desc" : "asc";
+    sortOrder.textContent = descending ? "↓" : "↑";
+    const label = descending ? "Sort ascending" : "Sort descending";
+    sortOrder.setAttribute("aria-label", label);
+    sortOrder.title = label;
+  };
   const sortSearch = () => {
     sort.closest(".results-toolbar")?.scrollIntoView({ block: "nearest" });
     void search({ sortOnly: true });
@@ -72,11 +94,7 @@ if (form) {
   sort.addEventListener("change", sortSearch);
   sortOrder.addEventListener("click", () => {
     const descending = sortOrder.dataset.order !== "desc";
-    sortOrder.dataset.order = descending ? "desc" : "asc";
-    sortOrder.textContent = descending ? "↓" : "↑";
-    const label = descending ? "Sort ascending" : "Sort descending";
-    sortOrder.setAttribute("aria-label", label);
-    sortOrder.title = label;
+    setSortOrder(descending);
     sortSearch();
   });
   const radius = form.querySelector<HTMLInputElement>("#radius")!;
@@ -139,25 +157,49 @@ if (form) {
     window.dispatchEvent(
       new CustomEvent("search-preview", {
         detail: {
-          center: [parameters.lon, parameters.lat],
+          center: parameters.nationwide
+            ? null
+            : [parameters.lon, parameters.lat],
+          nationwide: Boolean(parameters.nationwide),
           radius: parameters.radius_km,
           fit,
         },
       }),
     );
-  const sliders = routeFilters.map(({ metric, ceiling, unit }) => {
-    const input = form.elements.namedItem(
-      `limit_${metric}`,
-    ) as HTMLInputElement;
-    const value = form.querySelector<HTMLOutputElement>(
-      `output[for="${input.id}"]`,
+  const sliders = routeFilters.flatMap(({ metric, ceiling, unit }) => {
+    const range = form.querySelector<HTMLElement>(
+      `[data-route-range="${metric}"]`,
     )!;
-    input.addEventListener("input", () => {
-      const label = routeSliderLabel(input.valueAsNumber, ceiling, unit);
-      value.value = label;
-      input.setAttribute("aria-valuetext", label);
-    });
-    return input;
+    const track = range.querySelector<HTMLElement>(".route-range-track")!;
+    const [lower, upper] = [...track.querySelectorAll("input")];
+    const max = Number(upper.max);
+    for (const handle of [lower, upper]) {
+      const output = range.querySelector<HTMLOutputElement>(
+        `output[for="${handle.id}"]`,
+      )!;
+      handle.addEventListener("input", () => {
+        handle.valueAsNumber =
+          handle === lower
+            ? Math.min(lower.valueAsNumber, upper.valueAsNumber, ceiling)
+            : Math.max(upper.valueAsNumber, lower.valueAsNumber);
+        const value = handle.valueAsNumber;
+        const label = routeSliderLabel(value, ceiling, unit);
+        output.value = label;
+        handle.setAttribute(
+          "aria-valuetext",
+          value === max ? `Unlimited, over ${ceiling} ${unit}` : label,
+        );
+        track.style.setProperty(
+          "--range-start",
+          `${(100 * lower.valueAsNumber) / max}%`,
+        );
+        track.style.setProperty(
+          "--range-end",
+          `${(100 * upper.valueAsNumber) / max}%`,
+        );
+      });
+    }
+    return [lower, upper];
   });
   const routeLimits = () =>
     new URLSearchParams(sliders.map((slider) => [slider.name, slider.value]));
@@ -184,7 +226,8 @@ if (form) {
       order: sortOrder.dataset.order || "asc",
     });
     applyRouteSliders(routeLimits(), params);
-    if (place.id) params.set("location", place.id);
+    if (place.country) params.set("radius", String(WHOLE_COUNTRY));
+    else if (place.id) params.set("location", place.id);
     else {
       params.set("origin", place.source || "gps");
       params.set("latitude", String(place.latitude));
@@ -252,6 +295,8 @@ if (form) {
         code.textContent = x.route_code;
         a.append(" ", code);
       }
+      for (const network of x.networks ?? [])
+        a.append(" ", createNetworkBadge(network));
       const p = document.createElement("p");
       p.className = "trail-meta";
       p.textContent = `${(x.route_distance_m / 1000).toFixed(1)} km away`;
@@ -267,7 +312,9 @@ if (form) {
         tag.textContent = label;
         tags.append(tag);
       }
-      li.append(preview, a, metrics, p, tags);
+      li.append(preview, a, metrics);
+      if (x.route_distance_m != null) li.append(p);
+      li.append(tags);
       ul.append(li);
     }
     fillRoutePreviews(ul);
@@ -333,8 +380,14 @@ if (form) {
     }
   }
   setupMore();
-  async function search({ sortOnly = false, fit = true } = {}) {
-    if (!sortOnly && !confirmed) {
+  async function search({
+    sortOnly = false,
+    clearName = false,
+    nameOnly = false,
+    fit = true,
+  } = {}) {
+    const reuseAppliedSearch = sortOnly || clearName || nameOnly;
+    if (!reuseAppliedSearch && !confirmed) {
       locationStatus.textContent =
         "Select a location from the suggestions first.";
       return;
@@ -347,46 +400,65 @@ if (form) {
     const request = ++version;
     controller?.abort();
     controller = new AbortController();
+    const signal = controller.signal;
     status.classList.add("sr-only");
     status.textContent = "Updating trails…";
     setLoading(true);
-    const targetParams = sortOnly
+    const targetParams = reuseAppliedSearch
       ? new URLSearchParams(location.search)
       : new URL(url(), location.origin).searchParams;
     targetParams.delete("page");
-    targetParams.set("sort", sort.value);
-    targetParams.set("order", sortOrder.dataset.order || "asc");
+    if (sortOnly || !fit) {
+      const mapView = new URLSearchParams(location.search).get("map");
+      if (mapView) targetParams.set("map", mapView);
+    } else {
+      targetParams.delete("map");
+    }
+    if (clearName) targetParams.delete("trail_query");
+    if (nameOnly) targetParams.set("trail_query", activeTrailQuery);
+    const selectedSort = clearName
+      ? listQuery.get("sort") ||
+        (listQuery.get("nationwide") === "true" ? "name" : "proximity")
+      : sortOnly &&
+          listQuery.get("nationwide") === "true" &&
+          sort.value === "proximity"
+        ? "name"
+        : sort.value;
+    targetParams.set("sort", selectedSort);
+    const order =
+      (clearName ? listQuery.get("order") : sortOrder.dataset.order) || "asc";
+    targetParams.set("order", order);
     const target = searchPath(targetParams);
-    const query = sortOnly
+    const query = reuseAppliedSearch
       ? new URLSearchParams(listQuery)
       : new URLSearchParams({
-          radius_km: radius.value,
+          radius_km: place.country ? String(DEFAULT_RADIUS_KM) : radius.value,
+          nationwide: String(Boolean(place.country)),
           public_transport_only: String(transport.checked),
           circular_only: String(circular.checked),
         });
-    query.set("sort", sort.value);
-    query.set("order", sortOrder.dataset.order || "asc");
+    query.set("sort", selectedSort);
+    query.set("order", order);
     query.set("page", "1");
-    query.set("include", "map");
-    if (!sortOnly) {
+    if (clearName) query.delete("trail_query");
+    if (nameOnly) query.set("trail_query", activeTrailQuery);
+    if (!reuseAppliedSearch) {
       applyRouteSliders(routeLimits(), query);
       if (activeTrailQuery) query.set("trail_query", activeTrailQuery);
       if (place.id) query.set("location", place.id);
-      else {
+      else if (!place.country) {
         query.set("lat", String(place.latitude));
         query.set("lon", String(place.longitude));
       }
     }
     const cachedMap = mapCache.get(query);
-    if (cachedMap) query.delete("include");
     try {
       const response = await fetch("/api/v1/outings/?" + query, {
-        signal: controller.signal,
+        signal,
       });
       if (!response.ok) throw Error("Search unavailable");
       const data = await response.json();
       if (cachedMap) data.map_results = cachedMap;
-      else if (data.map_results) mapCache.set(query, data.map_results);
       if (request !== version) return;
 
       const root = document.querySelector<HTMLElement>("[data-results]")!;
@@ -401,7 +473,8 @@ if (form) {
         const empty = document.createElement("p");
         empty.textContent = query.has("trail_query")
           ? "No trails found matching this name or ID."
-          : routeFilterKeys.some((key) => query.has(key))
+          : query.get("nationwide") === "true" ||
+              routeFilterKeys.some((key) => query.has(key))
             ? "No trails match these filters."
             : "No trails found within this radius.";
         root.append(empty);
@@ -411,11 +484,38 @@ if (form) {
       listQuery.delete("page");
       nextPage = data.next_page;
       setupMore();
-      if (!sortOnly && !query.has("trail_query")) preview(data.parameters, fit);
-      window.dispatchEvent(new CustomEvent("search-results", { detail: data }));
       if (location.pathname + location.search !== target)
         history.pushState(null, "", target);
-      if (!sortOnly) appliedFilters = submittedFilters;
+      if (!sortOnly && !query.has("trail_query")) preview(data.parameters, fit);
+      if (cachedMap) {
+        window.dispatchEvent(
+          new CustomEvent("search-results", {
+            detail: { ...data, preserveView: sortOnly },
+          }),
+        );
+      } else {
+        const mapQuery = new URLSearchParams(query);
+        mapQuery.delete("page");
+        mapQuery.set("include", "map");
+        void fetch("/api/v1/outings/?" + mapQuery, { signal })
+          .then(async (response) => {
+            if (!response.ok) throw Error();
+            const { map_results } = await response.json();
+            if (request !== version) return;
+            mapCache.set(query, map_results);
+            rememberRouteGeometries(map_results);
+            window.dispatchEvent(
+              new CustomEvent("search-results", {
+                detail: { ...data, map_results, preserveView: sortOnly },
+              }),
+            );
+          })
+          .catch(() => {
+            if (request === version)
+              window.dispatchEvent(new Event("search-map-error"));
+          });
+      }
+      if (!reuseAppliedSearch) appliedFilters = submittedFilters;
       status.textContent = "";
     } catch (error) {
       if (
@@ -428,7 +528,7 @@ if (form) {
         "Could not update trails. Previous results are shown. ";
       const retry = document.createElement("button");
       retry.textContent = "Retry";
-      retry.onclick = () => void search({ sortOnly, fit });
+      retry.onclick = () => void search({ sortOnly, clearName, nameOnly, fit });
       status.append(retry);
     } finally {
       if (request === version) {
@@ -437,10 +537,35 @@ if (form) {
       }
     }
   }
+  function updateRadiusLabel() {
+    const whole = radius.valueAsNumber === WHOLE_COUNTRY;
+    output.value = whole ? "Whole Country" : `${radius.value} km`;
+    radius.setAttribute("aria-valuetext", output.value);
+    radius
+      .closest(".radius-field")
+      ?.toggleAttribute("data-whole-country", whole);
+  }
+  function resetOriginSort(country: boolean) {
+    sort.querySelector<HTMLOptionElement>(
+      'option[value="proximity"]',
+    )!.disabled = country;
+    sort.value = country ? "name" : "proximity";
+    setSortOrder(false);
+  }
   function choose(p: any) {
     originVersion++;
     suggestionVersion++;
+    const changed =
+      place.country ||
+      (p.id
+        ? p.id !== place.id
+        : p.latitude !== place.latitude || p.longitude !== place.longitude);
+    if (place.country && !p.country && radius.valueAsNumber === WHOLE_COUNTRY) {
+      radius.value = "200";
+      updateRadiusLabel();
+    }
     place = p;
+    if (changed || p.country) resetOriginSort(Boolean(p.country));
     activeTrailQuery = "";
     confirmed = true;
     input.value = p.label;
@@ -465,7 +590,8 @@ if (form) {
     input.value = place.label;
     showSelectedLocation();
     radius.value = String(area.radius);
-    output.value = `${radius.value} km`;
+    updateRadiusLabel();
+    resetOriginSort(false);
     close();
     locationStatus.textContent = "";
     updatePending();
@@ -561,15 +687,29 @@ if (form) {
     }
   });
   radius.addEventListener("input", () => {
-    output.value = `${radius.value} km`;
+    updateRadiusLabel();
+    const whole = radius.valueAsNumber === WHOLE_COUNTRY;
+    const transitioned = whole !== Boolean(place.country);
+    if (transitioned) choose(whole ? SPAIN : MADRID);
+    preview(
+      {
+        nationwide: whole,
+        lon: Number(place.longitude),
+        lat: Number(place.latitude),
+        radius_km: radius.valueAsNumber,
+      },
+      transitioned,
+    );
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const sameOrigin = place.id
-      ? place.id === listQuery.get("location")
-      : !listQuery.has("location") &&
-        Number(place.latitude) === Number(listQuery.get("lat")) &&
-        Number(place.longitude) === Number(listQuery.get("lon"));
+    const sameOrigin = place.country
+      ? listQuery.get("nationwide") === "true"
+      : place.id
+        ? place.id === listQuery.get("location")
+        : !listQuery.has("location") &&
+          Number(place.latitude) === Number(listQuery.get("lat")) &&
+          Number(place.longitude) === Number(listQuery.get("lon"));
     if (
       confirmed &&
       sameOrigin &&
