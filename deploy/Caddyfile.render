@@ -27,7 +27,7 @@
 	handle /live/ {
 		reverse_proxy 127.0.0.1:8001
 	}
-	@django path /api/* /admin /admin/* /health/ /process-health/ /outings/*/track.gpx
+	@django path /api/* /admin /admin/* /health/ /version /process-health/ /outings/*/track.gpx
 	handle @django {
 		reverse_proxy 127.0.0.1:8000 {
 			header_up X-Forwarded-Proto {$PUBLIC_SCHEME:https}

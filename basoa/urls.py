@@ -7,6 +7,8 @@ from trails.api import views as api
 from trails.api import locations, transport
 from drf_spectacular.views import SpectacularAPIView
 
+from basoa.version import version
+
 
 def process_health(request):
     response = JsonResponse({"process": "ready"})
@@ -38,6 +40,7 @@ urlpatterns = [
     path("api/v1/outings/<int:pk>/weather/", api.weather),
     path("outings/<int:pk>/track.gpx", views.gpx, name="outing-gpx"),
     path("health/", health, name="health"),
+    path("version", version, name="version"),
     path("process-health/", process_health, name="process-health"),
     path("admin/", admin.site.urls),
 ]

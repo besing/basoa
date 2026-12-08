@@ -18,6 +18,7 @@ export default defineConfig({
         "/admin": backend,
         "/static": backend,
         "/health/": backend,
+        "^/version(?:\\?|$)": backend,
         "^/outings/[0-9]+/track.gpx": backend,
       },
     },

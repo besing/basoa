@@ -7,6 +7,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     path.startsWith("/admin/") ||
     path.startsWith("/static/") ||
     path === "/health/" ||
+    path === "/version" ||
     /^\/outings\/\d+\/track\.gpx$/.test(path);
   if (!backend) return next();
   try {

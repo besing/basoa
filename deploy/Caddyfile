@@ -1,5 +1,5 @@
 {$SITE_ADDRESS:localhost:8080} {
-	@django path /api/* /admin/* /health/ /outings/*/track.gpx
+	@django path /api/* /admin/* /health/ /version /outings/*/track.gpx
 	handle @django {
 		reverse_proxy {$DJANGO_UPSTREAM:127.0.0.1:8000}
 	}
