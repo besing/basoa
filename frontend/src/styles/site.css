@@ -169,6 +169,11 @@ p {
   color: var(--olive);
   margin: 0;
 }
+.home-trail-categories {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+}
 .route-code {
   display: inline-block;
   vertical-align: middle;
