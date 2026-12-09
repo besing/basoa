@@ -6,7 +6,7 @@ from django.views.decorators.http import require_safe
 from basoa.catalogue.models import CatalogueRelease
 
 
-APP_VERSION = "v1.0"
+APP_VERSION = "v1.1"
 
 
 @require_safe
