@@ -135,7 +135,7 @@ def detail(request, pk):
     params = urlencode({"api": 1, "destination": f"{outing.walking_start.y},{outing.walking_start.x}", "travelmode": "driving"})
     result.update({
         "photos": outing.photos,
-        "circular": len(outing.geometry) == 1 and outing.geometry[0].closed,
+        "circular": outing.route_shape == "circular",
         "elevation": outing_elevation(outing), "difficulty": outing.difficulty or None,
         "surface": outing.surface or None, "duration": outing.duration_label or None,
         "notices": list(active_notices().filter(trail=outing.trail).values("summary", "source_url")),

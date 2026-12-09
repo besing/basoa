@@ -3,6 +3,11 @@ from django.contrib.gis.geos import Point
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from trails.models import Outing, Trail
+from trails.route_shape import returns_to_trailhead
+
+
+CIRCULAR_RETURN_PLAN = 'The mapped route ends within 500 m of the trailhead.'
+LINEAR_RETURN_PLAN = 'Full source track. Plan access and return separately.'
 
 
 class Command(BaseCommand):
@@ -15,7 +20,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         created = updated = 0
         for trail in Trail.objects.select_for_update().annotate(length=Length('geometry')).order_by('pk'):
-            shape = 'unknown' if len(trail.geometry) != 1 else ('circular' if trail.geometry[0].closed else 'linear')
+            shape = 'circular' if returns_to_trailhead(trail.geometry) else 'linear'
             flags = []
             if trail.track_ascent_m is None:
                 flags.append('Elevation unavailable')
@@ -30,7 +35,7 @@ class Command(BaseCommand):
             defaults = dict(name=trail.name.partition('. ')[2] or trail.name,
                 geometry=trail.geometry, walking_start=Point(*trail.geometry[0][0], srid=4326),
                 walking_length_m=round(trail.length.m), route_shape=shape, quality_flags=flags,
-                return_plan='Follow the loop back to the start.' if shape == 'circular' else 'Full source track. Plan access and return separately.')
+                return_plan=CIRCULAR_RETURN_PLAN if shape == 'circular' else LINEAR_RETURN_PLAN)
             if options['dry_run']:
                 created += not Outing.objects.filter(trail=trail).exists()
                 continue
@@ -38,8 +43,11 @@ class Command(BaseCommand):
             if new:
                 created += 1
             else:
-                for field in ('geometry', 'walking_start', 'walking_length_m', 'route_shape', 'quality_flags'):
+                fields = ['geometry', 'walking_start', 'walking_length_m', 'route_shape', 'quality_flags']
+                if outing.return_plan in (CIRCULAR_RETURN_PLAN, LINEAR_RETURN_PLAN, 'Follow the loop back to the start.'):
+                    fields.append('return_plan')
+                for field in fields:
                     setattr(outing, field, defaults[field])
-                outing.save(update_fields=['geometry', 'walking_start', 'walking_length_m', 'route_shape', 'quality_flags'])
+                outing.save(update_fields=fields)
                 updated += 1
         self.stdout.write(f'{created} new outings; {updated} existing outings enriched.')
