@@ -254,6 +254,7 @@ if (form) {
       const preview = document.createElement("div");
       preview.className = "trail-preview";
       preview.dataset.routePreview = String(x.id);
+      if (x.source_id) preview.dataset.trailSourceId = x.source_id;
       preview.setAttribute("aria-hidden", "true");
       if (x.route_shape === "linear" || x.route_shape === "circular")
         preview.append(createShapeBadge(x.route_shape));

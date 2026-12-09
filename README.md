@@ -29,6 +29,22 @@ The live site runs in a Docker container on Render in Frankfurt, with Caddy rout
 
 See the [privacy notice](https://basoa.eu/privacy/) for how the site handles location and other visitor data.
 
+## Publishing trail previews
+
+Generate and review a full thumbnail directory from the local release catalogue. Validate the package before uploading:
+
+```sh
+python scripts/publish_trail_thumbnails.py PATH_TO_THUMBNAILS
+```
+
+For publication, install `boto3` in your publishing environment and use the standard AWS credential chain. Set `BASOA_THUMBNAIL_S3_ENDPOINT` for an S3-compatible endpoint. The uploader can also use the existing `BASOA_PHOTO_S3_ENDPOINT`.
+
+```sh
+python scripts/publish_trail_thumbnails.py PATH_TO_THUMBNAILS --bucket BUCKET --apply
+```
+
+Set `BASOA_THUMBNAIL_BASE_URL` on the Astro service to the bucket's public HTTPS URL with the `/trail-thumbnails` prefix. Allow cross-origin GET requests from the site for the manifest. The uploader validates all referenced files, uploads the SVGs, then replaces `thumbnails.json`. Serve that manifest with revalidation so browsers pick up the replacement. Without the setting, the app looks for the same files at `frontend/public/trail-thumbnails`.
+
 ## Licence
 
 Basoa's original source code is available under the [MIT License](LICENSE).

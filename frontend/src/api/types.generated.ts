@@ -198,6 +198,7 @@ export interface components {
       name: string;
       route_code: string;
       category: string;
+      source_id: string;
       ascent_m: number | null;
       descent_m: number | null;
       walking_distance_m: number;
@@ -317,6 +318,7 @@ export interface components {
       name: string;
       route_code: string;
       category: string;
+      source_id: string;
       ascent_m: number | null;
       descent_m: number | null;
       walking_distance_m: number;

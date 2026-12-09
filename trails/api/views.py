@@ -30,6 +30,7 @@ def present(outing, geometry=False):
         "id": outing.pk, "name": display_name(outing.name), "route_code": outing.trail.route_code,
         "walking_distance_m": outing.walking_length_m,
         "category": outing.trail.category,
+        "source_id": outing.trail.source_id,
         "ascent_m": ascent,
         "descent_m": descent,
         "route_distance_m": outing.route_distance.m if hasattr(outing, 'route_distance') else None,

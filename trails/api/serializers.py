@@ -54,6 +54,7 @@ class OutingSerializer(serializers.Serializer):
     name = serializers.CharField()
     route_code = serializers.CharField()
     category = serializers.CharField()
+    source_id = serializers.CharField()
     ascent_m = serializers.IntegerField(allow_null=True)
     descent_m = serializers.IntegerField(allow_null=True)
     walking_distance_m = serializers.IntegerField()

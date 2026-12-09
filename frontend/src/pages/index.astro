@@ -421,6 +421,10 @@ const pageUrl = (page: number) => {
     </div>
     <div
       data-results
+      data-thumbnail-directory={
+        process.env.BASOA_THUMBNAIL_BASE_URL?.trim().replace(/\/+$/, "") ||
+        "/trail-thumbnails"
+      }
       data-next-page={result?.next_page || ""}
       data-query={query.toString()}
     >
@@ -432,6 +436,7 @@ const pageUrl = (page: number) => {
                 <div
                   class="trail-preview"
                   data-route-preview={x.id}
+                  data-trail-source-id={x.source_id}
                   aria-hidden="true"
                 >
                   {["linear", "circular"].includes(x.route_shape) && (

@@ -1021,9 +1021,12 @@ nav[aria-label="Result pages"] {
   border-right: 1px solid var(--line);
   color: var(--forest);
 }
-.trail-preview > svg {
+.trail-preview > :is(svg, img) {
   width: 120px;
   height: 80px;
+}
+.trail-preview > img {
+  object-fit: contain;
 }
 .trail-preview > .route-shape-icon {
   opacity: 0.35;
@@ -1070,7 +1073,7 @@ nav[aria-label="Result pages"] {
     height: 70px;
     top: 20px;
   }
-  .trail-preview > svg {
+  .trail-preview > :is(svg, img) {
     width: 66px;
     height: 60px;
   }

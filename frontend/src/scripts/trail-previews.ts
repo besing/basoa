@@ -1,6 +1,29 @@
-// Reuse the overview map's geometry; never fetch individual tracks for list art.
+// Fall back to the overview geometry when a generated thumbnail is unavailable.
 type Geometry = { type: string; coordinates: number[][][] };
 const geometries = new Map<number, Geometry>();
+let thumbnailManifest: Promise<Record<string, string> | null> | undefined;
+
+function showGeneratedThumbnail(host: HTMLElement, sourceId: string) {
+  const thumbnailDirectory =
+    document.querySelector<HTMLElement>("[data-thumbnail-directory]")?.dataset
+      .thumbnailDirectory || "/trail-thumbnails";
+  thumbnailManifest ??= fetch(`${thumbnailDirectory}/thumbnails.json`)
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+
+  void thumbnailManifest.then((manifest) => {
+    const filename = manifest?.[sourceId];
+    if (typeof filename !== "string" || !/^[a-f0-9]{64}\.svg$/.test(filename)) return;
+    const image = new Image(120, 80);
+    image.alt = "";
+    image.onload = () => {
+      if (host.dataset.trailSourceId !== sourceId) return;
+      host.replaceChildren(image);
+      host.dataset.previewReady = "true";
+    };
+    image.src = `${thumbnailDirectory}/${filename}`;
+  });
+}
 
 export function previewMarkup(geometry?: Geometry): string {
   if (geometry?.type !== "MultiLineString") return "";
@@ -59,6 +82,11 @@ export function fillRoutePreviews(root: ParentNode = document) {
     "[data-route-preview]",
   )) {
     const id = Number(host.dataset.routePreview);
+    const sourceId = host.dataset.trailSourceId;
+    if (sourceId && !host.dataset.thumbnailRequested) {
+      host.dataset.thumbnailRequested = "true";
+      showGeneratedThumbnail(host, sourceId);
+    }
     if (host.dataset.previewReady === "true") continue;
     const markup = previewMarkup(geometries.get(id));
     if (markup) {
