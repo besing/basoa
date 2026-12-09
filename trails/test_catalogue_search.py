@@ -53,6 +53,23 @@ class CatalogueSearchTests(TestCase):
         self.assertEqual(geometry['type'], 'MultiLineString')
         self.assertEqual(geometry['coordinates'], [[list(point) for point in line] for line in sections])
 
+    def test_local_map_detail_preserves_bends_and_selects_crossing_tracks(self):
+        points = [(-2.2, 43), (-2.0, 43.001), (-1.8, 43)]
+        crossing = self.trail("Crossing detail", [points])
+        self.trail("Outside detail", [[(-2.2, 44), (-1.8, 44)]])
+        self.sync()
+
+        response = self.client.get('/api/v1/map-tracks/', {'bounds': '-2.1,42.9,-1.9,43.1'})
+        self.assertEqual(response.status_code, 200)
+        tracks = response.json()['tracks']
+        outing_id = str(Outing.objects.get(trail=crossing).pk)
+        self.assertEqual(list(tracks), [outing_id])
+        self.assertEqual(tracks[outing_id]['coordinates'], [[list(point) for point in points]])
+
+    def test_local_map_detail_rejects_an_unbounded_request(self):
+        response = self.client.get('/api/v1/map-tracks/', {'bounds': '-10,35,5,45'})
+        self.assertEqual(response.status_code, 400)
+
     def test_multipart_does_not_join_gaps_and_circular_filter_is_optional(self):
         self.trail('gap',[[(-3,43),(-2.5,43)],[(-1.5,43),(-1,43)]])
         self.trail('one-section-near',[[(-2,43),(-1.99,43)],[(-1,44),(-.99,44)]])

@@ -37,6 +37,7 @@ urlpatterns = [
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/origins/", api.origins),
     path("api/v1/outings/", api.search),
+    path("api/v1/map-tracks/", api.map_tracks),
     path("api/v1/transport-stops/", transport.stops),
     path("api/v1/outings/<int:pk>/", api.detail, name="outing-detail"),
     path("api/v1/outings/<int:pk>/track/", api.track),

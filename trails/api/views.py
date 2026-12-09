@@ -4,7 +4,7 @@ from .cache import public_json_cache
 from .route_metrics import filter_route_metrics
 from urllib.parse import urlencode
 from django.contrib.gis.db.models import MultiLineStringField
-from django.contrib.gis.geos import Point
+from django.contrib.gis.geos import Point, Polygon
 from django.core.paginator import Paginator, EmptyPage
 from django.db.models import F, Func, TextField, Value
 from django.shortcuts import get_object_or_404
@@ -164,6 +164,34 @@ def detail(request, pk):
         "gpx_url": f"/outings/{outing.pk}/track.gpx",
     })
     return Response(DetailSerializer(result).data)
+
+
+@api_view(["GET"])
+def map_tracks(request):
+    try:
+        west, south, east, north = (
+            float(value) for value in request.query_params.get("bounds", "").split(",")
+        )
+    except ValueError:
+        raise ValidationError({"bounds": "Expected west,south,east,north."})
+    if not (
+        -180 <= west < east <= 180 and -90 <= south < north <= 90
+        and east - west <= 1 and north - south <= 1
+    ):
+        raise ValidationError({"bounds": "Expected a region no larger than one degree per side."})
+    bounds = Polygon.from_bbox((west, south, east, north))
+    bounds.srid = 4326
+    shape = Func(F("geometry"), Value(0.00005), Value(True), function="ST_Simplify",
+                 output_field=MultiLineStringField(srid=4326))
+    rows = (Outing.objects.filter(geometry__intersects=bounds)
+            .order_by("pk")
+            .annotate(shape_json=Func(shape, function="ST_AsGeoJSON", output_field=TextField()))
+            .values_list("pk", "shape_json")[:101])
+    tracks = list(rows)
+    return Response({
+        "tracks": {pk: json.loads(geometry) for pk, geometry in tracks[:100]},
+        "complete": len(tracks) <= 100,
+    })
 
 
 @extend_schema(responses=TrackSerializer)

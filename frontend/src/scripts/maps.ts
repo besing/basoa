@@ -402,13 +402,81 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           activePopup?.remove();
         updateRouteOpacity();
       }
+      let detailTracks: Record<
+        number,
+        { type: "MultiLineString"; coordinates: number[][][] }
+      > = {};
+      let loadedArea: import("maplibre-gl").LngLatBounds | undefined;
+      let detailRefreshZoom = Infinity;
+      let pendingArea: import("maplibre-gl").LngLatBounds | undefined;
+      let trackRequest: AbortController | undefined;
+      const updateTrackDetail = async () => {
+        if (detail || !nationwide || viewportRadiusKm() > 14) {
+          trackRequest?.abort();
+          pendingArea = undefined;
+          return;
+        }
+        const view = map.getBounds();
+        if (
+          loadedArea?.contains(view.getSouthWest()) &&
+          loadedArea.contains(view.getNorthEast()) &&
+          map.getZoom() < detailRefreshZoom
+        )
+          return;
+        if (
+          pendingArea?.contains(view.getSouthWest()) &&
+          pendingArea.contains(view.getNorthEast())
+        )
+          return;
+        const dx = (view.getEast() - view.getWest()) / 3;
+        const dy = (view.getNorth() - view.getSouth()) / 3;
+        const area = new ml.LngLatBounds(
+          [view.getWest() - dx, view.getSouth() - dy],
+          [view.getEast() + dx, view.getNorth() + dy],
+        );
+        const bounds = [
+          area.getWest(),
+          area.getSouth(),
+          area.getEast(),
+          area.getNorth(),
+        ];
+        if (bounds[2] - bounds[0] > 1 || bounds[3] - bounds[1] > 1) return;
+        trackRequest?.abort();
+        const zoom = map.getZoom();
+        const controller = new AbortController();
+        trackRequest = controller;
+        pendingArea = area;
+        try {
+          const response = await fetch(
+            `/api/v1/map-tracks/?bounds=${bounds.map((n) => n.toFixed(5)).join(",")}`,
+            {
+              signal: controller.signal,
+            },
+          );
+          if (!response.ok) return;
+          const { tracks, complete } = await response.json();
+          if (controller.signal.aborted) return;
+          loadedArea = area;
+          detailRefreshZoom = complete ? Infinity : zoom + 1;
+          detailTracks = tracks;
+          features = makeFeatures();
+          const source = map.getSource("walk") as
+            import("maplibre-gl").GeoJSONSource | undefined;
+          if (source)
+            void source.setData({ type: "FeatureCollection", features });
+        } catch {
+          // Keep the overview when the higher-resolution request cannot finish.
+        } finally {
+          if (trackRequest === controller) pendingArea = undefined;
+        }
+      };
       function makeFeatures() {
         return records.map((x: any) => {
           for (const line of x.geometry.coordinates)
             for (const point of line) bounds.extend(point);
           return {
             type: "Feature" as const,
-            geometry: x.geometry,
+            geometry: detailTracks[x.id] || x.geometry,
             properties: { id: x.id, category: x.category },
           };
         });
@@ -743,7 +811,11 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
       resetAreaChoice();
       restoreMapView();
       syncRouteMarkers();
-      if (!detail) map.on("moveend", syncRouteMarkers);
+      if (!detail) {
+        map.on("moveend", syncRouteMarkers);
+        map.on("moveend", updateTrackDetail);
+        void updateTrackDetail();
+      }
       for (const [key, label] of [
         ["terrain", "Terrain"],
         ["normal", "Normal"],
@@ -841,6 +913,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         window.removeEventListener("elevation-cursor", onElevation);
         window.removeEventListener("elevation-cursor", rememberElevation);
         activePopup?.remove();
+        trackRequest?.abort();
         transportOverlay?.destroy();
         clearAreaControl();
         resize.disconnect();
