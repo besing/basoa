@@ -24,6 +24,7 @@
 			header Content-Type application/gpx+xml*
 		}
 	}
+	header /_astro/spain-overview.*.json >Cache-Control "public, max-age=31536000, immutable"
 	handle /live/ {
 		reverse_proxy 127.0.0.1:8001
 	}

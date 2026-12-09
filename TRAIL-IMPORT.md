@@ -29,6 +29,16 @@ Without that flag, bootstrap loads the bundled FEDME catalogue. For an existing 
 
 The current Render deploy on pushes to `main` runs Django schema migrations at service startup. It does not import catalogue rows or publish media. Adding trails under the existing schema is a data release and usually needs no new migration file.
 
+### Refresh the Spain map overview
+
+Export `/api/v1/outings/?nationwide=true&include=map` from the target catalogue with an unfiltered query. Use the same database that will serve the published routes so the overview has the correct outing IDs.
+
+```sh
+python3 scripts/build_spain_overview.py /path/to/nationwide-map-export.json
+```
+
+Include the regenerated `frontend/src/assets/spain-overview.json` in the next application build, including when a geometry edit keeps the route count the same. The build hashes the overview URL. If the published count differs from the live catalogue, the map uses the live API until the overview is refreshed.
+
 Automate promotion of the reviewed catalogue release from CI. Use the same versioned inputs as local testing, including a manifest with source versions, checksums, expected counts and explicit withdrawals. Avoid restoring the local database over production because that would also carry local IDs and unrelated records. A release job can update catalogue data by stable source ID, keep existing production outing IDs and URLs, and preserve production accounts, sessions and caches.
 
 Proposed deployment sequence

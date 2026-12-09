@@ -3,3 +3,4 @@ dist
 .astro
 playwright-report
 test-results
+src/assets/spain-overview.json

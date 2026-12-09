@@ -26,6 +26,7 @@ import RouteShape from "../components/RouteShape.astro";
 import MapCanvas from "../components/MapCanvas.astro";
 import Base from "../layouts/Base.astro";
 import { api } from "../server/django-api";
+import overviewUrl from "../assets/spain-overview.json?url";
 const params = new URLSearchParams(Astro.url.searchParams);
 applyRouteSliders(Astro.url.searchParams, params);
 let result: any;
@@ -365,6 +366,21 @@ const pageUrl = (page: number) => {
   </p>
   <section
     data-map
+    data-overview={
+      nationwide &&
+      result &&
+      ![...query.keys()].some(
+        (key) =>
+          ["trail_query", "location", "lat", "lon"].includes(key) ||
+          key.startsWith("min_") ||
+          key.startsWith("max_"),
+      ) &&
+      !circular &&
+      query.get("public_transport_only") === "false"
+        ? overviewUrl
+        : undefined
+    }
+    data-overview-count={result?.count}
     data-country={nationwide ? "" : undefined}
     data-center={
       nationwide

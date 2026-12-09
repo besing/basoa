@@ -54,30 +54,26 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
   window.addEventListener("search-preview", rememberPreview);
   async function initialize() {
     try {
-      const response = await fetch(section.dataset.endpoint!, {
-        signal: AbortSignal.timeout(15000),
-      }).catch(() => null);
-      if (
-        !response?.ok &&
-        !section.dataset.center &&
-        !section.hasAttribute("data-country")
-      )
-        throw Error("The route map is unavailable.");
-      const data = response?.ok ? await response.json() : { results: [] };
-      const detail = section.dataset.detail
-        ? JSON.parse(section.dataset.detail)
-        : null;
-      let records = detail
-        ? [{ ...detail, geometry: data }]
-        : (latestResults || data).map_results ||
-          (latestResults || data).results;
-      if (
-        !detail &&
-        section.dataset.ids &&
-        JSON.stringify(records.map((x: any) => x.id)) !== section.dataset.ids
-      )
-        throw Error("Results changed. Reload this page to update the map.");
-      if (!detail) rememberRouteGeometries(records);
+      const request = async (url: string) =>
+        fetch(url, { signal: AbortSignal.timeout(15000) }).catch(() => null);
+      const loadRoutes = async () => {
+        if (section.dataset.overview) {
+          const overview = await request(section.dataset.overview);
+          const data = await overview?.json().catch(() => null);
+          if (
+            overview?.ok &&
+            data?.count === Number(section.dataset.overviewCount)
+          )
+            return { ok: true, data, overview: true };
+        }
+        const response = await request(section.dataset.endpoint!);
+        return {
+          ok: Boolean(response?.ok),
+          data: response?.ok ? await response.json() : { results: [] },
+          overview: false,
+        };
+      };
+      const routeRequest = loadRoutes();
       const ml = await import("maplibre-gl");
       ml.setWorkerUrl(workerUrl);
       const raster = (url: string, attribution: string) => ({
@@ -119,15 +115,49 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         style: styles.terrain,
         attributionControl: { compact: false },
       });
+      let styleReady = false;
+      map.once("style.load", () => {
+        styleReady = true;
+      });
+      if (nationwide) fitSearch();
+      const { ok, data, overview } = await routeRequest;
+      if (latestPreview) {
+        center = latestPreview.center;
+        radius = latestPreview.radius;
+        nationwide = latestPreview.nationwide;
+      }
+      if (
+        !ok &&
+        !section.dataset.center &&
+        !section.hasAttribute("data-country")
+      )
+        throw Error("The route map is unavailable.");
+      const detail = section.dataset.detail
+        ? JSON.parse(section.dataset.detail)
+        : null;
+      let records = detail
+        ? [{ ...detail, geometry: data }]
+        : (latestResults || data).map_results ||
+          (latestResults || data).results;
+      if (
+        !detail &&
+        section.dataset.ids &&
+        JSON.stringify(records.map((x: any) => x.id)) !== section.dataset.ids
+      )
+        throw Error("Results changed. Reload this page to update the map.");
+      if (!detail) rememberRouteGeometries(records);
+      let usingOverview = overview && !latestResults;
       let loadTimedOut = false;
       loadingTimeout = setTimeout(() => {
         loadTimedOut = true;
         showFailure("The map is taking too long to load.");
       }, 20000);
-      map.once("load", () => {
+      const finishMapLoad = () => {
         finishLoading();
         if (loadTimedOut) status.textContent = "";
-      });
+      };
+      if (map.loaded()) finishMapLoad();
+      else map.once("idle", finishMapLoad);
       if (
         (center || nationwide) &&
         !(latestResults || data).parameters?.trail_query
@@ -235,7 +265,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         updateRouteOpacity();
       }
       let activePopup: import("maplibre-gl").Popup | null = null;
-      function showRoute(x: any, marker?: HTMLButtonElement) {
+      function showRoute(x: any, marker?: HTMLButtonElement, hydrated = false) {
         activePopup?.remove();
         highlight(x.id);
         const content = document.createElement("div");
@@ -268,7 +298,9 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         const metrics = document.createElement("div");
         metrics.className = "route-popup-metrics";
         metrics.append(distance, vertical);
-        content.append(title, meta, metrics, details);
+        content.append(title);
+        if (!usingOverview || hydrated) content.append(meta, metrics);
+        content.append(details);
         for (const notice of x.notices || []) {
           const text = document.createElement("p");
           text.className = "notice";
@@ -284,6 +316,16 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           .setDOMContent(content)
           .addTo(map);
         fitPopupInsideMap(activePopup, map, 460, x.geometry.coordinates);
+        if (usingOverview && !hydrated) {
+          const popup = activePopup;
+          void request(`/api/v1/outings/${x.id}/`)
+            .then((response) => (response?.ok ? response.json() : null))
+            .then((info) => {
+              if (info && activePopup === popup && popup.isOpen())
+                showRoute({ ...x, ...info }, marker, true);
+            })
+            .catch(() => {});
+        }
         content.tabIndex = -1;
         content.focus({ preventScroll: true });
         content.addEventListener("keydown", (event) => {
@@ -547,7 +589,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           routeColors.Other,
         ],
       ];
-      map.on("style.load", () => {
+      const addRouteLayers = () => {
         // Indigo separates the basemap hiking network from FEDME colors and brown contours.
         if (map.getLayer("road_hiking"))
           map.setPaintProperty("road_hiking", "line-color", "#626b9b");
@@ -626,7 +668,9 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         });
         updateRouteOpacity();
         radiusVisibility();
-      });
+      };
+      map.on("style.load", addRouteLayers);
+      if (styleReady || map.isStyleLoaded()) addRouteLayers();
       map.on("click", (event) => {
         if (
           map.getLayer("walk") &&
@@ -747,6 +791,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
         activePopup?.remove();
         highlight(null);
         hoveredRoute = null;
+        usingOverview = false;
         nameSearch = Boolean(
           (event as CustomEvent).detail.parameters?.trail_query,
         );
@@ -804,7 +849,7 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
       window.addEventListener("pageshow", (event) => {
         if (event.persisted) map.resize();
       });
-      if (!response?.ok && !latestResults) {
+      if (!ok && !latestResults) {
         showFailure("The trails could not be loaded on the map.");
       } else {
         status.textContent = "";
