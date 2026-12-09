@@ -179,6 +179,8 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
                 ? ""
                 : new URL(section.dataset.endpoint!, location.origin).search,
               detail ? detail.public_transport?.map_features || [] : undefined,
+              () => Boolean(detail) || showsTrailheads(),
+              styleReady,
             )
           : null;
       if (!detail && latestResults?.parameters)
@@ -369,11 +371,14 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
           Math.min(center.distanceTo(top), center.distanceTo(bottom)) / 1000
         );
       }
+      function showsTrailheads() {
+        return viewportRadiusKm() <= 20;
+      }
       function syncRouteMarkers() {
         const view = map.getBounds();
         const visible = detail
           ? records
-          : viewportRadiusKm() <= 20
+          : showsTrailheads()
             ? records.filter((route: any) =>
                 view.contains([
                   route.trailhead.longitude,

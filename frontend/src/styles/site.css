@@ -1160,6 +1160,13 @@ nav[aria-label="Result pages"] {
   min-height: 40px;
   justify-content: center;
 }
+.transport-overlay-control:has(button:disabled) {
+  pointer-events: auto;
+}
+.transport-overlay-control button:disabled {
+  pointer-events: none;
+  opacity: 0.55;
+}
 .transport-overlay-control button[aria-pressed="true"] {
   background: var(--forest);
   color: white;

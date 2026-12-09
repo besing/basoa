@@ -221,8 +221,13 @@ test("unclassified routes use purple markers without an Other legend entry", asy
 test("transport groups show an icon and expand into stops when zoomed", async ({
   page,
 }) => {
-  await page.route("**/api/v1/transport-stops/?**", (route) =>
-    route.fulfill({
+  let stopRequests = 0;
+  await page.route("**/api/v1/transport-stops/?**", (route) => {
+    stopRequests++;
+    expect(new URL(route.request().url()).searchParams.has("bounds")).toBe(
+      true,
+    );
+    return route.fulfill({
       json: {
         type: "FeatureCollection",
         features: [0, 1, 2].map((i) => ({
@@ -247,14 +252,31 @@ test("transport groups show an icon and expand into stops when zoomed", async ({
         })),
         transport_data: { status: "loaded" },
       },
-    }),
-  );
+    });
+  });
   await page.goto("/?location=bilbao");
-  await page
-    .getByRole("button", { name: "Public transport", exact: true })
-    .click();
+  const toggle = page.getByRole("button", {
+    name: "Public transport",
+    exact: true,
+  });
+  await expect(toggle).toBeDisabled();
+  await expect(page.locator(".transport-overlay-control")).toHaveAttribute(
+    "title",
+    "Zoom in to see the public transport network.",
+  );
+  const mapCanvas = page.locator(".maplibregl-canvas");
+  await mapCanvas.press("+");
+  await expect(toggle).toBeEnabled();
+  expect(stopRequests).toBe(0);
+  await toggle.click();
   const group = page.locator(".transport-map-marker.is-cluster").first();
   await expect(group).toBeVisible();
+  await mapCanvas.press("-");
+  await expect(toggle).toBeDisabled();
+  await expect(page.locator(".transport-map-marker")).toHaveCount(0);
+  await mapCanvas.press("+");
+  await expect(group).toBeVisible();
+  expect(stopRequests).toBe(1);
   await expect(group.locator("svg")).toBeVisible();
   await expect(group).toHaveText("");
   await group.click();

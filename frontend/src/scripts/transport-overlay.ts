@@ -72,12 +72,13 @@ export function createTransportOverlay(
   ml: any,
   section: HTMLElement,
   initialQuery: string,
-  initialFeatures?: Feature[],
+  initialFeatures: Feature[] | undefined,
+  canShowStops: () => boolean,
+  initialStyleReady: boolean,
 ) {
-  let enabled =
-    initialFeatures !== undefined ||
-    new URLSearchParams(initialQuery).get("public_transport_only") === "true";
-  let lastTransportFilter = enabled;
+  let enabled = initialFeatures !== undefined;
+  let available = canShowStops();
+  const visible = () => enabled && available;
   let selected: number | null = null;
   function membershipQuery(value: string) {
     const params = new URLSearchParams(value);
@@ -86,6 +87,8 @@ export function createTransportOverlay(
     return params.toString();
   }
   let query = membershipQuery(initialQuery);
+  let loadedArea: import("maplibre-gl").LngLatBounds | undefined;
+  let pendingArea: import("maplibre-gl").LngLatBounds | undefined;
   let loadedQuery = initialFeatures !== undefined ? query : "";
   let features: Feature[] = initialFeatures || [];
   const madridDay = () =>
@@ -102,8 +105,14 @@ export function createTransportOverlay(
   toggle.type = "button";
   toggle.innerHTML = modeIcon("train");
   toggle.setAttribute("aria-label", "Public transport");
-  toggle.title = "Public transport";
-  toggle.setAttribute("aria-pressed", String(enabled));
+  function updateToggle() {
+    toggle.disabled = !available;
+    control.title = available
+      ? ""
+      : "Zoom in to see the public transport network.";
+    toggle.setAttribute("aria-pressed", String(visible()));
+  }
+  updateToggle();
   const message = document.createElement("span");
   message.className = "transport-overlay-message";
   message.setAttribute("role", "status");
@@ -132,7 +141,7 @@ export function createTransportOverlay(
     clearMarkers();
     const source = map.getSource("transport-stops") as
       GeoJSONSource | undefined;
-    if (source) void source.setData(enabled ? collection() : empty());
+    if (source) void source.setData(visible() ? collection() : empty());
   }
   function showStop(feature: Feature, button: HTMLButtonElement) {
     popup?.remove();
@@ -198,7 +207,7 @@ export function createTransportOverlay(
   }
   function render() {
     if (
-      !enabled ||
+      !visible() ||
       !map.getSource("transport-stops") ||
       !map.isSourceLoaded("transport-stops")
     )
@@ -268,7 +277,7 @@ export function createTransportOverlay(
     if (map.getSource("transport-stops")) return;
     map.addSource("transport-stops", {
       type: "geojson",
-      data: enabled ? collection() : empty(),
+      data: visible() ? collection() : empty(),
       cluster: true,
       clusterRadius: 45,
       clusterMaxZoom: 13,
@@ -287,11 +296,17 @@ export function createTransportOverlay(
     });
   }
   async function load() {
-    if (!enabled) return;
+    if (!visible()) return;
+    const view = map.getBounds();
+    const coversView = (area?: import("maplibre-gl").LngLatBounds) =>
+      area?.contains(view.getSouthWest()) && area.contains(view.getNorthEast());
+    if (coversView(pendingArea)) return;
     if (
-      loadedQuery === query &&
-      loadedDay === madridDay() &&
-      Date.now() - loadedAt < 300_000
+      initialFeatures !== undefined ||
+      (loadedQuery === query &&
+        coversView(loadedArea) &&
+        loadedDay === madridDay() &&
+        Date.now() - loadedAt < 300_000)
     ) {
       message.textContent = features.length
         ? ""
@@ -302,13 +317,32 @@ export function createTransportOverlay(
     const request = ++generation;
     controller?.abort();
     controller = new AbortController();
+    const dx = (view.getEast() - view.getWest()) / 3;
+    const dy = (view.getNorth() - view.getSouth()) / 3;
+    const area = new ml.LngLatBounds(
+      [
+        Math.max(-180, view.getWest() - dx),
+        Math.max(-90, view.getSouth() - dy),
+      ],
+      [Math.min(180, view.getEast() + dx), Math.min(90, view.getNorth() + dy)],
+    );
+    pendingArea = area;
     message.textContent = "Loading stops…";
     try {
       const params = new URLSearchParams(query);
       params.delete("include");
       params.delete("page");
+      params.set(
+        "bounds",
+        [area.getWest(), area.getSouth(), area.getEast(), area.getNorth()]
+          .map((value) => value.toFixed(5))
+          .join(","),
+      );
       const response = await fetch(`/api/v1/transport-stops/?${params}`, {
-        signal: controller.signal,
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(15000),
+        ]),
       });
       if (!response.ok) throw Error();
       const data = await response.json();
@@ -325,6 +359,7 @@ export function createTransportOverlay(
         },
       }));
       loadedQuery = query;
+      loadedArea = area;
       loadedDay = madridDay();
       loadedAt = Date.now();
       selectedStatus = data.transport_data?.status;
@@ -341,25 +376,51 @@ export function createTransportOverlay(
       )
         return;
       message.textContent = "Stops unavailable. Toggle off/on to retry.";
+    } finally {
+      if (request === generation) pendingArea = undefined;
     }
   }
-  toggle.onclick = () => {
-    enabled = !enabled;
-    toggle.setAttribute("aria-pressed", String(enabled));
+  function hideStops() {
+    generation++;
+    controller?.abort();
+    pendingArea = undefined;
     popup?.remove();
+    updateSource();
+    message.textContent = "";
+  }
+  toggle.onclick = () => {
+    if (!available) return;
+    enabled = !enabled;
+    updateToggle();
     if (enabled) void load();
-    else {
-      generation++;
-      controller?.abort();
-      clearMarkers();
-      updateSource();
-      message.textContent = "";
-    }
+    else hideStops();
   };
+  function updateViewport() {
+    const next = canShowStops();
+    if (next !== available) {
+      available = next;
+      updateToggle();
+      if (!available) hideStops();
+      else if (enabled) {
+        void load();
+        return;
+      }
+    }
+    if (visible() && initialFeatures === undefined) {
+      const view = map.getBounds();
+      if (
+        !loadedArea?.contains(view.getSouthWest()) ||
+        !loadedArea.contains(view.getNorthEast())
+      )
+        void load();
+    }
+    render();
+  }
   map.on("style.load", styleLoaded);
   map.on("idle", render);
-  map.on("moveend", render);
-  if (map.isStyleLoaded()) styleLoaded();
+  map.on("moveend", updateViewport);
+  map.on("resize", updateViewport);
+  if (initialStyleReady || map.isStyleLoaded()) styleLoaded();
   void load();
   return {
     select(id: number | null) {
@@ -392,15 +453,12 @@ export function createTransportOverlay(
       generation++;
       controller?.abort();
       features = [];
+      pendingArea = undefined;
+      loadedArea = undefined;
       loadedQuery = "";
       selected = null;
       popup?.remove();
       updateSource();
-      if (parameters.public_transport_only && !lastTransportFilter) {
-        enabled = true;
-        toggle.setAttribute("aria-pressed", "true");
-      }
-      lastTransportFilter = Boolean(parameters.public_transport_only);
       if (enabled) void load();
     },
     destroy() {
@@ -410,7 +468,8 @@ export function createTransportOverlay(
       clearMarkers();
       control.remove();
       map.off("idle", render);
-      map.off("moveend", render);
+      map.off("moveend", updateViewport);
+      map.off("resize", updateViewport);
       map.off("style.load", styleLoaded);
     },
   };
