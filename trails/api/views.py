@@ -106,7 +106,10 @@ def search(request):
         from django.contrib.gis.db.models import MultiLineStringField
         from django.db.models import F, Func, Value
         # Display simplification only; full source tracks and distance filters remain unchanged.
-        mapped = records.select_related(None).select_related('trail').only(
+        mapped = records.alias(
+            transport_geometry_hash=F('transport_geometry_hash'),
+            transport_snapshot_hash=F('transport_snapshot_hash'),
+        ).select_related(None).select_related('trail').only(
             'id', 'name', 'route_shape', 'walking_length_m', 'walking_start', 'trail_id',
             'trail__id', 'trail__route_code', 'trail__category', 'trail__track_ascent_m',
             'trail__track_descent_m', 'trail__track_elevation_min_m', 'trail__track_elevation_max_m'
@@ -148,7 +151,8 @@ def detail(request, pk):
 @extend_schema(responses=TrackSerializer)
 @api_view(["GET"])
 def track(request, pk):
-    return Response(TrackSerializer(present(get_outing(pk), True)["geometry"]).data)
+    shape = get_outing(pk).geometry
+    return Response(TrackSerializer({"type": "MultiLineString", "coordinates": shape.coords}).data)
 
 
 @extend_schema(responses=WeatherSerializer)
