@@ -1,7 +1,11 @@
+from pathlib import Path
+
+from django.conf import settings
 from django.contrib import admin
 from django.http import JsonResponse
 from django.db import connection, DatabaseError
-from django.urls import path
+from django.urls import path, re_path
+from django.views.static import serve
 from trails import views
 from trails.api import views as api
 from trails.api import locations, transport
@@ -44,3 +48,12 @@ urlpatterns = [
     path("process-health/", process_health, name="process-health"),
     path("admin/", admin.site.urls),
 ]
+
+if settings.DEBUG:
+    urlpatterns += [
+        re_path(
+            r"^photos/(?P<path>[a-f0-9]{64}\.webp)$",
+            serve,
+            {"document_root": Path(__file__).resolve().parents[1] / ".local/trail-photos/objects"},
+        ),
+    ]

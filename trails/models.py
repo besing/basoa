@@ -32,6 +32,7 @@ class Trail(models.Model):
 
 
 class Outing(models.Model):
+    photos = models.JSONField(default=list, blank=True)
     public_transport = models.JSONField(default=dict, blank=True)
     route_shape = models.CharField(max_length=12, default="unknown")
     quality_flags = models.JSONField(default=list, blank=True)

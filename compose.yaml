@@ -20,6 +20,7 @@ x-django: &django
     - ./basoa:/app/basoa
     - ./manage.py:/app/manage.py:ro
     - ./assets/data:/app/assets/data:ro
+    - ./.local/trail-photos:/app/.local/trail-photos:ro
 
 services:
   db:

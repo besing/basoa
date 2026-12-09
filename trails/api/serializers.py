@@ -101,7 +101,20 @@ class SearchResponseSerializer(serializers.Serializer):
     map_results = MapOutingSerializer(many=True, required=False)
 
 
+class OutingPhotoSerializer(serializers.Serializer):
+    url = serializers.URLField()
+    source_url = serializers.URLField()
+    caption = serializers.CharField()
+    author = serializers.CharField()
+    license = serializers.CharField()
+    license_url = serializers.URLField(allow_blank=True)
+    capture_date = serializers.CharField(allow_blank=True)
+    width = serializers.IntegerField()
+    height = serializers.IntegerField()
+
+
 class DetailSerializer(OutingSerializer):
+    photos = OutingPhotoSerializer(many=True)
     circular = serializers.BooleanField()
     elevation = serializers.DictField()
     difficulty = serializers.CharField(allow_null=True)

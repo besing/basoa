@@ -130,6 +130,7 @@ def detail(request, pk):
     result["public_transport"]["map_features"] = station_features([(outing.pk, result["public_transport"])])
     params = urlencode({"api": 1, "destination": f"{outing.walking_start.y},{outing.walking_start.x}", "travelmode": "driving"})
     result.update({
+        "photos": outing.photos,
         "circular": len(outing.geometry) == 1 and outing.geometry[0].closed,
         "elevation": outing_elevation(outing), "difficulty": outing.difficulty or None,
         "surface": outing.surface or None, "duration": outing.duration_label or None,
