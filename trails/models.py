@@ -8,8 +8,20 @@ class Trail(models.Model):
         GR = "GR", "Gran Recorrido"
         PR = "PR", "Pequeño Recorrido"
         SL = "SL", "Sendero Local"
+        CN = "CN", "Camino Natural"
+        VV = "VV", "Vía Verde"
+        CS = "CS", "Camino de Santiago"
+        CD = "CD", "Camino del Cid"
+        CG = "CG", "Caminos a Guadalupe"
+        PN = "PN", "Parque Nacional"
 
     source_id = models.CharField(max_length=100, unique=True)
+    equivalent_to = models.ForeignKey(
+        "self", on_delete=models.PROTECT, null=True, blank=True, related_name="equivalent_sources",
+    )
+    walking_use = models.CharField(max_length=12, blank=True)
+    suitability_url = models.URLField(blank=True)
+    published_surface = models.CharField(max_length=200, blank=True)
     name = models.CharField(max_length=300)
     route_code = models.CharField(max_length=30, blank=True, db_index=True)
     start_province = models.ForeignKey(

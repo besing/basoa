@@ -15,24 +15,32 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument('--dry-run', action='store_true')
+        parser.add_argument('--source-id', action='append', dest='source_ids')
 
     @transaction.atomic
     def handle(self, *args, **options):
         created = updated = 0
-        for trail in Trail.objects.select_for_update().annotate(length=Length('geometry')).order_by('pk'):
+        trails = (Trail.objects.filter(equivalent_to__isnull=True)
+                  .select_for_update().annotate(length=Length('geometry')).order_by('pk'))
+        if options['source_ids']:
+            trails = trails.filter(source_id__in=options['source_ids'])
+        for trail in trails:
             shape = 'circular' if returns_to_trailhead(trail.geometry) else 'linear'
             flags = []
             if trail.track_ascent_m is None:
                 flags.append('Elevation unavailable')
             if len(trail.geometry) > 1:
                 flags.append('Multiple track sections')
-            if not trail.route_code:
+            if trail.category in {'GR', 'PR', 'SL'} and not trail.route_code:
                 flags.append('Route code unavailable')
             if trail.published_length_m is None:
                 flags.append('Published length unavailable')
             if trail.source_id in {'PRBI0033_00E000_0', 'PRBI0034_00E000_0', 'PRBI0220_00E000_0'}:
                 flags.append('Route data needs review')
-            defaults = dict(name=trail.name.partition('. ')[2] or trail.name,
+            name = trail.name
+            if trail.category in {'GR', 'PR', 'SL'}:
+                name = trail.name.partition('. ')[2] or trail.name
+            defaults = dict(name=name,
                 geometry=trail.geometry, walking_start=Point(*trail.geometry[0][0], srid=4326),
                 walking_length_m=round(trail.length.m), route_shape=shape, quality_flags=flags,
                 return_plan=CIRCULAR_RETURN_PLAN if shape == 'circular' else LINEAR_RETURN_PLAN)

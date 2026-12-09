@@ -122,8 +122,16 @@ class OutingTests(TestCase):
         trail = self.outing.trail
         trail.track_point_elevations_m = [[100.25, 120, 110]]
         trail.save()
+        from trails.elevation_data import MAPA_ELEVATION_ARCHIVE
+        self.outing.elevation_source = MAPA_ELEVATION_ARCHIVE
+        self.outing.save(update_fields=["elevation_source"])
         response = self.client.get(reverse("outing-gpx", args=[self.outing.pk]))
-        elevations = ET.fromstring(response.content).findall(".//{*}trkpt/{*}ele")
+        document = ET.fromstring(response.content)
+        self.assertIn("© Ministerio de Agricultura", document.findtext(".//{*}metadata/{*}desc"))
+        self.assertIn(MAPA_ELEVATION_ARCHIVE, [
+            link.attrib["href"] for link in document.findall(".//{*}metadata/{*}link")
+        ])
+        elevations = document.findall(".//{*}trkpt/{*}ele")
         self.assertEqual([element.text for element in elevations], ["100.25", "120", "110"])
 
     def test_catalogue_outing_uses_only_imported_elevation(self):

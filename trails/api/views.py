@@ -9,11 +9,13 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
 from trails.forms import ORIGINS
-from trails.catalogue import display_name
 from trails.transport.grouping import station_features
 from trails.elevation_data import track_elevation_summary
 from trails.models import Outing
-from trails.services import active_notices, outing_elevation, nearby_outings
+from trails.services import (
+    active_notices, nearby_outings, outing_elevation, outing_name, outing_networks,
+    with_equivalent_sources,
+)
 from trails.weather import weather_for
 from trails.transport.presentation import with_transport_hash, filter_transport, outing_transport, catalogue_status
 from .serializers import (SearchSerializer, OriginSerializer, SearchResponseSerializer, DetailSerializer, TrackSerializer, WeatherSerializer, ElevationProfileSerializer)
@@ -27,10 +29,11 @@ def present(outing, geometry=False):
     ascent, descent, _, _ = track_elevation_summary(outing.trail)
     result = {
         "public_transport": outing_transport(outing),
-        "id": outing.pk, "name": display_name(outing.name), "route_code": outing.trail.route_code,
+        "id": outing.pk, "name": outing_name(outing), "route_code": outing.trail.route_code,
         "walking_distance_m": outing.walking_length_m,
         "category": outing.trail.category,
         "source_id": outing.trail.source_id,
+        "networks": outing_networks(outing),
         "ascent_m": ascent,
         "descent_m": descent,
         "route_distance_m": outing.route_distance.m if hasattr(outing, 'route_distance') else None,
@@ -53,8 +56,8 @@ def present(outing, geometry=False):
 
 def present_map(outing):
     ascent, descent, _, _ = track_elevation_summary(outing.trail)
-    return dict(id=outing.pk, name=display_name(outing.name), route_code=outing.trail.route_code,
-                category=outing.trail.category, route_shape=outing.route_shape,
+    return dict(id=outing.pk, name=outing_name(outing), route_code=outing.trail.route_code,
+                category=outing.trail.category, networks=outing_networks(outing), route_shape=outing.route_shape,
                 walking_distance_m=outing.walking_length_m, ascent_m=ascent, descent_m=descent,
                 trailhead=dict(latitude=outing.walking_start.y, longitude=outing.walking_start.x),
                 notices=[dict(summary=n.summary, source_url=n.source_url) for n in outing.trail.current_notices],
@@ -79,6 +82,7 @@ def search(request):
     records = with_transport_hash(nearby_outings(
         origin, values["radius_km"], values["circular_only"] and not trail_query, trail_query,
     ))
+    records = with_equivalent_sources(records)
     if not trail_query and values["public_transport_only"]:
         records = filter_transport(records)
     if values.get("include") != "geometry":
@@ -121,14 +125,17 @@ def search(request):
     return Response(SearchResponseSerializer(payload).data)
 
 
-def get_outing(pk):
-    return get_object_or_404(with_transport_hash(Outing.objects.select_related("trail__start_province")), pk=pk)
+def get_outing(pk, *, include_sources=False):
+    records = with_transport_hash(Outing.objects.select_related("trail__start_province"))
+    if include_sources:
+        records = with_equivalent_sources(records)
+    return get_object_or_404(records, pk=pk)
 
 
 @extend_schema(responses=DetailSerializer)
 @api_view(["GET"])
 def detail(request, pk):
-    outing = get_outing(pk)
+    outing = get_outing(pk, include_sources=True)
     result = present(outing)
     result["public_transport"] = outing_transport(outing, detail=True)
     result["public_transport"]["map_features"] = station_features([(outing.pk, result["public_transport"])])
@@ -137,10 +144,15 @@ def detail(request, pk):
         "photos": outing.photos,
         "circular": outing.route_shape == "circular",
         "elevation": outing_elevation(outing), "difficulty": outing.difficulty or None,
-        "surface": outing.surface or None, "duration": outing.duration_label or None,
+        "surface": outing.surface or outing.trail.published_surface or None, "duration": outing.duration_label or None,
+        "walking_use": outing.trail.walking_use or None,
         "notices": list(active_notices().filter(trail=outing.trail).values("summary", "source_url")),
         "source": {"url": outing.trail.source_url, "attribution": outing.trail.attribution,
                    "id": outing.trail.source_id, "edited_on": outing.trail.source_date},
+        "additional_sources": [
+            {"url": source.source_url, "attribution": source.attribution, "id": source.source_id}
+            for source in outing.trail.equivalent_sources.all()
+        ],
         "maps_url": f"https://www.google.com/maps/dir/?{params}",
         "osm_url": f"https://www.openstreetmap.org/?mlat={outing.walking_start.y}&mlon={outing.walking_start.x}#map=16/{outing.walking_start.y}/{outing.walking_start.x}",
         "gpx_url": f"/outings/{outing.pk}/track.gpx",

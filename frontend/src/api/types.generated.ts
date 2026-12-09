@@ -199,6 +199,7 @@ export interface components {
       route_code: string;
       category: string;
       source_id: string;
+      networks: string[];
       ascent_m: number | null;
       descent_m: number | null;
       walking_distance_m: number;
@@ -227,10 +228,14 @@ export interface components {
       };
       difficulty: string | null;
       surface: string | null;
+      walking_use: string | null;
       duration: string | null;
       source: {
         [key: string]: unknown;
       };
+      additional_sources: {
+        [key: string]: unknown;
+      }[];
       maps_url: string;
       osm_url: string;
       gpx_url: string;
@@ -283,6 +288,7 @@ export interface components {
       name: string;
       route_code: string;
       category: string;
+      networks: string[];
       route_shape: string;
       walking_distance_m: number;
       ascent_m: number | null;
@@ -319,6 +325,7 @@ export interface components {
       route_code: string;
       category: string;
       source_id: string;
+      networks: string[];
       ascent_m: number | null;
       descent_m: number | null;
       walking_distance_m: number;

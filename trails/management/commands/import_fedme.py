@@ -105,7 +105,7 @@ class Command(BaseCommand):
                 category = str(values["tipo"] or "").strip().upper()
                 if (
                     not identifier or len(identifier) > 100 or identifier in seen
-                    or not name or len(name) > 300 or category not in Trail.Category.values
+                    or not name or len(name) > 300 or category not in (Trail.Category.GR, Trail.Category.PR, Trail.Category.SL)
                 ):
                     raise CommandError(f"{layer.name}, feature {feature.fid}: invalid or duplicate trail metadata.")
                 geom = feature.geom
@@ -137,7 +137,7 @@ class Command(BaseCommand):
                     name=name, category=category, geometry=geometry,
                     published_length_m=round(length * 1000) if length is not None else None,
                     source_url=source_url, source_date=source_date(values.get("fecha_edi")),
-                    attribution="Derived from Senderos FEDME · CC BY 4.0 FEDME",
+                    attribution="Obra derivada de FEDME 2020-2026 CC-BY 4.0 FEDME",
                     track_point_elevations_m=elevations,
                     **dict(zip(ELEVATION_FIELDS, elevation_summary(elevations))),
                 ))

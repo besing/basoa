@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404
 from django.utils.http import content_disposition_header
 from django.utils.text import slugify
 from django.views.decorators.http import require_safe
+from .elevation_data import elevation_attribution
 from .models import Outing
 from .services import active_notices
 
@@ -23,11 +24,19 @@ def gpx(request, pk):
     })
     metadata = ET.SubElement(root, "metadata")
     ET.SubElement(metadata, "name").text = outing.name
-    ET.SubElement(metadata, "desc").text = outing.trail.attribution
-    ET.SubElement(metadata, "link", {"href": outing.trail.source_url})
+    elevations = outing.trail.track_point_elevations_m if outing.geometry == outing.trail.geometry else []
+    credits = [(outing.trail.source_url, outing.trail.attribution)]
+    credits.extend(outing.trail.equivalent_sources.values_list("source_url", "attribution"))
+    if elevations and (attribution := elevation_attribution(outing.elevation_source)):
+        credits.append((outing.elevation_source, attribution))
+    ET.SubElement(metadata, "desc").text = "\n".join(credit for _, credit in credits)
+    for url, credit in credits:
+        link = ET.SubElement(metadata, "link", {"href": url})
+        ET.SubElement(link, "text").text = credit
+    if any("CC BY 4.0" in credit or "CC-BY 4.0" in credit for _, credit in credits):
+        ET.SubElement(metadata, "link", {"href": "https://creativecommons.org/licenses/by/4.0/"})
     track = ET.SubElement(root, "trk")
     ET.SubElement(track, "name").text = outing.name
-    elevations = outing.trail.track_point_elevations_m if outing.geometry == outing.trail.geometry else []
     for index, line in enumerate(outing.geometry):
         segment = ET.SubElement(track, "trkseg")
         heights = elevations[index] if index < len(elevations) else []

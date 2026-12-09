@@ -54,7 +54,7 @@ class Command(BaseCommand):
             update_fields=["name", "community_code", "community", "boundary"],
         )
         updates = []
-        for trail in Trail.objects.only("id", "source_id", "route_code").iterator():
+        for trail in Trail.objects.filter(category__in=["GR", "PR", "SL"]).only("id", "source_id", "route_code").iterator():
             code = route_code(trail.source_id)
             if trail.route_code != code:
                 trail.route_code = code

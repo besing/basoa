@@ -1,6 +1,10 @@
 ---
 import { transportModeLinks } from "../../scripts/public-transport";
-import { routeColor, routeShapeBadge } from "../../scripts/route-symbols";
+import {
+  networkLabels,
+  routeColor,
+  routeShapeBadge,
+} from "../../scripts/route-symbols";
 import OutingPhotoGallery from "../../components/OutingPhotoGallery.astro";
 import MapCanvas from "../../components/MapCanvas.astro";
 import Base from "../../layouts/Base.astro";
@@ -57,8 +61,21 @@ const measurement = (value: any, suffix = " m") =>
                 {outing.province && " · "}
               </>
             )}
+            {(outing.networks ?? []).map((network: string) => (
+              <span
+                class="route-code"
+                style={{ backgroundColor: routeColor(network) }}
+                data-category={network}
+              >
+                {networkLabels[network]}
+              </span>
+            ))}
+            {(outing.networks ?? []).length > 0 && outing.province && " · "}
             {outing.province}
           </p>
+          {outing.surface && (
+            <p class="trail-meta">{outing.surface}</p>
+          )}
           {qualityFlags.length > 0 && (
             <div class="tags">
               {qualityFlags.map((flag: string) => (
@@ -77,21 +94,21 @@ const measurement = (value: any, suffix = " m") =>
       </div>
       <dl class="route-facts">
         <div>
-          <dt>Walking distance</dt>
+          <dt>{outing.route_shape === "network" ? "Mapped trail length" : "Walking distance"}</dt>
           <dd>{(outing.walking_distance_m / 1000).toFixed(2)} km</dd>
         </div>
         <div>
           <dt>Route type</dt>
-          <dd set:html={routeShapeBadge(outing.route_shape) || "Unknown"} />
+          <dd set:html={routeShapeBadge(outing.route_shape) || (outing.route_shape === "network" ? "Trail network" : "Unknown")} />
         </div>
-        <div>
+        {outing.route_shape !== "network" && <div>
           <dt>Ascent / descent</dt>
           <dd>
             {outing.elevation.ascent == null && outing.elevation.descent == null
               ? "Unknown"
               : `${measurement(outing.elevation.ascent)} / ${measurement(outing.elevation.descent)}`}
           </dd>
-        </div>
+        </div>}
         <div>
           <dt>Elevation range</dt>
           <dd>
@@ -193,7 +210,7 @@ const measurement = (value: any, suffix = " m") =>
       <section class="trail-sources">
         <h2>Trail sources</h2>
         <p>
-          FEDME trail ID {outing.source.id}
+          Trail ID {outing.source.id}
           {outing.source.edited_on && (
             <>
               {" · Source edited "}
@@ -204,6 +221,20 @@ const measurement = (value: any, suffix = " m") =>
           )}
         </p>
         <a href={outing.source.url}>{outing.source.attribution}</a>
+        {outing.elevation.source_attribution && (
+          <p>
+            <a href={outing.elevation.source}>
+              {outing.elevation.source_attribution}
+            </a>
+          </p>
+        )}
+        {(outing.additional_sources ?? []).map(
+          (source: { url: string; attribution: string }) => (
+            <p>
+              <a href={source.url}>{source.attribution}</a>
+            </p>
+          ),
+        )}
       </section>
     </>
   )}

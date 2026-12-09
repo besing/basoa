@@ -80,3 +80,27 @@ class CatalogueSearchTests(TestCase):
         next_page=self.client.get('/api/v1/outings/',{**query,'page':2}).json()
         self.assertEqual(len(next_page['results']),5)
         self.assertEqual([r['id'] for r in next_page['map_results']],[r['id'] for r in data['map_results']])
+
+    def test_equivalent_source_is_searchable_with_both_names_and_networks(self):
+        track = self.trail('Primary stage', [[(-2, 43), (-1.99, 43)]], route_code='GR 99')
+        Trail.objects.create(
+            source_id='VV:test', name='Alternate railway name', category='VV',
+            geometry=track.geometry, equivalent_to=track,
+            source_url='https://example.com/greenway', attribution='Greenway publisher',
+        )
+        self.sync()
+        outing = Outing.objects.get(trail=track)
+        self.assertEqual(Outing.objects.count(), 1)
+        for query in ('Via Verde', 'Vía Verde', 'Alternate railway', 'GR 99'):
+            with self.subTest(query=query):
+                data = self.client.get('/api/v1/outings/', {
+                    'lat': 43, 'lon': -2, 'radius_km': 5, 'trail_query': query, 'include': 'map',
+                }).json()
+                self.assertEqual(data['count'], 1)
+                for row in (data['results'][0], data['map_results'][0]):
+                    self.assertEqual(row['id'], outing.pk)
+                    self.assertEqual(row['name'], 'Primary stage · Alternate railway name')
+                    self.assertEqual(row['category'], 'GR')
+                    self.assertEqual(row['networks'], ['VV'])
+        detail = self.client.get(f'/api/v1/outings/{outing.pk}/').json()
+        self.assertEqual(detail['additional_sources'][0]['attribution'], 'Greenway publisher')
