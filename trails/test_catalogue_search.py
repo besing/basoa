@@ -41,6 +41,18 @@ class CatalogueSearchTests(TestCase):
         self.assertEqual(list(Outing.objects.values_list('id',flat=True)),original)
         self.assertEqual(Outing.objects.count(),2)
 
+    def test_nationwide_overview_keeps_short_multipart_tracks(self):
+        sections = [[(-2, 43), (-1.9999, 43)], [(-1.9998, 43), (-1.9997, 43)]]
+        self.trail("Short multipart trail", sections)
+        self.sync()
+
+        response = self.client.get('/api/v1/outings/', {'nationwide': 'true', 'include': 'map'})
+
+        self.assertEqual(response.status_code, 200)
+        geometry = response.json()['map_results'][0]['geometry']
+        self.assertEqual(geometry['type'], 'MultiLineString')
+        self.assertEqual(geometry['coordinates'], [[list(point) for point in line] for line in sections])
+
     def test_multipart_does_not_join_gaps_and_circular_filter_is_optional(self):
         self.trail('gap',[[(-3,43),(-2.5,43)],[(-1.5,43),(-1,43)]])
         self.trail('one-section-near',[[(-2,43),(-1.99,43)],[(-1,44),(-.99,44)]])

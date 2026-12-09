@@ -804,7 +804,11 @@ for (const section of document.querySelectorAll<HTMLElement>("[data-map]")) {
       window.addEventListener("pageshow", (event) => {
         if (event.persisted) map.resize();
       });
-      status.textContent = "";
+      if (!response?.ok && !latestResults) {
+        showFailure("The trails could not be loaded on the map.");
+      } else {
+        status.textContent = "";
+      }
     } catch (error) {
       showFailure(error instanceof Error ? error.message : "Map unavailable.");
     }

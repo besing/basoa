@@ -1,8 +1,12 @@
+import json
+
 from .cache import public_json_cache
 from .route_metrics import filter_route_metrics
 from urllib.parse import urlencode
+from django.contrib.gis.db.models import MultiLineStringField
 from django.contrib.gis.geos import Point
 from django.core.paginator import Paginator, EmptyPage
+from django.db.models import F, Func, TextField, Value
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import api_view
@@ -61,7 +65,7 @@ def present_map(outing):
                 walking_distance_m=outing.walking_length_m, ascent_m=ascent, descent_m=descent,
                 trailhead=dict(latitude=outing.walking_start.y, longitude=outing.walking_start.x),
                 notices=[dict(summary=n.summary, source_url=n.source_url) for n in outing.trail.current_notices],
-                geometry=dict(type='MultiLineString', coordinates=outing.map_geometry.coords))
+                geometry=json.loads(outing.map_geometry))
 
 
 @extend_schema(responses=OriginSerializer(many=True))
@@ -87,7 +91,6 @@ def search(request):
         records = filter_transport(records)
     if values.get("include") != "geometry":
         records = records.defer("geometry")
-    from django.db.models import F
     records = filter_route_metrics(records, {} if trail_query else values)
     from django.db.models.functions import Lower
     records = records.annotate(sort_name=Lower('name'))
@@ -107,20 +110,23 @@ def search(request):
         "results": [present(record, values.get("include") == "geometry") for record in page],
     }
     if values.get('include') == 'map':
-        from django.contrib.gis.db.models import MultiLineStringField
-        from django.db.models import F, Func, Value
-        # Display simplification only; full source tracks and distance filters remain unchanged.
+        if values['nationwide']:
+            # Keep short tracks and multipart sections in the low-zoom overview.
+            shape = Func(F('geometry'), Value(0.002), Value(True), function='ST_Simplify',
+                         output_field=MultiLineStringField(srid=4326))
+        else:
+            shape = Func(F('geometry'), Value(0.00005), function='ST_SimplifyPreserveTopology',
+                         output_field=MultiLineStringField(srid=4326))
+        shape = Func(shape, function='ST_Multi', output_field=MultiLineStringField(srid=4326))
         mapped = records.alias(
             transport_geometry_hash=F('transport_geometry_hash'),
             transport_snapshot_hash=F('transport_snapshot_hash'),
+            weather_status=F('weather_status'),
         ).select_related(None).select_related('trail').only(
             'id', 'name', 'route_shape', 'walking_length_m', 'walking_start', 'trail_id',
             'trail__id', 'trail__route_code', 'trail__category', 'trail__track_ascent_m',
             'trail__track_descent_m', 'trail__track_elevation_min_m', 'trail__track_elevation_max_m'
-        ).annotate(map_geometry=Func(
-            F('geometry'), Value(0.002 if values['nationwide'] else 0.00005),
-            function='ST_SimplifyPreserveTopology',
-            output_field=MultiLineStringField(srid=4326)))
+        ).annotate(map_geometry=Func(shape, function='ST_AsGeoJSON', output_field=TextField()))
         payload['map_results'] = [present_map(record) for record in mapped]
     return Response(SearchResponseSerializer(payload).data)
 
