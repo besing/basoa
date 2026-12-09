@@ -56,8 +56,6 @@ class Outing(models.Model):
     name = models.CharField(max_length=300)
     geometry = models.MultiLineStringField(srid=4326)
     walking_start = models.PointField(srid=4326, geography=True)
-    parking = models.PointField(srid=4326, geography=True, null=True, blank=True)
-    parking_source = models.URLField(blank=True)
     walking_length_m = models.PositiveIntegerField()
     ascent_m = models.PositiveIntegerField(null=True, blank=True)
     descent_m = models.PositiveIntegerField(null=True, blank=True)

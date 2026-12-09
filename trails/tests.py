@@ -148,13 +148,9 @@ class OutingTests(TestCase):
         self.assertEqual(elevation["ascent"], 350)
         self.assertEqual(elevation["source"], trail.source_url)
 
-    def test_directions_and_maps_use_trailhead_when_parking_exists(self):
+    def test_directions_and_maps_use_trailhead(self):
         from urllib.parse import parse_qs, urlsplit
 
-        from django.contrib.gis.geos import Point
-
-        self.outing.parking = Point(-2.8, 43.3, srid=4326)
-        self.outing.save(update_fields=["parking"])
         detail = self.client.get(reverse("outing-detail", args=[self.outing.pk]))
         parameters = parse_qs(urlsplit(detail.json()["maps_url"]).query)
         self.assertEqual(parameters["destination"], ["43.2,-2.9"])
