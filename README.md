@@ -6,15 +6,20 @@
 
 - Search by place or trail name and filter by distance, elevation gain, route shape, and nearby public transport.
 - Explore routes on hiking, street, and aerial maps. Open an outing for its elevation profile, trailhead directions, and GPX download where available.
+- Compare route shapes using detailed SVG previews in search results, and browse credited trail photos on route pages where available.
 - Check nearby transit stops and operator links, along with weather forecasts for the trailhead and, where supported, the highest point on the route.
 
 Basoa is a planning aid. Check official trail restrictions, weather warnings, and current timetables before setting out.
+
+See the [Basoa 1.1 release notes](https://github.com/besing/basoa/releases/tag/1.1) for the catalogue size and photo coverage.
 
 ## Data and credits
 
 | What | Source |
 | --- | --- |
-| Trail catalogue and track coordinates | [FEDME](https://www.arcgis.com/home/item.html?id=f2ab228e751a42089d91f50629e4f40b), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Basoa derives elevation summaries and simplified route geometry from the tracks. |
+| Trail catalogue and tracks | [Senderos FEDME](https://www.arcgis.com/home/item.html?id=f2ab228e751a42089d91f50629e4f40b) (GR, PR and SL trails), Caminos Naturales, Vías Verdes, Camino de Santiago, Camino del Cid, Caminos a Guadalupe, and walking routes in Spain’s national parks. [Trail sources and credits](assets/data/trail-networks/README.md) |
+| Elevation | Publisher track elevations where usable, with Copernicus GLO-30 used for reviewed tracks that needed a replacement profile. [Elevation sources and credits](assets/data/trail-networks/README.md#elevation-profiles) |
+| Trail photos | Wikimedia Commons. Each gallery links to the original photo and lists its photographer and licence. |
 | Maps and boundaries | [Maptoolkit](https://www.maptoolkit.org/) and [OpenFreeMap](https://openfreemap.org/), using [OpenStreetMap contributor data](https://www.openstreetmap.org/copyright). Spain's province boundaries and PNOA aerial imagery come from [IGN/CNIG](https://www.ign.es/). |
 | Public transport | Published schedules from Spain's [National Access Point](https://nap.transportes.gob.es/), subject to its [data licence](https://nap.transportes.gob.es/licencia-datos) and the original providers' terms. |
 | Place search and weather | [Geoapify](https://www.geoapify.com/) for place search and [Open-Meteo](https://open-meteo.com/) for forecasts. |
