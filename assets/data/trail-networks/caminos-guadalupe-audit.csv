@@ -1,0 +1,125 @@
+stage_id,route,stage,country,sections,decision
+CAG_17_06a,Camino del Condado del Guadiana,Logrosán-Guadalupe,ES,1,validated official profile
+CAG_17_05a,Camino del Condado del Guadiana,Madrigalejo- Logrosán,ES,1,validated official profile
+CAG_17_04a,Camino del Condado del Guadiana,Rena-Madrigalejo,ES,1,validated official profile
+CAG_17_03a,Camino del Condado del Guadiana,Mengabril-Rena,ES,1,validated official profile
+CAG_11_02a,Camino de Monfragüe,Camping- Villarreal de San Carlos,ES,1,validated official profile
+CAG_13_01a,Camino de los 5 valles,Aldeacentenera- Navezuelas,ES,1,track points over 500 m apart
+CAG_16_12a,Camino Real de Sevilla,Zalamea de la Serena- Quintana de la Serena,ES,1,validated official profile
+CAG_16_11a,Camino Real de Sevilla,Peraleda del Zaucejo- Zalamea de la Serena,ES,1,track points over 500 m apart
+CAG_10_06a,Camino de los Descubridores,Berzocana- Guadalupe,ES,1,validated official profile
+CAG_06_05a,Camino de los Mineros,Casas de Don Pedro- Guadalupe,ES,1,validated official profile
+CAG_06_02a,Camino de los Mineros,Garlitos- Siruela,ES,1,validated official profile
+CAG_16_15a,Camino Real de Sevilla,Orellana la Vieja- Acedera,ES,1,validated official profile
+CAG_16_13a,Camino Real de Sevilla,Quintana de la Serena- Campanario,ES,1,validated official profile
+CAG_06_01a,Camino de los Mineros,Almadém- Garlitos,ES,1,validated official profile
+CAG_06_04a,Camino de los Mineros,Talarrubias- Casas de Don Pedro,ES,1,validated official profile
+CAG_06_03a,Camino de los Mineros,Siruela- Talarrubias,ES,1,validated official profile
+CAG_10_04a,Camino de los Descubridores,Madroñera- Garciáz,ES,1,validated official profile
+CAG_15_06a,Camino del Condado de Belalcázar,Casas de Don Pedro- Guadalupe,ES,1,track points over 500 m apart
+CAG_15_01a,Camino del Condado de Belalcázar,Hinojosa del Duque- Belalcázar,ES,1,track points over 500 m apart
+CAG_15_02a,Camino del Condado de Belalcázar,Belalcázar- Cabeza del Buey,ES,1,track points over 500 m apart
+CAG_15_03a,Camino del Condado de Belalcázar,Cabeza del Buey- Puebla de Alcocer,ES,1,track points over 500 m apart
+CAG_16_07a,Camino Real de Sevilla,Cazalla de la Sierra- Alanís,ES,1,validated official profile
+CAG_10_03a,Camino de los Descubridores,La Cumbre- Madroñera,ES,1,validated official profile
+CAG_16_16a,Camino Real de Sevilla,Acedera- Madrigalejo,ES,1,validated official profile
+CAG_10_01a,Camino de los Descubridores,Cáceres- Sierra de Fuentes,ES,1,validated official profile
+CAG_16_04a,Camino Real de Sevilla,Tocina- Villanueva del Río y Minas,ES,1,validated official profile
+CAG_16_02a,Camino Real de Sevilla,Brenes- Los Rosales,ES,1,validated official profile
+CAG_16_18a,Camino Real de Sevilla,Logrosán- Cañamero,ES,1,validated official profile
+CAG_16_14a,Camino Real de Sevilla,Campanario- Orellana la Vieja,ES,1,track points over 500 m apart
+CAG_13_02a,Camino de los 5 valles,Navezuelas- Guadalupe,ES,1,validated official profile
+CAG_16_10a,Camino Real de Sevilla,Azuaga- Peraleda del Zaucejo,ES,1,validated official profile
+CAG_15_04a,Camino del Condado de Belalcázar,Puebla de Alcocer- Talarrubias,ES,1,track points over 500 m apart
+CAG_16_05a,Camino Real de Sevilla,Villanueva del Río y Minas- El Pedroso,ES,1,track points over 500 m apart
+CAG_16_06a,Camino Real de Sevilla,El Pedroso- Cazalla de la Sierra,ES,1,validated official profile
+CAG_11_08a,Camino de Monfragüe,Navezuelas- Guadalupe,ES,1,validated official profile
+CAG_16_19a,Camino Real de Sevilla,Cañamero- Guadalupe,ES,1,validated official profile
+CAG_11_01a,Camino de Monfragüe,Plasencia- Camping,ES,1,validated official profile
+CAG_14_03a,Camino Real de los Austrias,La Estrella- Aldeanueva de San Bartolomé,ES,1,validated official profile
+CAG_11_05a,Camino de Monfragüe,Belvís de Monroy- Mesas de Ibor,ES,1,validated official profile
+CAG_16_17a,Camino Real de Sevilla,Madrigalejo- Logrosán,ES,1,validated official profile
+CAG_07_01a,Camino Mozárabe,Monterrubio de la Serena- Castuera,ES,1,track points over 500 m apart
+CAG_12_02a,Camino de los Jerónimos,Talayuela- Navalmoral de la Mata,ES,1,validated official profile
+CAG_08_04a,Camino Romano,Villanueva de la Serena- Madrigalejo,ES,1,track points over 500 m apart
+CAG_17_01a,Camino del Condado del Guadiana,Manchita-Guareña,ES,1,validated official profile
+CAG_16_01a,Camino Real de Sevilla,Sevilla- Brenes,ES,1,validated official profile
+CAG_17_02a,Camino del Condado del Guadiana,Guareña-Mengabril,ES,1,validated official profile
+CAG_07_06a,Camino Mozárabe,Logrosán- Guadalupe,ES,1,validated official profile
+CAG_16_09a,Camino Real de Sevilla,Malcocinado- Azuaga,ES,1,track points over 500 m apart
+CAG_07_05a,Camino Mozárabe,Madrigalejo- Logrosán,ES,1,track points over 500 m apart
+CAG_07_04a,Camino Mozárabe,Villanueva de la Serena- Madrigalejo,ES,1,track points over 500 m apart
+CAG_07_03a,Camino Mozárabe,Campanario- Villanueva de la Serena,ES,1,validated official profile
+CAG_01_12a,Camino Real,Navatrasierra- Guadalupe,ES,1,validated official profile
+CAG_01_09a,Camino Real,Oropesa- Puente del Arzobispo,ES,1,validated official profile
+CAG_07_02a,Camino Mozárabe,Castuera- Campanario,ES,1,track points over 500 m apart
+CAG_14_04a,Camino Real de los Austrias,Aldeanueva de San Bartolomé- Mohedas de la Jara,ES,1,validated official profile
+CAG_09_04a,Camino Visigodo,Zorita- Logrosán,ES,1,validated official profile
+CAG_01_08a,Camino Real,Calera y Chozas- Oropesa,ES,1,validated official profile
+CAG_01_07a,Camino Real,Talavera de la Reina- Calera y Chozas,ES,1,validated official profile
+CAG_01_06a,Camino Real,Cebolla- Talavera de la Reina,ES,1,validated official profile
+CAG_01_05a,Camino Real,Carmena- Cebolla,ES,1,track points over 500 m apart
+CAG_09_02a,Camino Visigodo,Almoharín- Escurial,ES,1,validated official profile
+CAG_01_04a,Camino Real,Fuensalida- Carmena,ES,1,track points over 500 m apart
+CAG_15_05a,Camino del Condado de Belalcázar,Talarrubias- Casas de Don Pedro,ES,1,track points over 500 m apart
+CAG_01_03a,Camino Real,Casarrubios del Monte- Fuensalida,ES,1,validated official profile
+CAG_01_02a,Camino Real,Móstoles- Casarrubios del Monte,ES,1,validated official profile
+CAG_01_03b,Camino Real,Toledo- Burujón,ES,1,validated official profile
+CAG_11_04a,Camino de Monfragüe,Toril- Belvís de Monroy,ES,1,validated official profile
+CAG_08_07a,Camino Romano,Cañamero- Guadalupe,ES,1,validated official profile
+CAG_08_01a,Camino Romano,Mérida- San Pedro de Mérida,ES,1,validated official profile
+CAG_08_06a,Camino Romano,Logrosán- Cañamero,ES,1,validated official profile
+CAG_01_02b,Camino Real,Aranjuez- Toledo,ES,1,validated official profile
+CAG_01_01b,Camino Real,Titulcia- Aranjuez,ES,1,validated official profile
+CAG_01_11a,Camino Real,Carracalejo- Navatrasierra,ES,1,validated official profile
+CAG_01_10a,Camino Real,Puente del Arzobispo- Carrascalejo,ES,1,validated official profile
+CAG_08_05a,Camino Romano,Madrigalejo- Logrosán,ES,1,track points over 500 m apart
+CAG_08_03a,Camino Romano,Santa Amalia- Villanueva de la Serena,ES,1,validated official profile
+CAG_01_01a,Camino Real,Madrid- Móstoles,ES,1,validated official profile
+CAG_01_04b,Camino Real,Burujón- La Mata,ES,1,validated official profile
+CAG_02_02a,Camino de los Montes de Toledo,Polán- Menasalbas,ES,1,track points over 500 m apart
+CAG_02_10a,Camino de los Montes de Toledo,Alía- Guadalupe,ES,1,validated official profile
+CAG_02_01a,Camino de los Montes de Toledo,Toledo- Polán,ES,1,validated official profile
+CAG_02_09a,Camino de los Montes de Toledo,Puerto de San Vicente- Alía,ES,1,validated official profile
+CAG_02_08a,Camino de los Montes de Toledo,Gargantilla- Puerto de San Vicente,ES,1,validated official profile
+CAG_02_07a,Camino de los Montes de Toledo,Robledo del Mazo- Gargantilla,ES,1,validated official profile
+CAG_02_06a,Camino de los Montes de Toledo,Espinoso del Rey- Robledo del Mazo,ES,1,track points over 500 m apart
+CAG_02_05a,Camino de los Montes de Toledo,Los Navalmorales- Espinoso del Rey,ES,1,validated official profile
+CAG_02_03a,Camino de los Montes de Toledo,Menasalbas- Navahermosa,ES,1,validated official profile
+CAG_02_04a,Camino de los Montes de Toledo,Navahermosa- Los Navalmorales,ES,1,track points over 500 m apart
+CAG_08_02a,Camino Romano,San Pedro de Mérida- Santa Amalia,ES,1,validated official profile
+CAG_03_05a,Camino de la Jara,Alía- Guadalupe,ES,1,validated official profile
+CAG_03_04a,Camino de la Jara,Puerto de San Vicente- Alía,ES,1,validated official profile
+CAG_03_03a,Camino de la Jara,Campillo de la Jara- Puerto de San Vicente,ES,1,track points over 500 m apart
+CAG_03_02a,Camino de la Jara,Aldeanueva de Barbarroya- Campillo de la Jara,ES,1,track points over 500 m apart
+CAG_03_01a,Camino de la Jara,Calera y Chozas- Aldeanueva de Barbarroya,ES,1,track points over 500 m apart
+CAG_04_06a,Camino de Cabañeros,Alía-  Guadalupe,ES,1,validated official profile
+CAG_04_04a,Camino de Cabañeros,Anchuras- Puerto Rey,ES,1,validated official profile
+CAG_14_01a,Camino Real de los Austrias,El Puente del Arzobispo- Navalmoralejo,ES,1,validated official profile
+CAG_12_01a,Camino de los Jerónimos,Monastareio de Yuste- Talayuela,ES,1,validated official profile
+CAG_04_03a,Camino de Cabañeros,Bohonal- Anchuras,ES,1,validated official profile
+CAG_04_05a,Camino de Cabañeros,Puerto Rey- Alía,ES,1,validated official profile
+CAG_04_02a,Camino de Cabañeros,Horcajo de los Montes- Bohonal,ES,1,validated official profile
+CAG_04_01a,Camino de Cabañeros,Alcoba de los Montes- Horcajo de los Montes,ES,1,validated official profile
+CAG_11_03a,Camino de Monfragüe,Villarreal de San Carlos- Toril,ES,1,track points over 500 m apart
+CAG_09_05a,Camino Visigodo,Logrosán- Cañamero,ES,1,validated official profile
+CAG_14_07a,Camino Real de los Austrias,Alía- Guadalupe,ES,1,validated official profile
+CAG_14_02a,Camino Real de los Austrias,Navalmoraleja- La Estrella,ES,1,validated official profile
+CAG_14_06a,Camino Real de los Austrias,Puerto de San Vicente- Alía,ES,1,validated official profile
+CAG_11_07a,Camino de Monfragüe,Robledollano- Navezuelas,ES,1,validated official profile
+CAG_11_06a,Camino de Monfragüe,Mesas de Ibor- Robledollano,ES,1,validated official profile
+CAG_12_05a,Camino de los Jerónimos,Navalvillar de Ibor-Guadalu,ES,1,validated official profile
+CAG_12_04a,Camino de los Jerónimos,Bohonal de Ibor- Navalvillar de Ibor,ES,1,validated official profile
+CAG_12_03a,Camino de los Jerónimos,Navalmoral de la Mata- Bohonal de Ibor,ES,1,validated official profile
+CAG_10_05a,Camino de los Descubridores,Garciáz- Berzocana,ES,1,validated official profile
+CAG_10_02a,Camino de los Descubridores,Sierra de Fuentes- La Cumbre,ES,1,validated official profile
+CAG_09_03a,Camino Visigodo,Escurial- Zorita,ES,1,validated official profile
+CAG_09_01a,Camino Visigodo,Vía de la Plata- Almoharín,ES,1,validated official profile
+CAG_14_05a,Camino Real de los Austrias,Mohedas de la Jara- Puerto de San Vicente,ES,1,validated official profile
+CAG_09_06a,Camino Visigodo,Cañamero- Guadalupe,ES,1,validated official profile
+CAG_16_03a,Camino Real de Sevilla,Los Rosales- Tocina,ES,1,validated official profile
+CAG_16_08a,Camino Real de Sevilla,Alanís- Malcocinado,ES,1,validated official profile
+CAG_05_03a,Camino de Levante,Fuenlabrda de los Montes- Castilblanco,ES,1,validated official profile
+CAG_05_01a,Camino de Levante,Saceruela- Agudo,ES,1,validated official profile
+CAG_05_02a,Camino de Levante,Agudo- Fuenlabrada de los Montes,ES,1,track points over 500 m apart
+CAG_05_04a,Camino de Levante,Castilblanco- Guadalupe,ES,1,validated official profile

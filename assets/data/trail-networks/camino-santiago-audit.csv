@@ -1,0 +1,984 @@
+stage_id,route,stage,country,sections,decision
+ES02a-05a,Camino Portugués desde Tui,Caldas de Reis-Padrón,ES,1,validated official profile
+PT02a-04a,Caminho Português Interior a Santiago,Ribolhos-Lamego,PT,1,outside Spain catalogue
+ES13a-18b,Camino de la Lana,Variante-Mondéjar,ES,1,validated official profile
+ES40a-01a,Ruta del Mar de Arousa y Rio Ulla,Arousa-Pontecesures,ES,1,validated official profile
+ES08a-25a,Camino de Levante,Medina del Campo-Siete Iglesias de Trabancos,ES,1,track points over 500 m apart
+ES01a-01b,Camino Francés por Navarra,Collado Lepoeder-Monumento a Roldán,ES,1,validated official profile
+ES09a-09a,Camino del Sureste,La Roda-Minaya,ES,1,validated official profile
+ES09a-18a,Camino del Sureste,Novés-Escalona,ES,1,validated official profile
+ES49a-03a,Camino Mendocino a Santiago,Torrelaguna-Soto del Real,ES,1,validated official profile
+ES43a-04b,Camino de la Santa Cruz,Variante-Bicicletas,ES,1,validated official profile
+FR04a-13a,Via Tolosana Arles,Murat sur Vebre-La Salvetat sur Agout,FR,1,outside Spain catalogue
+FR04a-27a,Via Tolosana Arles,Auch-Barran,FR,1,outside Spain catalogue
+ES09a-27a,Camino del Sureste,Tordesillas-Mota del Marqués,ES,1,track points over 500 m apart
+ES10a-03a,Camino Mozárabe de Almería,Alboloduy-Abla,ES,1,validated official profile
+FR01c-35a,Voie Turonensis París,Taller-Dax,FR,1,outside Spain catalogue
+ES08a-09a,Camino de Levante,Albacete-La Roda,ES,1,track points over 500 m apart
+ES04a-17a,Camino Mozárabe - Vía de la Plata,Aldeanueva del Camino-Calzada de Béjar,ES,1,track points over 500 m apart
+PT02a-07a,Caminho Português Interior a Santiago,Vila Real-Parada de Aguiar,PT,1,outside Spain catalogue
+PT02a-05a,Caminho Português Interior a Santiago,Lamego-Bertelo,PT,1,outside Spain catalogue
+PT02a-01a,Caminho Português Interior a Santiago,Farminhao-Viseu,PT,1,outside Spain catalogue
+PT02a-03a,Caminho Português Interior a Santiago,Almarguen-Ribolhos,PT,1,outside Spain catalogue
+FR04a-05a,Via Tolosana Arles,Vendargues-Montpellier,FR,1,outside Spain catalogue
+PT03a-01a,Caminho da Costa,Porto-Vila do Conde,PT,1,outside Spain catalogue
+FR01c-38a,Voie Turonensis París,Bergouey Viellenave-Saint Palais,FR,1,outside Spain catalogue
+ES34a-01a,Camino Manchego de Ciudad Real a Toledo,Ciudad Real-Malagón,ES,1,track points over 500 m apart
+ES08a-11a,Camino de Levante,San Clemente-Las Pedroñeras,ES,1,track points over 500 m apart
+ES10a-09a,Camino Mozárabe de Almería,Quéntar-Granada,ES,1,validated official profile
+ES24c-08a,Camí Català de Sant Jaume,Hostalric-SantCeloni,ES,1,validated official profile
+ES24c-20a,Camí Català de Sant Jaume,Alcarras-Fraga,ES,1,validated official profile
+ES07a-03c,Camino de Fisterra y Muxía,Muxía-Lires,ES,1,validated official profile
+ES13a-02a,Camino de la Lana,Orito-Petrer,ES,1,track points over 500 m apart
+PT10a-02a,Caminho Central Via Atlântico,Ourique - Garvão,PT,1,outside Spain catalogue
+FR01c-13a,Voie Turonensis París,Tours-Sorigny,FR,1,outside Spain catalogue
+ES24c-21a,Camí Català de Sant Jaume,Fraga-Candasnos,ES,1,track points over 500 m apart
+FR04a-30a,Via Tolosana Arles,Marciac-Maubourguet,FR,1,outside Spain catalogue
+ES32a-10a,Camino Vía de Bayona,Pancorbo-Briviesca,ES,1,validated official profile
+ES24a-03a,Camí Gironí de Sant Jaume,Figueres-Bascara,ES,1,validated official profile
+ES12a-03a,Camino de Madrid,Manzanares El Real-Cercedilla,ES,1,track points over 500 m apart
+ES32a-04a,Camino Vía de Bayona,Tolosa-Zegama,ES,1,validated official profile
+ES01b-06b,Camino Francés por Aragón,variante-Biurrun,ES,1,validated official profile
+ES36a-02a,Vía Augusta desde Cádiz,San Fernando-Puerto Real,ES,1,validated official profile
+ES11a-19a,Camino Olvidado,Labaniego-Congosto,ES,1,validated official profile
+ES37a-08a,Camino de la Lana Valencia-Requena,Cardenete - Monteagudo de las Salinas,ES,1,validated official profile
+ES24c-18a,Camí Català de Sant Jaume,El Palau d'Anglesola-Lleida,ES,1,validated official profile
+ES25a-12a,Camino de Sagunto,Calamocha-Daroca,ES,1,validated official profile
+ES13a-27a,Camino de la Lana,Mecerreyes-Burgos,ES,1,validated official profile
+ES46a-02a,Camino de Santiago de Gran Canaria,San Bartolome de Tirajana-Cruz de Tejeda,ES,1,validated official profile
+ES13a-09a,Camino de la Lana,Casas Ibáñez-Villarta,ES,1,validated official profile
+ES32a-05a,Camino Vía de Bayona,Zegama-Salvatierra,ES,1,validated official profile
+ES02a-01a,Camino Portugués desde Tui,Tui-O Porriño,ES,1,validated official profile
+ES37a-05a,Camino de la Lana Valencia-Requena,Requena - Fuenterrobles,ES,1,validated official profile
+ES37a-02a,Camino de la Lana Valencia-Requena,Loriquilla - Buñol,ES,1,track points over 500 m apart
+ES10b-08a,Camino Mozárabe de Córdoba,Medellín-San Pedro de Mérida,ES,1,validated official profile
+ES35a-05a,Camino Sur de Huelva,Aracena-Cañaveral de León,ES,1,validated official profile
+ES08a-20a,Camino de Levante,San Martín de Valdeiglesias-Cebreros,ES,1,track points over 500 m apart
+ES22a-10a,Camino de Santiago de Barcelona a San Juan de la Peña,Balaguer-Algerri,ES,1,validated official profile
+ES08a-05a,Camino de Levante,La Font de la Figuera-Almansa,ES,1,track points over 500 m apart
+ES09a-08a,Camino del Sureste,Albacete -La Roda,ES,1,track points over 500 m apart
+ES24c-09a,Camí Català de Sant Jaume,Sant Celoni-La Roca del Valles,ES,1,validated official profile
+ES13a-25a,Camino de la Lana,Quintanarraya-Santo Domingo de Silos,ES,1,validated official profile
+ES11a-11a,Camino Olvidado,Puente Almuhey-Cistierna,ES,1,validated official profile
+ES43a-04a,Camino de la Santa Cruz,Los Hinojosos-Quintanar de la Orden,ES,1,validated official profile
+ES35a-01a,Camino Sur de Huelva,Huelva-Trigueros,ES,1,validated official profile
+ES08a-18a,Camino de Levante,Torrijos-Escalona,ES,1,track points over 500 m apart
+ES19a-08a,Camino Argar del Sureste de Almería,Huércal Overa-Almendricos,ES,1,validated official profile
+ES24c-13b,Camí Català de Sant Jaume,Variante-El Bruc,ES,1,validated official profile
+ES06a-06a,Camino Inglés,Sigüeiro-Santiago de Compostela,ES,1,validated official profile
+ES17a-07a,Camino de Invierno,Rodeiro-A Laxe,ES,1,validated official profile
+ES13a-26a,Camino de la Lana,Santo Domingo de Silos-Mecerreyes,ES,1,validated official profile
+ES13a-20a,Camino de la Lana,Mandayona-Atienza,ES,1,validated official profile
+ES13a-02b,Camino de la Lana,Novelda-Petrer,ES,1,validated official profile
+ES08a-26a,Camino de Levante,Siete Iglesias de Trabancos-Toro,ES,1,validated official profile
+PT08a-15a,Caminho Central Alentejo e Ribatejo,Casebres - Vendas Novas,PT,1,outside Spain catalogue
+ES20a-04a,Camino del Interior Vasco Riojano,Zegama-Salvatierra,ES,1,validated official profile
+ES48a-21a,Camino de las Asturias,Rioseco-Riaño,ES,1,validated official profile
+ES25a-11a,Camino de Sagunto,Monreal del Campo-Calamocha,ES,1,validated official profile
+ES33a-05a,Camino de Baztán,Berroeta-Olagüe,ES,1,validated official profile
+ES42a-04a,Camino del Sureste Ramal Sur,Albatera-Elche,ES,1,track points over 500 m apart
+ES09a-17a,Camino del Sureste,Toledo-Novés,ES,1,validated official profile
+ES48a-07a,Camino de las Asturias,Salcedo-Espejo,ES,1,validated official profile
+ES30a-05a,Camino del Besaya - Calzada romana,Reinosa-Aguilar de Campoo,ES,1,validated official profile
+ES33a-06a,Camino de Baztán,Olagüe-Villava,ES,1,validated official profile
+ES04b-01a,Vía de la Plata de Zamora a Astorga,Zamora-Granja de Moreruela,ES,1,track points over 500 m apart
+ES12a-07b,Camino de Madrid,Variante-Pinar de Valviadero,ES,1,validated official profile
+ES36a-07a,Vía Augusta desde Cádiz,Lebrija-Las Cabezas de San Juan,ES,1,track points over 500 m apart
+ES48a-11a,Camino de las Asturias,Torme-Pedrosa de Valdeporres,ES,1,validated official profile
+ES06a-02b,Camino Inglés,Variante-Pedreiras,ES,1,validated official profile
+ES17a-06a,Camino de Invierno,Chantada-Rodeiro,ES,1,validated official profile
+ES08a-17a,Camino de Levante,Toledo-Torrijos,ES,1,track points over 500 m apart
+ES07a-04a,Camino de Fisterra y Muxía,Corcubión-Cabo Fisterra,ES,1,validated official profile
+ES15a-13a,Ruta del Argar,Madridejos - Mora,ES,1,track points over 500 m apart
+ES40a-01b,Ruta del Mar de Arousa y Rio Ulla,Aguiño-O Regueiro,ES,1,track points over 500 m apart
+ES15a-02a,Ruta del Argar,Zarcilla de Ramos - La Encarción,ES,1,validated official profile
+ES10b-07a,Camino Mozárabe de Córdoba,Campanario-Medellín,ES,1,track points over 500 m apart
+ES17a-03a,Camino de Invierno,A Rúa de Valdeorras-Quiroga,ES,1,validated official profile
+ES12a-05a,Camino de Madrid,Segovia-Santa María la Real de Nieva,ES,1,track points over 500 m apart
+ES22a-12a,Camino de Santiago de Barcelona a San Juan de la Peña,TamaritedeLitera-Monzon,ES,1,validated official profile
+ES17a-02a,Camino de Invierno,Puente de Domingo Floréz-A Rúa de Valdeorras,ES,1,track points over 500 m apart
+ES10c-01a,Camino Mozárabe de Granada,Granada-Pinos Puente,ES,1,validated official profile
+ES20a-05a,Camino del Interior Vasco Riojano,Salvatierra Agurain-Vitoria Gasteiz,ES,1,validated official profile
+ES29a-04a,Ruta Vadiniense,Riaño-Cistierna,ES,1,validated official profile
+ES15a-08a,Ruta del Argar,Vianos - Viveros,ES,1,track points over 500 m apart
+ES48a-10a,Camino de las Asturias,Paresotas-Torme,ES,1,validated official profile
+ES09a-13a,Camino del Sureste,El Toboso-La Villa de Don Fadrique,ES,1,validated official profile
+ES48a-02a,Camino de las Asturias,Irurzun-Alsasua,ES,1,validated official profile
+ES49a-01a,Camino Mendocino a Santiago,Guadalajara-Viñuelas,ES,1,validated official profile
+ES13a-17a,Camino de la Lana,Salmerón-Viana de Mondéjar,ES,1,validated official profile
+PT08a-12a,Caminho Central Alentejo e Ribatejo,Roncão - Grândola,PT,1,outside Spain catalogue
+PT08a-19a,Caminho Central Alentejo e Ribatejo,Benavente-Muge,PT,1,outside Spain catalogue
+PT09a-24a,Caminho Nascente,Soalheira - Fundao,PT,1,outside Spain catalogue
+ES01a-01c,Camino Francés por Navarra,Valcarlos-Puerto de Ibañeta,ES,1,validated official profile
+PT06a-13a,Camino Torres,Mesao Frio-Amarante,PT,1,outside Spain catalogue
+ES28a-01a,Camino de El Salvador,León-La Pola de Gordón,ES,1,validated official profile
+ES13a-01c,Camino de la Lana,Variante-Cueva de San Pascual,ES,1,validated official profile
+ES48a-13a,Camino de las Asturias,Corconte-Reinosa,ES,1,validated official profile
+ES24c-17b,Camí Català de Sant Jaume,Variante-Ivars d'Urgell,ES,1,validated official profile
+ES10b-06a,Camino Mozárabe de Córdoba,Monterrubio de la Serena-Campanario,ES,1,validated official profile
+ES24a-02a,Camí Gironí de Sant Jaume,Vilajuiga-Figueres,ES,1,validated official profile
+ES11a-07a,Camino Olvidado,Olea-Aguilar de Campoo,ES,1,validated Copernicus fallback
+ES22a-19a,Camino de Santiago de Barcelona a San Juan de la Peña,Ena-SantaCiliadeJaca,ES,1,validated official profile
+ES15a-12a,Ruta del Argar,Alcázar de San Juan - Madridejos,ES,1,validated official profile
+ES29a-01a,Ruta Vadiniense,Sto.Toribio de Liébana-Espinama,ES,1,validated official profile
+ES48a-03a,Camino de las Asturias,Alsasua-Salvatierra,ES,1,track points over 500 m apart
+ES08a-01a,Camino de Levante,Valencia-Algemesi,ES,1,validated official profile
+ES01b-03b,Camino Francés por Aragón,Variante-La Petrosa,ES,1,validated official profile
+ES28a-04a,Camino de El Salvador,La Pola de Lena-Oviedo,ES,1,validated official profile
+ES42a-02a,Camino del Sureste Ramal Sur,San Miguel de Salinas-Orihuela,ES,1,validated official profile
+ES33a-02a,Camino de Baztán,Ustaritz-Urdax,ES,1,validated official profile
+ES44a-05a,Camino del Sureste Cartagena-Murcia,Archena-Cieza,ES,1,abrupt elevation jump
+ES09a-26a,Camino del Sureste,Medina del Campo-Tordesillas,ES,1,track points over 500 m apart
+ES24a-12a,Camí Gironí de Sant Jaume,l'Estany-Artes,ES,1,validated official profile
+ES38a-04a,Camino del Alba,Ontinyent-La Font de Figuera,ES,1,validated official profile
+ES01a-01a,Camino Francés por Navarra,Saint Jean Pied de Port-Roncesvalles,ES,1,validated official profile
+ES15a-09a,Ruta del Argar,Viveros - Lagunas de Ruidera,ES,1,validated official profile
+ES24a-01a,Camí Gironí de Sant Jaume,El Port de la Selva-Vilajuiga,ES,1,validated official profile
+ES32a-03a,Camino Vía de Bayona,Hernani-Tolosa,ES,1,validated official profile
+ES37a-03a,Camino de la Lana Valencia-Requena,Buñol - Siete Aguas,ES,1,track points over 500 m apart
+ES15a-10a,Ruta del Argar,Lagunas de Ruidera  - Tomelloso,ES,1,validated official profile
+ES38a-03c,Camino del Alba,Variante-El Pou Clar,ES,1,validated official profile
+ES14a-15a,Camino Santiago del Ebro,Tudela-Alfaro,ES,1,track points over 500 m apart
+ES07a-03b,Camino de Fisterra y Muxía,Dumbría-Muxía,ES,1,validated official profile
+ES36a-08a,Vía Augusta desde Cádiz,Las Cabezas de San Juan-Utrera,ES,1,track points over 500 m apart
+ES10b-03a,Camino Mozárabe de Córdoba,Villaharta-Alcaracejos,ES,1,validated official profile
+ES11a-21a,Camino Olvidado,Cabañas Raras-Villafranca del Bierzo,ES,1,track points over 500 m apart
+ES48a-09a,Camino de las Asturias,Bóveda-Paresotas,ES,1,validated official profile
+ES08a-10a,Camino de Levante,La Roda-San Clemente,ES,1,track points over 500 m apart
+ES22a-02a,Camino de Santiago de Barcelona a San Juan de la Peña,Sant Cugat del Valles-Ullasterll,ES,1,validated official profile
+ES22a-09a,Camino de Santiago de Barcelona a San Juan de la Peña,Castell del Remei-Balaguer,ES,1,validated official profile
+ES22a-06a,Camino de Santiago de Barcelona a San Juan de la Peña,La Panadella-Cervera,ES,1,validated official profile
+ES01a-03a,Camino Francés por Navarra,Larrasoaña-Cizur Menor,ES,1,validated official profile
+ES48a-17a,Camino de las Asturias,Camporredondo de Alba-Prioro,ES,1,validated official profile
+ES02a-01b,Camino Portugués desde Tui,Variante-As Gándaras,ES,1,validated official profile
+ES25a-15a,Camino de Sagunto,Cervera de la Cañada-Berdejo,ES,1,track points over 500 m apart
+ES11a-10b,Camino Olvidado,Variante-Caminayo,ES,1,validated official profile
+ES39a-02a,Camino del Sureste desde Benidorm,Relleu-Torremanzanas,ES,1,validated official profile
+ES02a-06a,Camino Portugués desde Tui,Padrón-Santiago de Compostela,ES,1,validated official profile
+ES48a-19a,Camino de las Asturias,Lois-Pueblo de Tarna,ES,1,validated official profile
+ES10b-07c,Camino Mozárabe de Córdoba,Variante-Villanueva de la Serena,ES,1,track points over 500 m apart
+ES08a-03a,Camino de Levante,Xativa-Moixent,ES,1,validated official profile
+PT08a-18a,Caminho Central Alentejo e Ribatejo,Santo Estêvão-Benavente,PT,1,outside Spain catalogue
+PT09a-18a,Caminho Nascente,Crato - Alpalhão,PT,1,outside Spain catalogue
+ES13a-20b,Camino de la Lana,Barranco del Río Dulce-Sigüenza,ES,1,track points over 500 m apart
+ES11a-15b,Camino Olvidado,Buiza-La Magdalena,ES,1,track points over 500 m apart
+ES13a-18a,Camino de la Lana,Viana de Mondéjar-Cifuentes,ES,1,validated official profile
+ES10a-04a,Camino Mozárabe de Almería,Abla-Huéneja,ES,1,validated official profile
+ES01a-02a,Camino Francés por Navarra,Roncesvalles-Larrasoaña,ES,1,validated official profile
+ES30a-09a,Camino del Besaya - Calzada romana,Bárcena de Campos-Carrión de los Condes,ES,1,track points over 500 m apart
+ES12a-11b,Camino de Madrid,Berrueces-Moral de la Reina,ES,1,track points over 500 m apart
+ES24c-10a,Camí Català de Sant Jaume,La Roca del Valles-Polinya,ES,1,validated official profile
+ES48a-14a,Camino de las Asturias,Reinosa-Brañosera,ES,1,constant official elevation
+ES22a-15a,Camino de Santiago de Barcelona a San Juan de la Peña,PueyodeFananas-Huesca,ES,1,validated official profile
+PT09a-03a,Caminho Nascente,Mesquita -Mertola,PT,1,outside Spain catalogue
+ES44a-02a,Camino del Sureste Cartagena-Murcia,Corvera-Murcia,ES,1,validated official profile
+ES06a-01a,Camino Inglés,Ferrol-Neda,ES,1,validated official profile
+ES24a-10a,Camí Gironí de Sant Jaume,Cantonigros-Vic,ES,1,abrupt elevation jump
+ES21a-02a,Camino Castellano Aragones en Soria,Borja-Tarazona,ES,1,track points over 500 m apart
+ES38a-02b,Camino del Alba,Variante-L'Atzúbia a Beniarrés,ES,1,validated official profile
+ES06a-02a,Camino Inglés,Neda-Pontedeume,ES,1,validated official profile
+ES15a-06a,Ruta del Argar,Elche de la Sierra - Riopar,ES,1,validated official profile
+ES21a-05a,Camino Castellano Aragones en Soria,Pozalmuro-Soria,ES,1,track points over 500 m apart
+ES09a-07a,Camino del Sureste,Pétrola-Albacete,ES,1,track points over 500 m apart
+ES02a-05b,Camino Portugués desde Tui,Puentecesures-Herbón,ES,1,validated official profile
+ES05a-08b,Camino Primitivo,Variante-O Proba do Buron,ES,1,validated official profile
+ES11a-09a,Camino Olvidado,Cervera de Pisuerga-Guardo,ES,1,validated official profile
+ES40b-01a,Camino Variante Espiritual,Ramallas-A Armenteira,ES,1,validated official profile
+ES09a-25a,Camino del Sureste,Arevalo-Medina del campo,ES,1,validated official profile
+PT06a-10a,Camino Torres,Sernancelhe-Moimenta da Beira,PT,1,outside Spain catalogue
+ES29a-06b,Ruta Vadiniense,Variante-Puente de Villarente,ES,1,validated official profile
+ES12a-13b,Camino de Madrid,Variante-Melgar de Arriba,ES,1,validated official profile
+ES24c-01a,Camí Català de Sant Jaume,ColldePanissars-Biure,ES,1,validated official profile
+ES13a-10a,Camino de la Lana,Villarta-Campillo de Altobuey,ES,1,validated official profile
+ES10a-05a,Camino Mozárabe de Almería,Huéneja-Alquife,ES,1,validated official profile
+ES08a-21a,Camino de Levante,Cebreros-Ávila,ES,1,track points over 500 m apart
+ES24c-04a,Camí Català de Sant Jaume,Bascara-CerviadeTer,ES,1,validated official profile
+FR04a-33a,Via Tolosana Arles,Morlaas-Lescar,FR,1,outside Spain catalogue
+ES29a-04b,Ruta Vadiniense,Variante-por La Collada del Baile,ES,1,validated official profile
+ES12a-02a,Camino de Madrid,Tres Cantos-Manzanares El Real,ES,1,validated official profile
+ES43a-02a,Camino de la Santa Cruz,La Alberca de Záncara-Belmonte,ES,1,validated official profile
+ES48a-01a,Camino de las Asturias,Pamplona-Irurzun,ES,1,validated official profile
+ES25a-13a,Camino de Sagunto,Daroca-Calatayud,ES,1,track points over 500 m apart
+ES32a-07b,Camino Vía de Bayona,Subijana de Álava-La Puebla de Arganzón,ES,1,track points over 500 m apart
+ES29a-01b,Ruta Vadiniense,Variante-por San Glorio,ES,1,validated official profile
+PT03a-05a,Caminho da Costa,Caminha-Valença,PT,1,outside Spain catalogue
+ES36a-05a,Vía Augusta desde Cádiz,Jérez de la Frontera-El Cuervo,ES,1,validated official profile
+ES25a-11b,Camino de Sagunto,Variante-Caminreal,ES,1,validated official profile
+ES33a-04a,Camino de Baztán,Amaiur-Berroeta,ES,1,validated official profile
+ES13a-08a,Camino de la Lana,Alatoz-Casas Ibáñez,ES,1,validated official profile
+ES12a-10b,Camino de Madrid,Variante-Monasterio de la Santa Espina,ES,1,track points over 500 m apart
+ES11a-12b,Camino Olvidado,Variante-San Pedro Foncollada,ES,1,track points over 500 m apart
+ES30a-04a,Camino del Besaya - Calzada romana,Bárcena de Pie de Concha-Reinosa,ES,1,validated official profile
+ES12a-04b,Camino de Madrid,Bicicletas-Carretera de la Republica,ES,1,validated official profile
+ES01c-21a,Camino Francés,San Martín del Camino-Astorga,ES,1,track points over 500 m apart
+ES15a-04a,Ruta del Argar,Moratalla - Socovos,ES,1,track points over 500 m apart
+ES22a-05a,Camino de Santiago de Barcelona a San Juan de la Peña,Igualada-La Panadella,ES,1,validated official profile
+ES17a-04a,Camino de Invierno,Quiroga-Monforte de Lemos,ES,1,track points over 500 m apart
+ES30a-03a,Camino del Besaya - Calzada romana,Los Corrales de Buelna-Bárcena de Pie de Concha,ES,1,validated official profile
+ES24a-09a,Camí Gironí de Sant Jaume,Olot-Cantonigros,ES,1,validated official profile
+ES44a-03a,Camino del Sureste Cartagena-Murcia,Murcia-Molina de Segura,ES,1,validated official profile
+ES11a-13a,Camino Olvidado,Boñar-La Robla,ES,1,track points over 500 m apart
+ES01c-12b,Camino Francés,Villalbal-Cardeñuela de Riopico,ES,1,validated official profile
+ES48a-20a,Camino de las Asturias,Pueblo de Tarna-Rioseco,ES,1,validated official profile
+ES01c-27b,Camino Francés,Variante-Monasterio de Samos,ES,1,validated official profile
+ES13a-19a,Camino de la Lana,Cifuentes-Mandayona,ES,1,validated official profile
+ES10d-02a,Camino Mozárabe de Jaén,Martos-Alcaudete,ES,1,validated official profile
+ES01b-06a,Camino Francés por Aragón,Monreal-Obanos,ES,1,validated official profile
+PT06a-09a,Camino Torres,Trancoso-Sernancelhe,PT,1,outside Spain catalogue
+ES01c-26b,Camino Francés,Variante -  Camino Original,ES,1,validated official profile
+ES10a-07a,Camino Mozárabe de Almería,Guadix-La Peza,ES,1,validated official profile
+ES03a-12b,Camino del Norte,Variante-Muriedas,ES,1,validated official profile
+ES29a-05a,Ruta Vadiniense,Cistierna-Gradefes,ES,1,validated official profile
+PT01a-18a,Camihno Central Regiâo Centro e Norte,Ponte de Lima - Rubiaes,PT,1,outside Spain catalogue
+FR04a-07a,Via Tolosana Arles,Montarnaud-Saint Guilhem le Desert,FR,1,outside Spain catalogue
+PT07a-08a,Caminho Português de la Vía de la Plata,Segirei-Verín,PT,1,outside Spain catalogue
+PT07a-07a,Caminho Português de la Vía de la Plata,Vinhais-Segirei,PT,1,outside Spain catalogue
+ES03a-18a,Camino del Norte,Sebrayo-La Vega,ES,1,validated official profile
+FR04a-26a,Via Tolosana Arles,L'isle Arne La Motte-Auch,FR,1,outside Spain catalogue
+FR01c-31a,Voie Turonensis París,Le Barp-Le Muret,FR,1,outside Spain catalogue
+PT01a-09a,Camihno Central Regiâo Centro e Norte,Condeixa a Velha - Coimbra,PT,1,outside Spain catalogue
+PT06a-15a,Camino Torres,Guimaraes-Braga,PT,1,outside Spain catalogue
+PT09a-15a,Caminho Nascente,Fronteira - Cabeço de Vide,PT,1,outside Spain catalogue
+PT08a-04a,Caminho Central Alentejo e Ribatejo,Ameixial-SantaCruz,PT,1,outside Spain catalogue
+PT08a-21a,Caminho Central Alentejo e Ribatejo,Santarém - Golegã,PT,1,outside Spain catalogue
+PT01a-06a,Camihno Central Regiâo Centro e Norte,Tomar - Alvaiazere,PT,1,outside Spain catalogue
+FR04a-29a,Via Tolosana Arles,Montesquiou-Marciac,FR,1,outside Spain catalogue
+PT01a-15a,Camihno Central Regiâo Centro e Norte,Porto - Sao Pedro de Rates,PT,1,outside Spain catalogue
+FR01c-29a,Voie Turonensis París,Bordeaux-Gradignan,FR,1,outside Spain catalogue
+FR04a-32a,Via Tolosana Arles,Anoye-Morlaas,FR,1,outside Spain catalogue
+FR05a-24a,Voie des Piemonts,Bruges-Buzy,FR,1,outside Spain catalogue
+PT07a-05a,Caminho Português de la Vía de la Plata,Quintanilha-Braganza,PT,1,outside Spain catalogue
+PT03a-03a,Caminho da Costa,Esposende-Viana do Castelo,PT,1,outside Spain catalogue
+FR05a-01a,Voie des Piemonts,Montpellier-Fabregues,FR,1,outside Spain catalogue
+PT02a-06a,Caminho Português Interior a Santiago,Bertelo-Vila Real,PT,1,outside Spain catalogue
+PT06a-12a,Camino Torres,Lamego-Mesao Frío,PT,1,outside Spain catalogue
+ES11a-05a,Camino Olvidado,Santelices-Arija,ES,1,validated official profile
+ES11a-04a,Camino Olvidado,Espinosa de los Monteros-Santelices,ES,1,validated official profile
+FR04a-14a,Via Tolosana Arles,La Salvetat sur Agout-Angles,FR,1,outside Spain catalogue
+PT09a-25a,Caminho Nascente,Fundao - Ferro,PT,1,outside Spain catalogue
+FR05a-03a,Voie des Piemonts,Balaruc le Vieux-Saint Thibery,FR,1,outside Spain catalogue
+FR04a-04a,Via Tolosana Arles,Gallargues le Montueux-Vendargues,FR,1,outside Spain catalogue
+PT09a-05a,Caminho Nascente,Amendoeira da Serra - Cabeça Gorda,PT,1,outside Spain catalogue
+PT08a-01a,Caminho Central Alentejo e Ribatejo,Faro-Loule,PT,1,outside Spain catalogue
+PT09a-22a,Caminho Nascente,Amarelos-Castelo Branco,PT,1,outside Spain catalogue
+PT02a-09a,Caminho Português Interior a Santiago,Vidago-Chaves,PT,1,outside Spain catalogue
+FR05a-19a,Voie des Piemonts,Saint Bertrand de Comminges-Lortet,FR,1,outside Spain catalogue
+PT06a-07a,Camino Torres,Almeida-Pinhel,PT,1,outside Spain catalogue
+FR04a-34a,Via Tolosana Arles,Lescar-Oloron Sainte Marie,FR,1,outside Spain catalogue
+FR01c-17a,Voie Turonensis París,Chatellerault-Poitiers,FR,1,outside Spain catalogue
+PT09a-04a,Caminho Nascente,Mertola - Amendoeira da Serra,PT,1,outside Spain catalogue
+FR04a-09a,Via Tolosana Arles,Saint Jean de la Blaquiere-Lodeve,FR,1,outside Spain catalogue
+PT07a-01a,Caminho Português de la Vía de la Plata,Zamora-Campillo,PT,1,outside Spain catalogue
+ES09a-16a,Camino del Sureste,Almonacid de Toledo-Toledo,ES,1,track points over 500 m apart
+FR04a-20a,Via Tolosana Arles,Les Casses-Avignonet Lauragais,FR,1,outside Spain catalogue
+FR04a-31a,Via Tolosana Arles,Maubourguet-Anoye,FR,1,outside Spain catalogue
+FR01c-22a,Voie Turonensis París,Aulnay de Saintonge-Saint Jean d'Angely,FR,1,outside Spain catalogue
+PT09a-23a,Caminho Nascente,Castelo Branco - Soalheira,PT,1,outside Spain catalogue
+FR01c-40a,Voie Turonensis París,Ostabat Asme-Saint Jean de Pied de Port,FR,1,outside Spain catalogue
+PT09a-28a,Caminho Nascente,Trinta - Guarda,PT,1,outside Spain catalogue
+FR04a-02a,Via Tolosana Arles,Saint Gilles-Vauvert,FR,1,outside Spain catalogue
+FR05a-27a,Voie des Piemonts,L'Hopital Sainte Blaise-Mauleon Licharre,FR,1,outside Spain catalogue
+ES08a-07a,Camino de Levante,Higueruela-Chinchilla de Montearagón,ES,1,track points over 500 m apart
+PT09a-08a,Caminho Nascente,Cuba - Viana do Alentejo,PT,1,outside Spain catalogue
+ES12a-10a,Camino de Madrid,Peñaflor de Hornija-Medina de Ríoseco,ES,1,track points over 500 m apart
+ES22a-07a,Camino de Santiago de Barcelona a San Juan de la Peña,Cervera-Tarrega,ES,1,validated official profile
+PT06a-14a,Camino Torres,Amarante-Guimaraes,PT,1,outside Spain catalogue
+ES48a-16a,Camino de las Asturias,Cervera de Pisuerga-Camporredondo,ES,1,validated official profile
+FR05a-16a,Voie des Piemonts,Saint Lizier-Castillon en Couserans,FR,1,outside Spain catalogue
+PT06a-11a,Camino Torres,Moimenta da Beira-Lamego,PT,1,outside Spain catalogue
+FR01c-39a,Voie Turonensis París,Saint Palais-Ostabat Asme,FR,1,outside Spain catalogue
+FR04a-08a,Via Tolosana Arles,Saint Guilhem le Desert-Saint Jean de la Blaquiere,FR,1,outside Spain catalogue
+FR04a-10a,Via Tolosana Arles,Lodeve-Lunas,FR,1,outside Spain catalogue
+PT08a-06a,Caminho Central Alentejo e Ribatejo,Almodovar-Castro Verde,PT,1,outside Spain catalogue
+PT10a-03a,Caminho Central Via Atlântico,Garvão - Colos,PT,1,outside Spain catalogue
+FR01c-20a,Voie Turonensis París,Saint Sauvant-Melle,FR,1,outside Spain catalogue
+PT09a-16a,Caminho Nascente,Cabeço de Vide - Alter do Chão,PT,1,outside Spain catalogue
+FR04a-03a,Via Tolosana Arles,Vauvert-Gallargues le Montueux,FR,1,outside Spain catalogue
+PT10a-04a,Caminho Central Via Atlântico,Colos - Cercal,PT,1,outside Spain catalogue
+FR01c-16a,Voie Turonensis París,Les Ormes-Chatellerault,FR,1,outside Spain catalogue
+ES03a-24a,Camino del Norte,Luarca-La Caridad,ES,1,validated official profile
+ES03a-23b,Camino del Norte,Barcia-Barcellina,ES,1,validated official profile
+ES03a-12a,Camino del Norte,Ajo-Santander,ES,1,validated official profile
+ES03a-13a,Camino del Norte,Santander-Santillana del Mar,ES,1,validated official profile
+ES03a-11c,Camino del Norte,Variante-San Miguel de Meruelo,ES,1,validated official profile
+ES03a-11d,Camino del Norte,Variante-Güemes,ES,1,validated official profile
+PT08a-17a,Caminho Central Alentejo e Ribatejo,Branca - Santo Estêvão,PT,1,outside Spain catalogue
+PT07a-03a,Caminho Português de la Vía de la Plata,Fonfría-Alcañices,PT,1,outside Spain catalogue
+FR05a-05a,Voie des Piemonts,Beziers-Capestang,FR,1,outside Spain catalogue
+FR01c-15a,Voie Turonensis París,Sainte Maure de Touraine-Les Ormes,FR,1,outside Spain catalogue
+FR04a-37a,Via Tolosana Arles,Borce-Col du Somport,FR,1,outside Spain catalogue
+PT09a-06a,Caminho Nascente,Cabeça Gorda - Beja,PT,1,outside Spain catalogue
+FR04a-19a,Via Tolosana Arles,Revel-Les Casses,FR,1,outside Spain catalogue
+FR01c-36a,Voie Turonensis París,Dax-Sorde l'Abbaye,FR,1,outside Spain catalogue
+FR04a-25a,Via Tolosana Arles,L'isle Jourdain-L'isle Arne La Motte,FR,1,outside Spain catalogue
+FR05a-08a,Voie des Piemonts,Rieux Minervois-Malves en Minervoix,FR,1,outside Spain catalogue
+FR05a-04a,Voie des Piemonts,Saint Thibery-Beziers,FR,1,outside Spain catalogue
+FR05a-10a,Voie des Piemonts,Carcassone-Montreal,FR,1,outside Spain catalogue
+PT08a-20a,Caminho Central Alentejo e Ribatejo,Muge-Santarem,PT,1,outside Spain catalogue
+FR05a-21a,Voie des Piemonts,Bagneres de Bigorre-Lourdes,FR,1,outside Spain catalogue
+ES14a-05a,Camino Santiago del Ebro,Xerta-Gandesa,ES,1,track points over 500 m apart
+ES14a-04a,Camino Santiago del Ebro,Tortosa-Xerta,ES,1,track points over 500 m apart
+FR05a-26a,Voie des Piemonts,Oloron Sainte Marie-L'Hopital Sainte Blaise,FR,1,outside Spain catalogue
+FR04a-01a,Via Tolosana Arles,Arles-Saint Gilles,FR,1,outside Spain catalogue
+FR04a-36a,Via Tolosana Arles,Sarrance-Borce,FR,1,outside Spain catalogue
+PT01a-11a,Camihno Central Regiâo Centro e Norte,Mealhada - Agueda,PT,1,outside Spain catalogue
+PT06a-14b,Camino Torres,Variante por-Felgueiras,PT,1,outside Spain catalogue
+PT01a-13a,Camihno Central Regiâo Centro e Norte,Albegaria a Nova - Malaposta,PT,1,outside Spain catalogue
+FR01c-28a,Voie Turonensis París,Blaye-Bordeaux,FR,1,outside Spain catalogue
+PT08a-07a,Caminho Central Alentejo e Ribatejo,Castro Verde-Messejana,PT,1,outside Spain catalogue
+FR04a-16a,Via Tolosana Arles,Boissezon-Castres,FR,1,outside Spain catalogue
+PT05a-02a,Caminho Português-Porto-Braga-Ponte de Lima,Braga-Ponte de Lima,PT,1,outside Spain catalogue
+PT08a-22a,Caminho Central Alentejo e Ribatejo,Golegã-Entroncamento,PT,1,outside Spain catalogue
+PT09a-17a,Caminho Nascente,Alter do Chão - Crato,PT,1,outside Spain catalogue
+PT10a-01a,Caminho Central Via Atlântico,Castro Verde - Ourique,PT,1,outside Spain catalogue
+FR01c-27a,Voie Turonensis París,Saint Aubin de Blaye-Blaye,FR,1,outside Spain catalogue
+ES40a-01c,Ruta del Mar de Arousa y Rio Ulla,Cambados-Padrón,ES,1,track points over 500 m apart
+ES06a-01c,Camino Inglés,A Coruña-Sergude,ES,1,validated official profile
+FR04a-11a,Via Tolosana Arles,Lunas-Saint Gervais sur Mare,FR,1,outside Spain catalogue
+ES34a-04a,Camino Manchego de Ciudad Real a Toledo,Los Yébenes-Sonseca,ES,1,validated official profile
+FR01c-18b,Voie Turonensis París,Variante-Liguge Route,FR,1,outside Spain catalogue
+FR04a-35a,Via Tolosana Arles,Oloron Sainte Marie-Sarrance,FR,1,outside Spain catalogue
+ES03a-01c,Camino del Norte,Variante-Jaizkibel,ES,1,validated official profile
+ES03a-01d,Camino del Norte,Hondarribia-San Sebastian,ES,1,validated official profile
+ES03a-01e,Camino del Norte,Alternativa-Mendimoko,ES,1,validated official profile
+ES03a-02a,Camino del Norte,San Sebastián-Zarautz,ES,1,validated official profile
+ES03a-03a,Camino del Norte,Zarautz-Deba,ES,1,validated official profile
+ES03a-03b,Camino del Norte,Variante-Elorriaga,ES,1,validated official profile
+ES03a-04a,Camino del Norte,Deba-Markina,ES,1,validated official profile
+FR04a-21a,Via Tolosana Arles,Avignonet Lauragais-Baziege,FR,1,outside Spain catalogue
+PT07a-02a,Caminho Português de la Vía de la Plata,Campillo-Fonfría,PT,1,outside Spain catalogue
+FR05a-09a,Voie des Piemonts,Malves en Minervoix-Carcassone,FR,1,outside Spain catalogue
+PT09a-27a,Caminho Nascente,Belmonte - Trinta,PT,1,outside Spain catalogue
+FR12a-02a,Chemin Voie Littorale - Royan - Irun,Sanguinet-Irún,FR,1,outside Spain catalogue
+ES08a-27a,Camino de Levante,Toro-Zamora,ES,1,constant official elevation
+FR05a-23a,Voie des Piemonts,Saint Pe de Bigorre-Bruges,FR,1,outside Spain catalogue
+FR05a-20a,Voie des Piemonts,Lortet-Bagneres de Bigorre,FR,1,outside Spain catalogue
+FR05a-02a,Voie des Piemonts,Fabregues-Balaruc le Vieux,FR,1,outside Spain catalogue
+PT01a-03a,Camihno Central Regiâo Centro e Norte,Azambuja - Santarem,PT,1,outside Spain catalogue
+PT05a-01a,Caminho Português-Porto-Braga-Ponte de Lima,Porto-Braga,PT,1,outside Spain catalogue
+PT08a-05a,Caminho Central Alentejo e Ribatejo,SantaCruz-Almodovar,PT,1,outside Spain catalogue
+FR04a-24a,Via Tolosana Arles,Leguevin-L'isle Jourdain,FR,1,outside Spain catalogue
+PT08a-11a,Caminho Central Alentejo e Ribatejo,Santiago do Cacém - Roncão,PT,1,outside Spain catalogue
+PT09a-02a,Caminho Nascente,Alcutim- Mesquita,PT,1,outside Spain catalogue
+ES14a-14a,Camino Santiago del Ebro,Gallur-Tudela,ES,1,track points over 500 m apart
+ES14a-07a,Camino Santiago del Ebro,Fabara-Caspe,ES,1,track points over 500 m apart
+FR01c-25a,Voie Turonensis París,Pons-Mirambeau,FR,1,outside Spain catalogue
+PT01a-01c,Camihno Central Regiâo Centro e Norte,variante - Opcao Alpriate,PT,1,outside Spain catalogue
+FR01c-18a,Voie Turonensis París,Poitiers-Coulombiers,FR,1,outside Spain catalogue
+FR01c-37a,Voie Turonensis París,Sorde l'Abbaye-Bergouey Viellenave,FR,1,outside Spain catalogue
+ES14a-02a,Camino Santiago del Ebro,Poblenou del Delta-Amposta,ES,1,track points over 500 m apart
+FR01c-14a,Voie Turonensis París,Sorigny-Sainte Maure de Touraine,FR,1,outside Spain catalogue
+ES14a-13a,Camino Santiago del Ebro,Alagón-Gallur,ES,1,validated official profile
+PT08a-02a,Caminho Central Alentejo e Ribatejo,Loule-Salir,PT,1,outside Spain catalogue
+PT06a-02a,Camino Torres,Robliza de Cojos-San Muñoz,PT,1,outside Spain catalogue
+FR05a-06a,Voie des Piemonts,Capestang-Pouzols-Miniervois,FR,1,outside Spain catalogue
+ES14a-16a,Camino Santiago del Ebro,Calahorra-Alcanadre,ES,1,validated official profile
+PT09a-12a,Caminho Nascente,Evoramonte - Estremoz,PT,1,outside Spain catalogue
+ES14a-06a,Camino Santiago del Ebro,Gandesa-Fabara,ES,1,track points over 500 m apart
+ES14a-01a,Camino Santiago del Ebro,MuntelldelesVerges-Poblenou del Delta,ES,1,track points over 500 m apart
+ES14a-08a,Camino Santiago del Ebro,Caspe-Escatrón,ES,1,validated official profile
+ES14a-09a,Camino Santiago del Ebro,Escatrón-Velilla de Ebro,ES,1,validated official profile
+ES14a-10a,Camino Santiago del Ebro,Velilla de Ebro-Fuentes de Ebro,ES,1,validated official profile
+ES14a-11a,Camino Santiago del Ebro,Fuentes de Ebro-Zaragoza,ES,1,validated official profile
+ES14a-17a,Camino Santiago del Ebro,Alfaro-Calahorra,ES,1,validated official profile
+PT06a-06a,Camino Torres,Gallegos de Argañán-Almeida,PT,1,outside Spain catalogue
+FR04a-23a,Via Tolosana Arles,Toulouse-Leguevin,FR,1,outside Spain catalogue
+ES34a-02b,Camino Manchego de Ciudad Real a Toledo,Variante-Los Yébenes,ES,1,track points over 500 m apart
+PT09a-21a,Caminho Nascente,Vila Velha de Rodão - Amarelos,PT,1,outside Spain catalogue
+FR04a-15a,Via Tolosana Arles,Angles-Boissezon,FR,1,outside Spain catalogue
+ES25a-16a,Camino de Sagunto,Berdejo-Almenar de Soria,ES,1,track points over 500 m apart
+PT01a-12a,Camihno Central Regiâo Centro e Norte,Agueda - Albergaria a Nova,PT,1,outside Spain catalogue
+PT01a-01a,Camihno Central Regiâo Centro e Norte,Lisboa - Alverca do Ribatejo,PT,1,outside Spain catalogue
+FR01c-32a,Voie Turonensis París,Le Muret-Labouheyre,FR,1,outside Spain catalogue
+FR04a-06a,Via Tolosana Arles,Montpellier-Montarnaud,FR,1,outside Spain catalogue
+PT01a-14a,Camihno Central Regiâo Centro e Norte,Malaposta - Porto,PT,1,outside Spain catalogue
+FR01c-26a,Voie Turonensis París,Mirambeau-Saint Aubin de Blaye,FR,1,outside Spain catalogue
+PT01a-06b,Camihno Central Regiâo Centro e Norte,Variante - Saida Tomar,PT,1,outside Spain catalogue
+FR04a-17a,Via Tolosana Arles,Castres-Dourgne,FR,1,outside Spain catalogue
+PT01a-04a,Camihno Central Regiâo Centro e Norte,Santarém - Golegã,PT,1,outside Spain catalogue
+FR01c-19a,Voie Turonensis París,Coulombiers-Saint Sauvant,FR,1,outside Spain catalogue
+PT09a-09a,Caminho Nascente,Viana do Alentejo - Evora,PT,1,outside Spain catalogue
+PT08a-08a,Caminho Central Alentejo e Ribatejo,Messejana - Fornalhas Velhas,PT,1,outside Spain catalogue
+PT03a-02a,Caminho da Costa,Vila do Conde-Esposende,PT,1,outside Spain catalogue
+FR01c-18c,Voie Turonensis París,Variante-Viaduc,FR,1,outside Spain catalogue
+FR05a-22a,Voie des Piemonts,Lourdes-Saint Pe de Bigorre,FR,1,outside Spain catalogue
+ES01c-28b,Camino Francés,Variante-Ferreiros,ES,1,validated official profile
+PT01a-01b,Camihno Central Regiâo Centro e Norte,variante - AntigoInicio,PT,1,outside Spain catalogue
+FR44a-01a,Voie Col d'Ourdiss - Lortet - Port d'Ourdiss,Lortet-Port d'Ourdiss,FR,1,outside Spain catalogue
+PT03a-04a,Caminho da Costa,Viana do Castelo-Caminha,PT,1,outside Spain catalogue
+PT01a-08a,Camihno Central Regiâo Centro e Norte,Alvorge - Condeixa a Velha,PT,1,outside Spain catalogue
+PT01a-19a,Camihno Central Regiâo Centro e Norte,Rubiaes -Tui,PT,1,outside Spain catalogue
+PT01a-07a,Camihno Central Regiâo Centro e Norte,Alvaiazere - Alvorge,PT,1,outside Spain catalogue
+PT09a-26a,Caminho Nascente,Ferro - Belmonte,PT,1,outside Spain catalogue
+PT08a-09a,Caminho Central Alentejo e Ribatejo,Fornalhas Velhas - São Domingos,PT,1,outside Spain catalogue
+PT09a-14a,Caminho Nascente,Sousel - Fronteira,PT,1,outside Spain catalogue
+ES08a-12a,Camino de Levante,Las Pedroñeras-El Toboso,ES,1,track points over 500 m apart
+FR12a-01a,Chemin Voie Littorale - Royan - Irun,Royan-Sanguinet,FR,1,outside Spain catalogue
+FR45a-01a,Voie Arudy - Col du Somport,Sainte Colome-Port du Somport,FR,1,outside Spain catalogue
+FR04a-18a,Via Tolosana Arles,Dourgne-Revel,FR,1,outside Spain catalogue
+ES19a-05a,Camino Argar del Sureste de Almería,Carboneras-Garrucha,ES,1,validated official profile
+ES12a-13c,Camino de Madrid,Variante-San Pedro de las Dueñas,ES,1,validated official profile
+PT01a-02a,Camihno Central Regiâo Centro e Norte,Alverca do Ribatejo - Azambuja,PT,1,outside Spain catalogue
+ES20a-04b,Camino del Interior Vasco Riojano,Variante Zalduondo-Salvatierra Agurain,ES,1,track points over 500 m apart
+FR04a-28a,Via Tolosana Arles,Barran-Montesquiou,FR,1,outside Spain catalogue
+ES09a-02a,Camino del Sureste,Orito-Petrer,ES,1,track points over 500 m apart
+ES20a-07b,Camino del Interior Vasco Riojano,Variante-Brinas,ES,1,validated official profile
+ES24c-16a,Camí Català de Sant Jaume,Cervera-Anglesola,ES,1,validated official profile
+ES05a-09a,Camino Primitivo,O Cádavo -Lugo,ES,1,validated official profile
+PT10a-05a,Caminho Central Via Atlântico,Cercal - Porto Covo,PT,1,outside Spain catalogue
+FR05a-14a,Voie des Piemonts,Pamiers-Le Mas d'Azil,FR,1,outside Spain catalogue
+FR01c-17c,Voie Turonensis París,Variante-Dissay,FR,1,outside Spain catalogue
+PT01a-10a,Camihno Central Regiâo Centro e Norte,Coimbra - Mealhada,PT,1,outside Spain catalogue
+PT07a-09a,Caminho Português de la Vía de la Plata,Verín-Laza,PT,1,outside Spain catalogue
+PT06a-05a,Camino Torres,Ciudad Rodrigo-Gallegos de Argañán,PT,1,outside Spain catalogue
+PT08a-10a,Caminho Central Alentejo e Ribatejo,São Domingos - Santiago do Cacém,PT,1,outside Spain catalogue
+FR05a-15a,Voie des Piemonts,Le Mas d'Azil-Saint Lizier,FR,1,outside Spain catalogue
+ES08a-16a,Camino de Levante,Mora-Toledo,ES,1,track points over 500 m apart
+ES28a-02c,Camino de El Salvador,Variante-San Martín de Tercia,ES,1,validated official profile
+FR05a-29a,Voie des Piemonts,Saint Just Ibarre-Saint Jean de Pied de Port,FR,1,outside Spain catalogue
+FR01c-21a,Voie Turonensis París,Melle-Aulnay de Saintonge,FR,1,outside Spain catalogue
+ES08a-14a,Camino de Levante,La Villa de Don Fadrique-Tembleque,ES,1,track points over 500 m apart
+FR01c-17b,Voie Turonensis París,Variante-Naintre,FR,1,outside Spain catalogue
+PT06a-08a,Camino Torres,Pinhel-Trancoso,PT,1,outside Spain catalogue
+FR05a-13a,Voie des Piemonts,Mirepoix-Pamiers,FR,1,outside Spain catalogue
+FR05a-25a,Voie des Piemonts,Buzy-Oloron Sainte Marie,FR,1,outside Spain catalogue
+FR01c-24a,Voie Turonensis París,Saintes-Pons,FR,1,outside Spain catalogue
+FR01c-34a,Voie Turonensis París,Onesse et Laharie-Taller,FR,1,outside Spain catalogue
+FR04a-22a,Via Tolosana Arles,Baziege-Toulouse,FR,1,outside Spain catalogue
+PT06a-03a,Camino Torres,San Muñoz-Alba de Yetes,PT,1,outside Spain catalogue
+PT01a-17a,Camihno Central Regiâo Centro e Norte,Barcelos - Ponte de Lima,PT,1,outside Spain catalogue
+FR01c-23a,Voie Turonensis París,Saint Jean d'Angely-Saintes,FR,1,outside Spain catalogue
+PT09a-20a,Caminho Nascente,Nisa - Vila Velha de Rodão ,PT,1,outside Spain catalogue
+FR05a-11a,Voie des Piemonts,Montreal-Fanjeaux,FR,1,outside Spain catalogue
+PT01a-16a,Camihno Central Regiâo Centro e Norte,Sao Pedro de Rates - Barcelos,PT,1,outside Spain catalogue
+PT07a-04a,Caminho Português de la Vía de la Plata,Alcañices-Quintanilha,PT,1,outside Spain catalogue
+PT09a-07a,Caminho Nascente,Beja - Cuba,PT,1,outside Spain catalogue
+PT09a-19a,Caminho Nascente,Alpalhão - Nisa,PT,1,outside Spain catalogue
+FR01c-33a,Voie Turonensis París,Labouheyre-Onesse et Laharie,FR,1,outside Spain catalogue
+PT06a-04a,Camino Torres,Alba de Yetes-Ciudad Rodrigo,PT,1,outside Spain catalogue
+FR05a-17a,Voie des Piemonts,Castillon en Couserans-Juzet d'Izaut,FR,1,outside Spain catalogue
+PT09a-29a,Caminho Nascente,Guarda - Celorico da Beira,PT,1,outside Spain catalogue
+PT08a-03a,Caminho Central Alentejo e Ribatejo,Salir-Ameixal,PT,1,outside Spain catalogue
+PT09a-13a,Caminho Nascente,Estremoz - Sousel,PT,1,outside Spain catalogue
+FR05a-07a,Voie des Piemonts,Pouzols Miniervois-Rieux Minervois,FR,1,outside Spain catalogue
+ES01c-11b,Camino Francés,Santovenia de Oca-Burgos,ES,1,track points over 500 m apart
+ES01c-17c,Camino Francés,Calzadilla de los Hermanillos-Mansilla de las Mulas,ES,1,track points over 500 m apart
+ES20a-02a,Camino del Interior Vasco Riojano,Hernani-Tolosa,ES,1,validated official profile
+ES04a-03b,Camino Mozárabe - Vía de la Plata,Variante-Escardiel,ES,1,validated official profile
+ES13a-05a,Camino de la Lana,Caudete-Almansa,ES,1,track points over 500 m apart
+PT01a-05a,Camihno Central Regiâo Centro e Norte,Golega-Tomar,PT,1,outside Spain catalogue
+FR01c-30a,Voie Turonensis París,Gradignan-Le Barp,FR,1,outside Spain catalogue
+ES05a-06a,Camino Primitivo,A Mesa-Grandas de Salime,ES,1,validated official profile
+ES04a-08a,Camino Mozárabe - Vía de la Plata,Zafra-Villafranca de los Barros,ES,1,validated official profile
+FR01c-28b,Voie Turonensis París,Lamarque-Bordeaux,FR,1,outside Spain catalogue
+ES04a-14a,Camino Mozárabe - Vía de la Plata,Cañaveral-Galisteo,ES,1,track points over 500 m apart
+ES23a-05a,Camino de Santiago de Castellón - Bajo Aragón,Santuario de la Virgen de Vallivana-Morella,ES,1,validated official profile
+FR04a-12a,Via Tolosana Arles,Saint Gervais sur Mare-Murat sur Vebre,FR,1,outside Spain catalogue
+ES01c-15a,Camino Francés,Boadilla del Camino-Carrión de los Condes,ES,1,track points over 500 m apart
+FR05a-18a,Voie des Piemonts,Juzet d'Izaut-Saint Bertrand de Comminges,FR,1,outside Spain catalogue
+ES01c-25b,Camino Francés,Variante-Pradela,ES,1,validated official profile
+ES01c-11d,Camino Francés,Ermita de Valdefuentes-N-120 Andadero,ES,1,track points over 500 m apart
+ES39a-01b,Camino del Sureste desde Benidorm,Villajoyosa-Orxeta,ES,1,validated official profile
+PT09a-30a,Caminho Nascente,Celorico da Beira - Trancoso,PT,1,outside Spain catalogue
+FR05a-28a,Voie des Piemonts,Mauleon Licharre-Saint Just Ibarre,FR,1,outside Spain catalogue
+ES36a-01a,Vía Augusta desde Cádiz,Cádiz-San Fernando,ES,1,validated official profile
+PT08a-16a,Caminho Central Alentejo e Ribatejo,Vendas Novas - Branca,PT,1,outside Spain catalogue
+ES04a-22a,Camino Mozárabe - Vía de la Plata,El Cubo de Tierra del Vino-Zamora,ES,1,track points over 500 m apart
+PT09a-01a,Caminho Nascente,Tavira-Alcutim,PT,1,outside Spain catalogue
+ES38a-04b,Camino del Alba,Variante-Fontanars dels Alfonsins,ES,1,validated official profile
+ES18a-03a,Camino Portugués de la Costa A Guarda-Baiona-Redondela,Castrelos (Vigo)-Redondela,ES,1,track points over 500 m apart
+ES09a-04a,Camino del Sureste,Villena-Caudete,ES,1,validated official profile
+ES24a-06a,Camí Gironí de Sant Jaume,Girona-Angles,ES,1,validated official profile
+ES09a-11a,Camino del Sureste,El Provencio-Las Mesas,ES,1,track points over 500 m apart
+ES30a-01a,Camino del Besaya - Calzada romana,Suances-Santillana del Mar,ES,1,validated official profile
+ES04a-11a,Camino Mozárabe - Vía de la Plata,Mérida-Alcuéscar,ES,1,track points over 500 m apart
+ES04a-16a,Camino Mozárabe - Vía de la Plata,Oliva de Plasencia-Aldeanueva del Camino,ES,1,track points over 500 m apart
+ES04a-02a,Camino Mozárabe - Vía de la Plata,Guillena-Castilblanco de los Arroyos,ES,1,validated official profile
+ES03a-11a,Camino del Norte,Laredo-Ajo,ES,1,track points over 500 m apart
+PT09a-10a,Caminho Nascente,Evora - Sao Miguel da Machede,PT,1,outside Spain catalogue
+ES03a-25a,Camino del Norte,La Caridad-Ribadeo,ES,1,track points over 500 m apart
+ES04a-15a,Camino Mozárabe - Vía de la Plata,Galisteo-Oliva de Plasencia,ES,1,track points over 500 m apart
+ES01c-24a,Camino Francés,Ponferrada-Villafranca del Bierzo,ES,1,validated official profile
+ES28a-02b,Camino de El Salvador,Buiza-Arbás del Puerto,ES,1,validated official profile
+ES24a-07a,Camí Gironí de Sant Jaume,Angles-Sant Feliu de Pallerols,ES,1,validated official profile
+ES34a-05a,Camino Manchego de Ciudad Real a Toledo,Sonseca-Toledo,ES,1,track points over 500 m apart
+ES10e-12a,Camino Mozárabe de Málaga,Doña Mencía-Baena,ES,1,validated official profile
+ES25a-03a,Camino de Sagunto,Segorbe-Viver,ES,1,validated official profile
+PT07a-06a,Caminho Português de la Vía de la Plata,Braganza-Vinhais,PT,1,outside Spain catalogue
+ES04a-10a,Camino Mozárabe - Vía de la Plata,Torremejía-Mérida,ES,1,validated official profile
+ES04a-19a,Camino Mozárabe - Vía de la Plata,Fuenterroble de Salvatierra-San Pedro de Rozados,ES,1,track points over 500 m apart
+ES01c-19a,Camino Francés,Mansilla de las Mulas-León,ES,1,validated official profile
+ES04a-12a,Camino Mozárabe - Vía de la Plata,Alcuéscar-Cáceres,ES,1,track points over 500 m apart
+ES01c-26c,Camino Francés,Variante-Fonfría,ES,1,validated official profile
+ES01c-12d,Camino Francés,Variante-Orbaneja de Riopico,ES,1,validated official profile
+ES01c-12c,Camino Francés,Cardeñuela de Riopico-Orbaneja de Riopico,ES,1,validated official profile
+ES04a-21a,Camino Mozárabe - Vía de la Plata,Salamanca-El Cubo de Tierra del Vino,ES,1,track points over 500 m apart
+ES01c-10a,Camino Francés,Santo Domingo de la Calzada-Belorado,ES,1,validated official profile
+ES04a-27a,Camino Mozárabe - Vía de la Plata,Rionegro del Puente-Asturianos,ES,1,validated official profile
+PT09a-11a,Caminho Nascente,Sao Miguel da Machede - Evoramonte,PT,1,outside Spain catalogue
+ES03a-12c,Camino del Norte,Variante-Astillero,ES,1,validated official profile
+ES03a-19a,Camino del Norte,La Vega-Oviedo,ES,1,validated official profile
+ES03a-14a,Camino del Norte,Santillana del Mar-San Vicente de la Barquera,ES,1,track points over 500 m apart
+ES03a-20a,Camino del Norte,Oviedo-Avilés,ES,1,validated official profile
+ES10e-04a,Camino Mozárabe de Málaga,Villanueva de la Concepción-Antequera,ES,1,track points over 500 m apart
+ES03a-10a,Camino del Norte,Castro Urdiales-Laredo,ES,1,validated official profile
+ES04a-04b,Camino Mozárabe - Vía de la Plata,Variante-El Real de la Jara,ES,1,validated official profile
+ES01c-24b,Camino Francés,Variante-Cuatro Vientos,ES,1,validated official profile
+ES03a-11b,Camino del Norte,Colindres-Bárcena de Cicero,ES,1,validated official profile
+ES03a-17a,Camino del Norte,Ribadesella-Sebrayo,ES,1,track points over 500 m apart
+ES03a-18b,Camino del Norte,Villaviciosa-Avilés,ES,1,validated official profile
+ES03a-23a,Camino del Norte,Cadavedo-Luarca,ES,1,validated official profile
+ES03a-22a,Camino del Norte,Soto de Luiña-Cadavedo,ES,1,validated official profile
+ES03a-14b,Camino del Norte,Variante-Liandres,ES,1,validated official profile
+ES04a-25b,Camino Mozárabe - Vía de la Plata,Variante-por Villanueva de las Peras,ES,1,track points over 500 m apart
+ES03a-15a,Camino del Norte,San Vicente de la Barquera-Llanes,ES,1,validated official profile
+ES03a-01b,Camino del Norte,Variante-Ciclistas,ES,1,validated official profile
+ES01c-12e,Camino Francés,Variante-Atapuerca,ES,1,validated official profile
+ES01c-18a,Camino Francés,El Burgo Raneros-Mansilla de las Mulas,ES,1,track points over 500 m apart
+ES03a-04b,Camino del Norte,Variante-Deva no Transitable,ES,1,validated official profile
+ES03a-05a,Camino del Norte,Markina-Guernika,ES,1,validated official profile
+ES03a-06a,Camino del Norte,Guernika-Zamudio,ES,1,validated official profile
+ES03a-07a,Camino del Norte,Zamudio-Bilbao,ES,1,validated official profile
+ES03a-08a,Camino del Norte,Bilbao-Portugalete,ES,1,validated official profile
+ES03a-09a,Camino del Norte,Portugalete-Castro Urdiales,ES,1,validated official profile
+ES03a-01a,Camino del Norte,Irun-San Sebastian,ES,1,validated official profile
+ES03a-16a,Camino del Norte, Llanes-Ribadesella,ES,1,validated official profile
+ES04a-09a,Camino Mozárabe - Vía de la Plata,Villafranca de los Barros-Torremejía,ES,1,validated official profile
+ES03a-21a,Camino del Norte,Avilés-Soto de Luiña,ES,1,validated official profile
+ES01c-12f,Camino Francés,Villafría-Aeropuerto,ES,1,validated official profile
+ES08a-15a,Camino de Levante,Tembleque-Mora,ES,1,track points over 500 m apart
+ES14a-18a,Camino Santiago del Ebro,Alcanadre-Logroño,ES,1,validated official profile
+ES14a-12a,Camino Santiago del Ebro,Zaragoza-Alagón,ES,1,validated official profile
+ES14a-03a,Camino Santiago del Ebro,Amposta-Tortosa,ES,1,track points over 500 m apart
+ES01c-32a,Camino Francés,Arzúa-Pedrouzo (Arca-O Pino),ES,1,validated official profile
+ES01c-20b,Camino Francés,Villar de Mazarife-Hospital de Orbigo,ES,1,track points over 500 m apart
+ES01b-02d,Camino Francés por Aragón,Variante-Los Corrales de Arrés,ES,1,validated official profile
+ES04a-33a,Camino Mozárabe - Vía de la Plata,Xunqueira de Ambía-Ourense,ES,1,validated official profile
+ES23a-06a,Camino de Santiago de Castellón - Bajo Aragón,Morella-Zorita del Maestrazgo,ES,1,validated official profile
+ES04a-18a,Camino Mozárabe - Vía de la Plata,Calzada de Béjar-Fuenterroble de Salvatierra,ES,1,track points over 500 m apart
+ES04a-34b,Camino Mozárabe - Vía de la Plata,Variante-Por Cudeiro,ES,1,validated official profile
+ES01c-31a,Camino Francés,Melide-Arzúa,ES,1,validated official profile
+ES10e-08a,Camino Mozárabe de Málaga,Cuevas Bajas-Encinas Reales,ES,1,validated official profile
+ES01c-11a,Camino Francés,Belorado-San Juan de Ortega,ES,1,validated official profile
+ES01c-23b,Camino Francés,Variante Norte-Ponferrada,ES,1,validated official profile
+ES01c-31c,Camino Francés,Variante-O Pumariño,ES,1,validated official profile
+ES01c-14d,Camino Francés,Cuesta de Mostelares-Castrillo Mota de Judíos,ES,1,validated official profile
+ES01c-14c,Camino Francés,Variante-Castrillo Mota de Judíos,ES,1,track points over 500 m apart
+ES04a-38a,Camino Mozárabe - Vía de la Plata,Outeiro-Santiago de Compostela,ES,1,validated official profile
+ES04a-37a,Camino Mozárabe - Vía de la Plata,Laxe - Outeiro,ES,1,validated official profile
+ES10e-10a,Camino Mozárabe de Málaga,Lucena-Cabra,ES,1,validated official profile
+ES04a-31a,Camino Mozárabe - Vía de la Plata,A Gudiña-Laza,ES,1,validated official profile
+ES23a-10a,Camino de Santiago de Castellón - Bajo Aragón,Andorra-Albalate del Arzobispo,ES,1,validated official profile
+ES10e-03a,Camino Mozárabe de Málaga,Almogía-Villanueva de la Concepción,ES,1,validated official profile
+ES04a-13b,Camino Mozárabe - Vía de la Plata,Variante-Estación Renfe,ES,1,validated official profile
+ES01c-16b,Camino Francés,Calzadilla de la Cueza-Fuente Arriba,ES,1,validated official profile
+ES10e-15a,Camino Mozárabe de Málaga,Espejo-Santa Cruz,ES,1,validated official profile
+ES01c-29b,Camino Francés,Variante-Souto,ES,1,validated official profile
+ES01c-13a,Camino Francés,Burgos-Hontanas,ES,1,validated official profile
+ES04a-07a,Camino Mozárabe - Vía de la Plata,Fuente de Cantos-Zafra,ES,1,validated official profile
+ES10e-06a,Camino Mozárabe de Málaga,Cartaojal-Villanueva de Algaidas,ES,1,validated official profile
+ES01c-09c,Camino Francés,Variante-Norte de Azofra,ES,1,validated official profile
+ES01c-17b,Camino Francés,Bercianos del Real Camino-Calzadilla de los Hermanillos,ES,1,validated official profile
+ES23a-12a,Camino de Santiago de Castellón - Bajo Aragón,Lécera-Belchite,ES,1,validated official profile
+ES04a-15b,Camino Mozárabe - Vía de la Plata,Variante-Valdeobispo,ES,1,track points over 500 m apart
+ES01c-23a,Camino Francés,Rabanal del Camino-Ponferrada,ES,1,validated official profile
+ES01c-25c,Camino Francés,Variante-La Faba,ES,1,validated official profile
+ES01c-26a,Camino Francés,O Cebreiro-Triacastela,ES,1,validated official profile
+ES01c-12a,Camino Francés,San Juan de Ortega-Burgos,ES,1,validated official profile
+ES04a-24a,Camino Mozárabe - Vía de la Plata,Granja de Moreruela-Tábara,ES,1,track points over 500 m apart
+ES01c-30a,Camino Francés,Palas de Rei-Melide,ES,1,validated official profile
+ES01c-29c,Camino Francés,Variante-Oglesia de Gonzar,ES,1,validated official profile
+ES04a-01b,Camino Mozárabe - Vía de la Plata,Variante-Camas,ES,1,validated official profile
+ES01c-28d,Camino Francés,Variante-San Pedro,ES,1,validated official profile
+ES10e-14a,Camino Mozárabe de Málaga,Castro del Río-Espejo,ES,1,validated official profile
+ES39a-04a,Camino del Sureste desde Benidorm,Ibi-Villena,ES,1,track points over 500 m apart
+ES29a-03a,Ruta Vadiniense,Portilla de la Reina-Riaño,ES,1,validated official profile
+ES01c-27a,Camino Francés,Triacastela-Sarria,ES,1,validated official profile
+ES01c-31b,Camino Francés,Variante Penas-Parabispo,ES,1,validated official profile
+ES10c-03a,Camino Mozárabe de Granada,Moclín-Alcalá la Real,ES,1,validated official profile
+ES08a-22a,Camino de Levante,Ávila-Gotarrendura,ES,1,track points over 500 m apart
+ES10e-05a,Camino Mozárabe de Málaga,Antequera-Cartaojal,ES,1,validated official profile
+ES01c-17a,Camino Francés,Terradillos de los Templarios-El Burgo Ranero,ES,1,track points over 500 m apart
+ES01c-28a,Camino Francés,Sarria-Portomarín,ES,1,validated official profile
+ES04a-36a,Camino Mozárabe - Vía de la Plata,Castro de Dozón-Laxe,ES,1,validated official profile
+ES10e-01a,Camino Mozárabe de Málaga,Málaga-La Junta de los Caminos,ES,1,validated official profile
+ES01c-14b,Camino Francés,Castrillo Mota de Judíos-Carretera,ES,1,track points over 500 m apart
+ES10e-13a,Camino Mozárabe de Málaga,Baena-Castro del Río,ES,1,track points over 500 m apart
+ES04a-03a,Camino Mozárabe - Vía de la Plata,Castilblanco de los Arroyos-Almadén de la Plata,ES,1,validated official profile
+ES01c-09b,Camino Francés,Variante-Monasterio de Suso y Yuso,ES,1,track points over 500 m apart
+ES01c-33b,Camino Francés,Variante - Ruada Angustias,ES,1,validated official profile
+ES23a-13a,Camino de Santiago de Castellón - Bajo Aragón,Belchite-Mediana de Aragón,ES,1,validated official profile
+ES04a-05a,Camino Mozárabe - Vía de la Plata,El Real de la Jara-Monesterio,ES,1,validated official profile
+ES01c-07a,Camino Francés,Los Arcos-Logroño,ES,1,validated official profile
+ES04a-26a,Camino Mozárabe - Vía de la Plata,Santa Marta de Tera-Rionegro del Puente,ES,1,validated official profile
+ES23a-02a,Camino de Santiago de Castellón - Bajo Aragón,La Pobla Tornesa-Sierra Engarcerán,ES,1,validated official profile
+ES13a-06a,Camino de la Lana,Almansa-Alpera,ES,1,track points over 500 m apart
+ES04a-29a,Camino Mozárabe - Vía de la Plata,Requejo de Sanabria-Lubian,ES,1,validated official profile
+ES04a-31b,Camino Mozárabe - Vía de la Plata,Verin-Xinzo de Limia,ES,1,track points over 500 m apart
+ES23a-07a,Camino de Santiago de Castellón - Bajo Aragón,Zorita del Maestrazgo-Aguaviva,ES,1,validated official profile
+ES01c-05b,Camino Francés,Villatuerta-Luquín,ES,1,validated official profile
+ES01c-20a,Camino Francés,León-San Martín del Camino,ES,1,validated official profile
+ES04a-30b,Camino Mozárabe - Vía de la Plata,A Gudiña-Verin,ES,1,track points over 500 m apart
+ES01c-14a,Camino Francés,Hontanas-Boadilla del Camino,ES,1,validated official profile
+ES23a-08a,Camino de Santiago de Castellón - Bajo Aragón,Aguaviva-Alcorisa,ES,1,validated official profile
+ES01c-09a,Camino Francés,Nájera-Santo Domingo de la Calzada,ES,1,validated official profile
+ES01c-29a,Camino Francés,Portomarín-Palas de Rei,ES,1,track points over 500 m apart
+ES01c-22a,Camino Francés,Astorga-Rabanal del Camino,ES,1,validated official profile
+ES10e-07a,Camino Mozárabe de Málaga,Villanueva de Algaidas-Cuevas Bajas,ES,1,validated official profile
+ES10e-14b,Camino Mozárabe de Málaga,Castro del Río-Córdoba,ES,1,validated official profile
+ES28a-03b,Camino de El Salvador,Variante-San Miguel del Río,ES,1,validated official profile
+ES04a-04a,Camino Mozárabe - Vía de la Plata,Almadén de la Plata-El Real de la Jara,ES,1,validated official profile
+ES04a-13a,Camino Mozárabe - Vía de la Plata,Cáceres-Cañaveral,ES,1,track points over 500 m apart
+ES46a-01b,Camino de Santiago de Gran Canaria,variante-Ayagaures,ES,1,track points over 500 m apart
+ES23a-09a,Camino de Santiago de Castellón - Bajo Aragón,Alcorisa-Andorra,ES,1,track points over 500 m apart
+ES04a-01a,Camino Mozárabe - Vía de la Plata,Sevilla-Guillena,ES,1,validated official profile
+ES10e-02a,Camino Mozárabe de Málaga,La Junta de los Caminos-Almogía,ES,1,validated official profile
+ES01c-16a,Camino Francés,Carrión de los Condes-Terradillos de los Templarios,ES,1,validated official profile
+ES01c-33a,Camino Francés,Pedrouzo (Arca-O Pino)-Santiago de Compostela,ES,1,validated official profile
+ES04a-35b,Camino Mozárabe - Vía de la Plata,Variante-Por Monasterio de Oseira,ES,1,validated official profile
+ES04a-30a,Camino Mozárabe - Vía de la Plata,Lubian-A Gudiña,ES,1,validated official profile
+ES04a-25a,Camino Mozárabe - Vía de la Plata,Tábara-Santa Marta de Tera,ES,1,track points over 500 m apart
+ES04a-23a,Camino Mozárabe - Vía de la Plata,Zamora-Granja de Moreruela,ES,1,track points over 500 m apart
+ES44a-08a,Camino del Sureste Cartagena-Murcia,Fuente Alamo-Pétrola,ES,1,track points over 500 m apart
+ES04a-34a,Camino Mozárabe - Vía de la Plata,Ourense-Cea,ES,1,track points over 500 m apart
+ES01c-29d,Camino Francés,Variante-Yacimiento de Castromaior,ES,1,validated official profile
+ES30a-09b,Camino del Besaya - Calzada romana,Castrillo de Villavega-Carrión de los Condes,ES,1,track points over 500 m apart
+ES24c-11a,Camí Català de Sant Jaume,Polinya-Terrassa,ES,1,validated official profile
+ES23a-14a,Camino de Santiago de Castellón - Bajo Aragón,Mediana de Aragón-Fuentes de Ebro,ES,1,validated official profile
+ES01c-06a,Camino Francés,Estella-Los Arcos,ES,1,validated official profile
+ES04a-32b,Camino Mozárabe - Vía de la Plata,Xinzo de Limia-Allariz,ES,1,track points over 500 m apart
+ES04a-28a,Camino Mozárabe - Vía de la Plata,Asturianos-Requejo de Sanabria,ES,1,track points over 500 m apart
+ES08a-28a,Camino de Levante,Zamora-Granja de Moreruela,ES,1,constant official elevation
+ES10e-09a,Camino Mozárabe de Málaga,Encinas Reales-Lucena,ES,1,validated official profile
+ES01c-28c,Camino Francés,Variante-Corgo de Santos,ES,1,validated official profile
+ES02a-06b,Camino Portugués desde Tui,Variante-Conxo,ES,1,validated official profile
+ES06a-04a,Camino Inglés,Betanzos-Hospital de Bruma,ES,1,validated official profile
+ES11a-14b,Camino Olvidado,Vegacervera-Buiza,ES,1,validated official profile
+ES04a-06a,Camino Mozárabe - Vía de la Plata,Monesterio-Fuente de Cantos,ES,1,validated official profile
+ES10e-16a,Camino Mozárabe de Málaga,Santa Cruz-Córdoba,ES,1,track points over 500 m apart
+ES24a-08a,Camí Gironí de Sant Jaume,Sant Feliu de Pallerols-Olot,ES,1,validated official profile
+ES08a-19a,Camino de Levante,Escalona-San Martín de Valdeiglesias,ES,1,validated official profile
+ES01c-05a,Camino Francés,Puente la Reina-Estella,ES,1,validated official profile
+ES04a-20a,Camino Mozárabe - Vía de la Plata,San Pedro de Rozados-Salamanca,ES,1,track points over 500 m apart
+ES23a-01a,Camino de Santiago de Castellón - Bajo Aragón,Sant Jaume de Fadrell-La Pobla Tornesa,ES,1,validated official profile
+ES08a-23a,Camino de Levante,Gotarrendura-Arévalo,ES,1,track points over 500 m apart
+ES01c-25a,Camino Francés,Villafranca del Bierzo-O Cebreiro,ES,1,validated official profile
+ES01c-21b,Camino Francés,Villares de Órbigo-Santibáñez de Valdeiglesias,ES,1,validated official profile
+ES24c-22a,Camí Català de Sant Jaume,Candasnos-Bujaraloz,ES,1,track points over 500 m apart
+ES04a-35a,Camino Mozárabe - Vía de la Plata,Cea-Castro de Dozon,ES,1,validated official profile
+ES23a-11a,Camino de Santiago de Castellón - Bajo Aragón,Albalate del Arzobispo-Lécera,ES,1,validated official profile
+ES04a-32a,Camino Mozárabe - Vía de la Plata,Laza-Xunqueira de Ambía,ES,1,track points over 500 m apart
+ES23a-03a,Camino de Santiago de Castellón - Bajo Aragón,Sierra Engarcerán-Mas del Segarró,ES,1,validated official profile
+ES01c-08a,Camino Francés,Logroño-Nájera,ES,1,validated official profile
+ES01c-15b,Camino Francés,Variante-Villovieco,ES,1,validated official profile
+ES01c-11c,Camino Francés,Variante-San Medel,ES,1,validated official profile
+ES23a-04a,Camino de Santiago de Castellón - Bajo Aragón,Mas del Segarró-Santuario de la Virgen de Vallivana,ES,1,validated official profile
+ES11a-14a,Camino Olvidado,La Robla-La Magdalena,ES,1,validated official profile
+ES10e-11a,Camino Mozárabe de Málaga,Cabra-Doña Mencía,ES,1,validated official profile
+PT02a-02a,Caminho Português Interior a Santiago,Viseu-Almarguen,PT,1,outside Spain catalogue
+PT02a-08a,Caminho Português Interior a Santiago,Parada de Aguiar-Vidago,PT,1,outside Spain catalogue
+PT02a-10a,Caminho Português Interior a Santiago,Chaves-Verin,PT,1,outside Spain catalogue
+PT02a-11a,Caminho Português Interior a Santiago,Verín-Laza,PT,1,outside Spain catalogue
+ES09a-24a,Camino del Sureste,Gotarrendura-Arevalo,ES,1,validated official profile
+ES03a-27b,Camino del Norte,Variante-por Cesuras,ES,1,validated Copernicus fallback
+ES04a-33b,Camino Mozárabe - Vía de la Plata,Allariz-Ourense,ES,1,validated official profile
+ES03a-26a,Camino del Norte,Ribadeo-Lourenza,ES,1,validated Copernicus fallback
+ES03a-26b,Camino del Norte,Santiago de Abres-Mondoñedo,ES,1,validated Copernicus fallback
+ES03a-27a,Camino del Norte,Lourenza-Abadin,ES,1,validated Copernicus fallback
+ES03a-28a,Camino del Norte,Abadin-Vilalba,ES,1,validated Copernicus fallback
+ES07a-03d,Camino de Fisterra y Muxía,Lires-Fisterra,ES,1,track points over 500 m apart
+ES24a-05a,Camí Gironí de Sant Jaume,CerviadeTer-Girona,ES,1,validated official profile
+ES03a-29a,Camino del Norte,Vilalba-Baamonde,ES,1,validated Copernicus fallback
+ES03a-30a,Camino del Norte,Baamonde-Sobrado,ES,1,missing or invalid official elevation
+ES03a-30b,Camino del Norte,Variante- por bosque,ES,1,validated Copernicus fallback
+ES03a-30d,Camino del Norte,Variante-As Cruces Boimil,ES,1,missing or invalid official elevation
+ES03a-30c,Camino del Norte,Variante-As Cruces,ES,1,missing or invalid official elevation
+ES03a-30e,Camino del Norte,Variante-As Cruces A Alvariza,ES,1,missing or invalid official elevation
+ES03a-31a,Camino del Norte,Sobrado dos Monxes-Arzua,ES,1,missing or invalid official elevation
+ES03a-31b,Camino del Norte,Variante-Boimorto,ES,1,missing or invalid official elevation
+ES44a-07a,Camino del Sureste Cartagena-Murcia,Jumilla-Fuente Alamo,ES,1,track points over 500 m apart
+ES30a-02a,Camino del Besaya - Calzada romana,Santillana del Mar-Los Corrales de Buelna,ES,1,validated official profile
+ES09a-01c,Camino del Sureste,Variante-Cueva de San Pascual,ES,1,validated official profile
+ES18a-02a,Camino Portugués de la Costa A Guarda-Baiona-Redondela,Baiona-Castrelos (Vigo),ES,1,track points over 500 m apart
+ES24b-02a,Camí de Sant Jaume del Llobregat,Sant Feliu de Llobregat-Martorell,ES,1,validated official profile
+ES01b-01a,Camino Francés por Aragón,Somport-Jaca,ES,1,validated official profile
+ES25a-05a,Camino de Sagunto,Barracas-La casa de la estación,ES,1,track points over 500 m apart
+ES19a-02a,Camino Argar del Sureste de Almería,Cabo de Gata-San José,ES,1,validated official profile
+ES09a-02b,Camino del Sureste,Novelda-Petrer,ES,1,validated official profile
+ES32a-12a,Camino Vía de Bayona,Monasterio de Rodilla-Burgos,ES,1,validated official profile
+ES25a-08a,Camino de Sagunto,Teruel-Cella,ES,1,validated official profile
+ES28a-03a,Camino de El Salvador,Arbás del Puerto-La Pola de Lena,ES,1,validated official profile
+ES34a-02a,Camino Manchego de Ciudad Real a Toledo,Malagón-Urda,ES,1,track points over 500 m apart
+ES13a-13a,Camino de la Lana,Fuentes-Cuenca,ES,1,validated official profile
+ES11a-13b,Camino Olvidado,Boñar-Vegacervera,ES,1,validated official profile
+ES12a-09a,Camino de Madrid,Simancas-Peñaflor de Hornija,ES,1,track points over 500 m apart
+ES05a-04b,Camino Primitivo,Variante-Hospitales,ES,1,validated official profile
+ES10b-05a,Camino Mozárabe de Córdoba,Hinojosa del Duque-Monterrubio de la Serena,ES,1,validated official profile
+ES25a-14a,Camino de Sagunto,Calatayud-Cervera de la Cañada,ES,1,track points over 500 m apart
+ES22a-13a,Camino de Santiago de Barcelona a San Juan de la Peña,Monzon-Berbegal,ES,1,validated official profile
+ES09a-12a,Camino del Sureste,Las Mesas-El Toboso,ES,1,track points over 500 m apart
+ES32a-07a,Camino Vía de Bayona,Vitoria-La Puebla de Arganzón,ES,1,track points over 500 m apart
+ES45a-02b,Camino Lebaniego,Variante-Canal de Francos,ES,1,validated official profile
+ES04b-05b,Vía de la Plata de Zamora a Astorga,Variante-Navianos,ES,1,track points over 500 m apart
+ES29a-02a,Ruta Vadiniense,Espinama-Portilla de la Reina,ES,1,validated official profile
+ES02a-03b,Camino Portugués desde Tui,Variante-Bergunde,ES,1,validated official profile
+ES11a-20a,Camino Olvidado,Congosto-Cabañas Raras,ES,1,track points over 500 m apart
+ES12a-01a,Camino de Madrid,Madrid-Tres Cantos,ES,1,validated official profile
+ES09a-07b,Camino del Sureste,Variante-Chinchilla de Montearagón,ES,1,validated official profile
+ES40b-03a,Camino Variante Espiritual,Vilanova de Arousa-Padrón,ES,1,track points over 500 m apart
+ES06a-02c,Camino Inglés,Sergude-Hospital de Bruma,ES,1,validated official profile
+ES13a-19b,Camino de la Lana,Cifuentes-Mandayona,ES,1,validated official profile
+ES10a-01a,Camino Mozárabe de Almería,Almería-Rioja,ES,1,track points over 500 m apart
+ES21a-03b,Camino Castellano Aragones en Soria,Variante-Carretera,ES,1,validated official profile
+ES20a-03a,Camino del Interior Vasco Riojano,Tolosa-Zegama,ES,1,validated official profile
+ES24c-19a,Camí Català de Sant Jaume,Lleida-Alcarras,ES,1,validated official profile
+ES05a-05a,Camino Primitivo,Pola de Allande-A Mesa,ES,1,validated official profile
+ES19a-03a,Camino Argar del Sureste de Almería,San José-Las Negras,ES,1,validated official profile
+ES32a-09a,Camino Vía de Bayona,Miranda de Ebro-Pancorbo,ES,1,validated official profile
+ES13a-11a,Camino de la Lana,Campillo de Alto buey-Monteagudo de Salinas,ES,1,validated official profile
+ES17a-01a,Camino de Invierno,Ponferrada-Puente de Domingo Flórez,ES,1,track points over 500 m apart
+ES48a-12a,Camino de las Asturias,Pedrosa de Valdeporres-Corconte,ES,1,validated official profile
+ES01a-02b,Camino Francés por Navarra,Puerto de Erro-Larrasoaña,ES,1,validated official profile
+ES24a-13a,Camí Gironí de Sant Jaume,Artes-Manresa,ES,1,validated official profile
+ES24c-23a,Camí Català de Sant Jaume,Bujaraloz-Pina de Ebro,ES,1,track points over 500 m apart
+ES33a-03a,Camino de Baztán,Urdax-Amaiur,ES,1,validated official profile
+ES11a-02a,Camino Olvidado,Güeñes-Nava de Ordunte,ES,1,validated official profile
+ES11a-10a,Camino Olvidado,Guardo-Puente Almuey,ES,1,validated official profile
+ES38a-03b,Camino del Alba,Variante-Agullent,ES,1,validated official profile
+ES25a-07a,Camino de Sagunto,La Puebla de Valverde-Teruel,ES,1,track points over 500 m apart
+ES09a-14a,Camino del Sureste,La Villa de Don Fadrique -Tembleque,ES,1,track points over 500 m apart
+ES37a-01b,Camino de la Lana Valencia-Requena,Variante - Parque Fluvial del Turia,ES,1,validated official profile
+ES09a-28a,Camino del Sureste,Mota del Marqués-Villalpando,ES,1,track points over 500 m apart
+ES46a-01a,Camino de Santiago de Gran Canaria,Maspalomas-San Bartolome de Tirajana,ES,1,validated official profile
+ES06a-03a,Camino Inglés,Pontedeume-Betanzos,ES,1,validated official profile
+ES22a-18a,Camino de Santiago de Barcelona a San Juan de la Peña,Sarsamarcuello-Ena,ES,1,validated official profile
+ES12a-07a,Camino de Madrid,Coca-Alcazarén,ES,1,track points over 500 m apart
+ES05a-07a,Camino Primitivo,Grandas de Salime-A Fonsagrada,ES,1,validated official profile
+FR05a-12a,Voie des Piemonts,Fanjeaux-Mirepoix,FR,1,outside Spain catalogue
+ES21a-04a,Camino Castellano Aragones en Soria,Ágreda-Pozalmuro,ES,1,validated official profile
+ES09a-01b,Camino del Sureste,Variante-Vertedero Municipal,ES,1,validated official profile
+ES05a-10a,Camino Primitivo,Lugo-San Román da Retorta,ES,1,track points over 500 m apart
+ES11a-17a,Camino Olvidado,Fasgar-Igüeña,ES,1,track points over 500 m apart
+ES07a-03a,Camino de Fisterra y Muxía,Olveiroa-Corcubión,ES,1,track points over 500 m apart
+ES19a-01a,Camino Argar del Sureste de Almería,Almeria-Cabo de Gata,ES,1,validated official profile
+ES12a-08b,Camino de Madrid,Variante-Valladolid,ES,1,validated official profile
+ES09a-03a,Camino del Sureste,Petrer-Villena,ES,1,validated official profile
+ES44a-01a,Camino del Sureste Cartagena-Murcia,Cartagena-Corvera,ES,1,track points over 500 m apart
+ES36a-10a,Vía Augusta desde Cádiz,Alcalá de Guadaira-Sevilla,ES,1,validated official profile
+ES04b-06a,Vía de la Plata de Zamora a Astorga,La Bañeza-Astorga,ES,1,track points over 500 m apart
+PT08a-14a,Caminho Central Alentejo e Ribatejo,Alcácer do Sal - Casebres,PT,1,outside Spain catalogue
+ES04b-03b,Vía de la Plata de Zamora a Astorga,Camino Natural Barcial del Barco-Maire de Castroponce,ES,1,track points over 500 m apart
+ES25a-06a,Camino de Sagunto,La casa de la estación-La Puebla de Valverde,ES,1,track points over 500 m apart
+ES09a-21a,Camino del Sureste,Cebreros-San Bartolome de Pinares,ES,1,validated official profile
+ES35a-02a,Camino Sur de Huelva,Trigueros-Valverde del Camino,ES,1,validated official profile
+ES25a-02a,Camino de Sagunto,Torres Torres-Segorbe,ES,1,track points over 500 m apart
+ES48a-22a,Camino de las Asturias,Riaño-Oviedo,ES,1,validated official profile
+ES20a-06b,Camino del Interior Vasco Riojano,Subijana de Álava-La Puebla de Arganzón,ES,1,track points over 500 m apart
+ES10d-01a,Camino Mozárabe de Jaén,Jaén-Martos,ES,1,validated official profile
+ES05a-03a,Camino Primitivo,Salas-Tineo,ES,1,validated official profile
+ES01b-02b,Camino Francés por Aragón,variante-San Juan de la Peña,ES,1,validated official profile
+ES13a-16a,Camino de la Lana,Villaconejos de Trabaque-Salmerón,ES,1,validated official profile
+ES11a-12a,Camino Olvidado,Cistierna-Boñar,ES,1,track points over 500 m apart
+ES10b-09a,Camino Mozárabe de Córdoba,San Pedro de Mérida-Mérida,ES,1,validated official profile
+ES09a-22a,Camino del Sureste,San Bartolome de Pinares-Avila,ES,1,validated official profile
+ES22a-11a,Camino de Santiago de Barcelona a San Juan de la Peña,Algerri-Tamarite de Litera,ES,1,validated official profile
+ES21a-01a,Camino Castellano Aragones en Soria,Gallur-Borja,ES,1,track points over 500 m apart
+ES12a-04a,Camino de Madrid,Cercedilla-Segovia,ES,1,validated official profile
+ES22a-04a,Camino de Santiago de Barcelona a San Juan de la Peña,Montserrat-Igualada,ES,1,abrupt elevation jump
+ES32a-08a,Camino Vía de Bayona,La Puebla de Arganzón-Miranda de Ebro,ES,1,validated official profile
+ES13a-21a,Camino de la Lana,Atienza-Retortillo de Soria,ES,1,validated official profile
+ES17a-06b,Camino de Invierno,Variante-San Vicente de Argozón,ES,1,validated official profile
+ES35a-07a,Camino Sur de Huelva,Valencia del Ventoso-Zafra,ES,1,validated official profile
+ES10b-04a,Camino Mozárabe de Córdoba,Alcaracejos-Hinojosa del Duque,ES,1,validated official profile
+ES36a-03a,Vía Augusta desde Cádiz,Puerto Real-El Puerto de Santa María,ES,1,validated official profile
+ES30a-08b,Camino del Besaya - Calzada romana,Herrera de Pisuerga-Castrillo de Villavega,ES,1,track points over 500 m apart
+ES11a-16a,Camino Olvidado,Riello-Fasgar,ES,1,validated official profile
+ES09a-10a,Camino del Sureste,Minaya-El Provencio,ES,1,track points over 500 m apart
+ES36a-09a,Vía Augusta desde Cádiz,Utrera-Alcalá de Guadaira,ES,1,track points over 500 m apart
+ES05a-01a,Camino Primitivo,Oviedo-Grado,ES,1,validated official profile
+ES24b-03a,Camí de Sant Jaume del Llobregat,Martorell-Montserrat,ES,1,validated official profile
+ES13a-04a,Camino de la Lana,Villena-Caudete,ES,1,validated official profile
+ES21a-07a,Camino Castellano Aragones en Soria,Abejar-San Leonardo de Yagüe,ES,1,track points over 500 m apart
+ES01b-03a,Camino Francés por Aragón,Arrés-Artieda,ES,1,validated official profile
+ES39a-01a,Camino del Sureste desde Benidorm,Benidorm-Relleu,ES,1,track points over 500 m apart
+ES09a-29a,Camino del Sureste,Villalpando-Benavente,ES,1,track points over 500 m apart
+ES13a-01a,Camino de la Lana,Alicante-Orito,ES,1,validated official profile
+ES04b-03a,Vía de la Plata de Zamora a Astorga,Barcial del Barco-Benavente,ES,1,validated official profile
+ES09a-05b,Camino del Sureste,Yecla-Montealegre del Castillo,ES,1,validated official profile
+ES24c-07a,Camí Català de Sant Jaume,Les Mallorquines-Hostalric,ES,1,validated official profile
+ES13a-14a,Camino de la Lana,Cuenca-Bascuñana de San Pedro,ES,1,validated official profile
+ES35a-03b,Camino Sur de Huelva,Variante-Zalamea la Real,ES,1,validated official profile
+ES25a-09a,Camino de Sagunto,Cella-Santa Eulalia del Campo,ES,1,validated official profile
+ES48a-05a,Camino de las Asturias,Vitoria-La Puebla de Arganzón,ES,1,validated official profile
+ES44a-06b,Camino del Sureste Cartagena-Murcia,Variante-Convento de Santa Ana,ES,1,validated official profile
+ES13a-15a,Camino de la Lana,Bascuñana de San Pedro-Villaconejos de Trabaque,ES,1,validated official profile
+ES11a-03a,Camino Olvidado,Nava de Ordunte-Espinosa de los Monteros,ES,1,validated official profile
+ES11a-01a,Camino Olvidado,Bilbao-Güeñes,ES,1,validated official profile
+ES11a-08a,Camino Olvidado,Aguilar de Campoo-Cervera de Pisuerga,ES,1,validated Copernicus fallback
+ES36a-06a,Vía Augusta desde Cádiz,El Cuervo-Lebrija,ES,1,validated official profile
+ES17a-05a,Camino de Invierno,Monforte de Lemos-Chantada,ES,1,track points over 500 m apart
+ES01b-04a,Camino Francés por Aragón,Artieda-Undués de Lerda,ES,1,validated official profile
+ES09a-19a,Camino del Sureste,Escalona-Cadalso de los Vidrios,ES,1,track points over 500 m apart
+ES07a-01a,Camino de Fisterra y Muxía,Santiago de Compostela-Negreira,ES,1,track points over 500 m apart
+ES25a-17a,Camino de Sagunto,Almenar de Soria-Soria,ES,1,track points over 500 m apart
+ES30a-07a,Camino del Besaya - Calzada romana,Santa María de Mave-Herrera de Pisuerga,ES,1,track points over 500 m apart
+ES20a-08a,Camino del Interior Vasco Riojano,Haro-Santo Domingo de la Calzada,ES,1,track points over 500 m apart
+ES04b-04a,Vía de la Plata de Zamora a Astorga,Benavente-Alija del Infantado,ES,1,validated official profile
+ES09a-06a,Camino del Sureste,Montealegre del Castillo-Pétrola,ES,1,track points over 500 m apart
+ES09a-05a,Camino del Sureste,Caudete-Montealegre del Castillo,ES,1,track points over 500 m apart
+ES19a-06a,Camino Argar del Sureste de Almería,Garrucha-Cuevas de Almanzora,ES,1,validated official profile
+ES32a-06a,Camino Vía de Bayona,Salvatierra-Vitoria,ES,1,track points over 500 m apart
+ES01a-04a,Camino Francés por Navarra,Cizur Menor-Puente la Reina,ES,1,validated official profile
+ES09a-20a,Camino del Sureste,Cadalso de los Vidrios-Cebreros,ES,1,validated official profile
+ES39a-03a,Camino del Sureste desde Benidorm,Torremanzanas-Ibi,ES,1,validated official profile
+PT10a-07a,Caminho Central Via Atlântico,Sines - Santiago do Cacém,PT,1,outside Spain catalogue
+ES02a-02a,Camino Portugués desde Tui,O Porriño-Redondela,ES,1,validated official profile
+ES13a-03a,Camino de la Lana,Petrer-Villena,ES,1,validated official profile
+ES11a-02b,Camino Olvidado,Güeñes-Villasana de Mena,ES,1,validated official profile
+ES05a-10b,Camino Primitivo,Variante-Salida puerta de Santiago,ES,1,validated official profile
+PT06a-01a,Camino Torres,Salamanca-Robliza de Cojos,PT,1,outside Spain catalogue
+ES01b-03c,Camino Francés por Aragón,Variante-Corona de San Juan,ES,1,validated official profile
+ES10c-02a,Camino Mozárabe de Granada,Pinos Puente-Moclín,ES,1,validated official profile
+ES38a-01a,Camino del Alba,Jávea-Pego,ES,1,validated official profile
+ES12a-13a,Camino de Madrid,Santervás de Campos-Sahagún,ES,1,track points over 500 m apart
+ES19a-06c,Camino Argar del Sureste de Almería,Antas-Cueva del Almanzora,ES,1,validated official profile
+ES24c-13a,Camí Català de Sant Jaume,Montserrat-Igualada,ES,1,abrupt elevation jump
+ES36a-04a,Vía Augusta desde Cádiz,El Puerto de Santa María-Jérez de la Frontera,ES,1,validated official profile
+ES13a-25b,Camino de la Lana,Variante-Mamolar,ES,1,validated official profile
+ES10a-04b,Camino Mozárabe de Almería,Variante-Abrucena,ES,1,validated official profile
+ES01b-05b,Camino Francés por Aragón,Variante-Foz de Lumbier,ES,1,track points over 500 m apart
+ES12a-08a,Camino de Madrid,Alcazarén-Simancas,ES,1,track points over 500 m apart
+ES32a-11a,Camino Vía de Bayona,Briviesca-Monasterior de Rodilla,ES,1,track points over 500 m apart
+PT10a-06a,Caminho Central Via Atlântico,Porto Covo - Sines,PT,1,outside Spain catalogue
+ES21a-06a,Camino Castellano Aragones en Soria,Soria-Abejar,ES,1,track points over 500 m apart
+ES10b-07b,Camino Mozárabe de Córdoba,Variante-circunvalación,ES,1,validated official profile
+ES42a-01a,Camino del Sureste Ramal Sur,Torre de la Horadada-San Miguel de Salinas,ES,1,track points over 500 m apart
+ES09a-20b,Camino del Sureste,Tiemblo-Ávila,ES,1,validated official profile
+ES13a-21b,Camino de la Lana,Variante-Miedes de Atienza,ES,1,validated official profile
+ES24c-03a,Camí Català de Sant Jaume,Figueres-Bàscara,ES,1,validated official profile
+ES22a-02b,Camino de Santiago de Barcelona a San Juan de la Peña,variante-Terrassa,ES,1,validated official profile
+ES13a-01b,Camino de la Lana,Variante-Vertedero Municipal,ES,1,validated official profile
+ES10c-04a,Camino Mozárabe de Granada,Alcalá la Real-Alcaudete,ES,1,validated official profile
+ES12a-03b,Camino de Madrid,Variante-Mataelpino,ES,1,validated official profile
+ES24c-02a,Camí Català de Sant Jaume,Biure-Figueres,ES,1,validated official profile
+ES20a-01a,Camino del Interior Vasco Riojano,Irún-Hernani,ES,1,validated official profile
+ES22a-17a,Camino de Santiago de Barcelona a San Juan de la Peña,Bolea-Sarsamarcuello,ES,1,validated official profile
+ES13a-22a,Camino de la Lana,Retortillo de Soria-Fresno de Caracena,ES,1,validated official profile
+ES02a-03a,Camino Portugués desde Tui,Redondela-Pontevedra,ES,1,validated official profile
+ES08a-02a,Camino de Levante,Algemesi-Xativa,ES,1,validated official profile
+ES05a-11a,Camino Primitivo,San Roman da Retorta-Melide,ES,1,validated official profile
+ES01b-02c,Camino Francés por Aragón,Variante-Berdun,ES,1,track points over 500 m apart
+ES48a-04a,Camino de las Asturias,Salvatierra-Vitoria,ES,1,validated official profile
+ES10a-06a,Camino Mozárabe de Almería,Alquife-Guadix,ES,1,validated official profile
+ES38a-05a,Camino del Alba,La Font de la Figuera-Almansa,ES,1,validated official profile
+ES25a-04a,Camino de Sagunto,Viver-Barracas,ES,1,track points over 500 m apart
+ES09a-01a,Camino del Sureste,Alicante-Orito,ES,1,validated official profile
+ES20a-06a,Camino del Interior Vasco Riojano,Vitoria Gasteiz-La Puebla de Arganzón,ES,1,validated official profile
+ES43a-03a,Camino de la Santa Cruz,Belmonte-Los Hinojosos,ES,1,validated official profile
+ES10a-08a,Camino Mozárabe de Almería,La Peza-Quéntar,ES,1,validated official profile
+ES44a-06a,Camino del Sureste Cartagena-Murcia,Cieza-Jumilla,ES,1,validated official profile
+ES13a-24a,Camino de la Lana,San Esteban de Gormaz-Quintanarraya,ES,1,validated official profile
+ES08a-13a,Camino de Levante,El Toboso-La Villa de Don Fadrique,ES,1,track points over 500 m apart
+ES24b-01a,Camí de Sant Jaume del Llobregat,Barcelona-Sant Feliu de Llobregat,ES,1,validated official profile
+ES43a-01a,Camino de la Santa Cruz,San Clemente-La Alberca de Záncara,ES,1,validated official profile
+ES05a-08a,Camino Primitivo,A Fonsagrada-O Cádavo,ES,1,validated official profile
+ES05a-02a,Camino Primitivo,Grado-Salas,ES,1,validated official profile
+ES13a-23a,Camino de la Lana,Fresno de Caracena-San Esteban de Gormaz,ES,1,validated official profile
+ES44a-01b,Camino del Sureste Cartagena-Murcia,Variante-Valladolises,ES,1,validated official profile
+ES18a-02b,Camino Portugués de la Costa A Guarda-Baiona-Redondela,Variante-A Gándara,ES,1,validated official profile
+ES01a-04b,Camino Francés por Navarra,Variante-Alto del Perdón,ES,1,validated official profile
+ES24c-05a,Camí Català de Sant Jaume,CerviadeTer-Girona,ES,1,validated official profile
+ES35a-04a,Camino Sur de Huelva,Minas de Río Tinto-Aracena,ES,1,validated official profile
+ES11a-06a,Camino Olvidado,Arija-Olea,ES,1,validated official profile
+ES10a-02a,Camino Mozárabe de Almería,Rioja-Alboloduy,ES,1,validated official profile
+ES33a-01a,Camino de Baztán,Bayona-Ustaritz,ES,1,validated official profile
+ES32a-02a,Camino Vía de Bayona,Irún-Hernani,ES,1,validated official profile
+ES37a-05b,Camino de la Lana Valencia-Requena,Variante - Caudete de las Fuentes,ES,1,validated official profile
+ES42a-05a,Camino del Sureste Ramal Sur,Elche-Orito,ES,1,validated official profile
+ES24c-12a,Camí Català de Sant Jaume,Terrassa-Montserrat,ES,1,abrupt elevation jump
+ES42a-03a,Camino del Sureste Ramal Sur,Orihuela-Albatera,ES,1,track points over 500 m apart
+ES25a-01a,Camino de Sagunto,El Puerto de Sagunto-Torres Torres,ES,1,validated official profile
+ES12a-06a,Camino de Madrid,Santa María la Real de Nieva-Coca,ES,1,track points over 500 m apart
+ES49a-02a,Camino Mendocino a Santiago,Viñuelas-Torrelaguna,ES,1,validated official profile
+ES24c-15a,Camí Català de Sant Jaume,La Panadella-Cervera,ES,1,validated official profile
+ES10c-05a,Camino Mozárabe de Granada,Alcaudete-Baena,ES,1,validated official profile
+ES15a-07a,Ruta del Argar,Riopar - Vianos,ES,1,validated official profile
+ES46a-03a,Camino de Santiago de Gran Canaria,Cruz de Tejeda-Galdar,ES,1,abrupt elevation jump
+ES22a-03a,Camino de Santiago de Barcelona a San Juan de la Peña,Ullastrell-Montserrat,ES,1,validated official profile
+ES08a-24a,Camino de Levante,Arévalo-Medina del Campo,ES,1,track points over 500 m apart
+ES18a-01a,Camino Portugués de la Costa A Guarda-Baiona-Redondela,A Guarda-Baiona,ES,1,validated official profile
+ES15a-03a,Ruta del Argar,La Encarnación - Moratalla,ES,1,validated official profile
+ES22a-01a,Camino de Santiago de Barcelona a San Juan de la Peña,Barcelona-Sant Cugat del Valles,ES,1,validated official profile
+ES48a-18a,Camino de las Asturias,Prioro-Lois,ES,1,validated official profile
+ES30a-06a,Camino del Besaya - Calzada romana,Aguilar de Campoo-Santa María de Mave,ES,1,validated official profile
+ES09a-23a,Camino del Sureste,Ávila-Gotarrendura,ES,1,validated official profile
+ES48a-08a,Camino de las Asturias,Espejo-Boveda,ES,1,validated official profile
+ES11a-18a,Camino Olvidado,Igüeña-Labaniego,ES,1,validated official profile
+ES24c-06a,Camí Català de Sant Jaume,Girona-Les Mallorquines,ES,1,validated official profile
+ES02a-04a,Camino Portugués desde Tui,Pontevedra-Caldas de Reis,ES,1,validated official profile
+ES04b-02a,Vía de la Plata de Zamora a Astorga,Granja de Moreruela-Barcial del Barco,ES,1,track points over 500 m apart
+ES38a-02a,Camino del Alba,Pego-Beniarrés,ES,1,validated official profile
+ES28a-02d,Camino de El Salvador,Rodiezmo-Villanueva de la Tercia,ES,1,validated official profile
+ES01b-02a,Camino Francés por Aragón,Jaca-Arrés,ES,1,validated official profile
+ES08a-08a,Camino de Levante,Chinchilla del Montearagón-Albacete,ES,1,track points over 500 m apart
+ES49a-04a,Camino Mendocino a Santiago,Soto del Real-Manzanares el Real,ES,1,validated official profile
+ES24c-14a,Camí Català de Sant Jaume,Igualada-La Panadella,ES,1,validated official profile
+ES28a-02a,Camino de El Salvador,La Pola de Gordón-Arbás del Puerto,ES,1,validated official profile
+ES11a-03b,Camino Olvidado,Villasana de Mena-Espinosa de los Monteros,ES,1,validated official profile
+ES29a-06a,Ruta Vadiniense,Gradefes-Mansilla de las Mulas,ES,1,validated official profile
+ES40b-02a,Camino Variante Espiritual,A Armenteira-Vilanova de Arousa,ES,1,validated official profile
+ES44a-04a,Camino del Sureste Cartagena-Murcia,Molina de Segura-Archena,ES,1,validated official profile
+ES32a-01a,Camino Vía de Bayona,Bayona-Irún,ES,1,track points over 500 m apart
+ES12a-11a,Camino de Madrid,Medina de Rioseco-Cuenca de Campos,ES,1,validated official profile
+ES25a-10a,Camino de Sagunto,Santa Eulalia del Campo-Monreal del Campo,ES,1,validated official profile
+ES21a-08a,Camino Castellano Aragones en Soria,San Leonardo de Yagüe-Mamolar,ES,1,track points over 500 m apart
+ES48a-15a,Camino de las Asturias,Brañosera-Cervera de Pisuerga,ES,1,validated official profile
+ES37a-04a,Camino de la Lana Valencia-Requena,Siete Aguas - Requena,ES,1,track points over 500 m apart
+ES12a-07c,Camino de Madrid,Llanos-Olmedo,ES,1,track points over 500 m apart
+ES24a-11a,Camí Gironí de Sant Jaume,Vic-l'Estany,ES,1,validated official profile
+ES21a-03a,Camino Castellano Aragones en Soria,Tarazona-Ágreda,ES,1,validated official profile
+ES09a-15a,Camino del Sureste,Tembleque-Almonacid de Toledo,ES,1,track points over 500 m apart
+ES24c-17a,Camí Català de Sant Jaume,Anglesola-El Palau dAnglesola,ES,1,validated official profile
+ES10b-08c,Camino Mozárabe de Córdoba,Variante-Río Burdalo,ES,1,track points over 500 m apart
+ES24a-04a,Camí Gironí de Sant Jaume,Bascara-CerviadeTer,ES,1,validated official profile
+ES45a-02a,Camino Lebaniego,Sobrelapeña-Santo Toribio de Liébana,ES,1,validated official profile
+ES12a-12a,Camino de Madrid,Cuenca de Campos-Santervás de Campos,ES,1,validated official profile
+ES08a-04a,Camino de Levante,Moixent-La Font de la Figuera,ES,1,validated official profile
+ES01b-05a,Camino Francés por Aragón,Undués de Lerda-Monreal,ES,1,track points over 500 m apart
+ES10b-08b,Camino Mozárabe de Córdoba,Variante-Santa Amalia,ES,1,track points over 500 m apart
+ES19a-09a,Camino Argar del Sureste de Almería,Almendricos-Lorca,ES,1,validated official profile
+ES13a-12a,Camino de la Lana,Monteagudo de las Salinas-Fuentes,ES,1,validated official profile
+ES10b-02a,Camino Mozárabe de Córdoba,Cerro Muriano-Villaharta,ES,1,validated official profile
+ES33a-04b,Camino de Baztán,Variante-Urrasun,ES,1,validated official profile
+ES15a-01a,Ruta del Argar,Lorca - Zarcilla de Ramos,ES,1,validated official profile
+ES19a-07a,Camino Argar del Sureste de Almería,Cuevas de Almanzora-Huércal Overa,ES,1,validated official profile
+ES20a-07a,Camino del Interior Vasco Riojano,La Puebla de Arganzón-Haro,ES,1,validated official profile
+ES24a-14a,Camí Gironí de Sant Jaume,Manresa-Montserrat,ES,1,validated official profile
+ES08a-06a,Camino de Levante,Almansa-Higueruela,ES,1,track points over 500 m apart
+ES19a-06b,Camino Argar del Sureste de Almería,Vera-Antas,ES,1,validated official profile
+ES11a-15a,Camino Olvidado,La Magdalena-Riello,ES,1,track points over 500 m apart
+ES22a-16a,Camino de Santiago de Barcelona a San Juan de la Peña,Huesca-Bolea,ES,1,validated official profile
+ES35a-06a,Camino Sur de Huelva,Cañaveral de León-Valencia del Ventoso,ES,1,validated official profile
+ES04b-05a,Vía de la Plata de Zamora a Astorga,Alija del Infantado-La Bañeza,ES,1,validated official profile
+ES38a-03a,Camino del Alba,Beniarrés-Ontinyent,ES,1,validated official profile
+ES37a-07a,Camino de la Lana Valencia-Requena,Mira - Cardenete,ES,1,validated official profile
+ES45a-01a,Camino Lebaniego,San Vicente de la Barquera-Sobrelapeña,ES,1,validated official profile
+ES30a-08a,Camino del Besaya - Calzada romana,Herrera de Pisuerga-Bárcena de Campos,ES,1,track points over 500 m apart
+ES10b-01a,Camino Mozárabe de Córdoba,Córdoba-Cerro Muriano,ES,1,validated official profile
+ES15a-11a,Ruta del Argar,Tomelloso - Alcázar de San Juan,ES,1,validated official profile
+PT08a-13a,Caminho Central Alentejo e Ribatejo,Grândola - Alcácer do Sal,PT,1,outside Spain catalogue
+ES13a-07a,Camino de la Lana,Alpera-Alatoz,ES,1,validated official profile
+ES05a-04a,Camino Primitivo,Tineo-Pola de Allande,ES,1,validated official profile
+ES35a-03a,Camino Sur de Huelva,Valverde del Camino-Minas de Río Tinto,ES,1,validated official profile
+ES48a-06a,Camino de las Asturias,La Puebla de Arganzón-Salcedo,ES,1,validated official profile
+ES12a-04c,Camino de Madrid,Valsaín-La Granja,ES,1,validated official profile
+ES07a-02a,Camino de Fisterra y Muxía,Negreira-Olveiroa,ES,1,validated official profile
+ES22a-14a,Camino de Santiago de Barcelona a San Juan de la Peña,Berbegal-PueyodeFananas,ES,1,track points over 500 m apart
+ES19a-04a,Camino Argar del Sureste de Almería,Las Negras-Carboneras,ES,1,validated official profile
+ES06a-05a,Camino Inglés,Hospital de Bruma-Sigüeiro,ES,1,track points over 500 m apart
+ES34a-03a,Camino Manchego de Ciudad Real a Toledo,Urda-Los Yébenes,ES,1,track points over 500 m apart
+ES37a-01a,Camino de la Lana Valencia-Requena,Valencia - Loriguilla,ES,1,track points over 500 m apart
+ES09a-04b,Camino del Sureste,Villena-Yecla,ES,1,track points over 500 m apart
+ES15a-05a,Ruta del Argar,Socovos - Elche de la Sierra,ES,1,validated official profile
+ES37a-06a,Camino de la Lana Valencia-Requena,Fuenterrobles-Mira,ES,1,track points over 500 m apart
+ES22a-08a,Camino de Santiago de Barcelona a San Juan de la Peña,Tarrega-Castell del Remei,ES,1,validated official profile

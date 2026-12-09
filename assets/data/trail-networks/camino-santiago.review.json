@@ -1,0 +1,3266 @@
+{
+  "source_url": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+  "source_date": null,
+  "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+  "attribution": "Derived from IGN/CNIG data by FEAACS, CC BY 4.0",
+  "routes": {
+    "ES02a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-18b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES40a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES49a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES43a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-20a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES07a-03c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-06b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES36a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES37a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-27a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES46a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES37a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-25a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES43a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-13b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES17a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-26a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-20a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES08a-26a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-21a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES30a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-07b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES17a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES07a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES17a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10c-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES49a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-01c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-01c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-17b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES22a-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES08a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES42a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-03c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES07a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-10b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES39a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES08a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES44a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-05b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-08b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES40b-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-25a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-06b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-13b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES43a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES36a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-11b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES30a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES30a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES44a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-12b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-20a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-27b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10d-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-26b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-12b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-24a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-23b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-11c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-11d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-01c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES34a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-01c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-01d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-01e": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-28b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-13c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-07b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-02c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-25b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES39a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES36a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES30a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-24a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-26c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-12d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-12c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-27a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-12c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-20a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-24b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-11b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-18b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-23a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-22a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-14b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-12e": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-21a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-12f": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES14a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-32a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-02d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-33a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-34b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-31a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-23b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-31c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-14d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-38a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-37a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-31a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-13b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-16b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-29b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-09c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-17b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-23a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-25c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-26a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-30a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-29c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-28d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-27a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-31b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10c-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-28a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-36a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-33b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-26a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-29a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-05b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-20a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-22a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-14b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-33a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-35b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-30a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-29d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-28c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-06b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-14b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES08a-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-25a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-21b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04a-35a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-15b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01c-11c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES23a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10e-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-24a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-27b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES04a-33b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-26a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES03a-26b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES03a-27a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES03a-28a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES24a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES03a-29a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES03a-30b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES30a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-01c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24b-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-13b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES45a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-07b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-02c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-19b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES21a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES37a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES46a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES06a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES21a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-08b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES36a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-21a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-22a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10d-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-22a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-21a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES17a-06b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES36a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24b-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04b-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-05b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES44a-06b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "ES36a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04b-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-20a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES39a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-10b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-03c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10c-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-06c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES36a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-25b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-07b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-20b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-21b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10c-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-22a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES08a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES43a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES44a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-24a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24b-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES43a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-23a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES44a-01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES18a-02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES32a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES37a-05b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES42a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES49a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10c-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES18a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES30a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES09a-23a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES02a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-02d": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES01b-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES49a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES28a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES11a-03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES29a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES40b-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES44a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES25a-10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES21a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24c-17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES45a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES08a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES33a-04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES20a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES24a-14a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-06b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES04b-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES38a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES37a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES45a-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES10b-01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES13a-07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES05a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES35a-03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES48a-06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES12a-04c": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES07a-02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES19a-04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES15a-05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    },
+    "ES22a-08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoSantiago/MapServer/1"
+    }
+  }
+}

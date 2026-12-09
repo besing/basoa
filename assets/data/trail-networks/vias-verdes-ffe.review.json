@@ -1,0 +1,292 @@
+{
+  "source_url": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+  "source_date": "2026-12-03",
+  "attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+  "routes": {
+    "FFE-192": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/fc-baeza-utiel-reolid-segura/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-7": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/denia/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-14": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/maigmo/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/maigmo",
+      "track_archive": "maigmo--camino-natural-via-verde-del-maigmo-0.gpx"
+    },
+    "FFE-181": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/benidorm/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-12": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/alcoi/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-15": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/torrevieja/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-16": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/xixarra/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-21": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/lucainena/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/lucainena",
+      "track_archive": "lucainena--0515_lucainena-aguaamargagpx_553776.zip"
+    },
+    "FFE-124": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/guadix-almendricos-huercal-overa/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-22": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/la-camocha/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-33": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/eo/",
+      "surface": "Tierra compactada (7 km) y asfalto (5,5 km)",
+      "multipart_checked": true
+    },
+    "FFE-30": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ferrocarril-estrategico/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-29": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/valle-del-turon/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-136": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mina-la-jayona/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/la-jayona",
+      "track_archive": "la-jayona--s6_20gpx_451459.zip"
+    },
+    "FFE-34": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/llobregat/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-126": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/nicolau/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-153": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/santander-mediterraneo-burgos-la-engaña/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-36": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/santander-mediterraneo-burgos/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-118": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/matagorda/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-174": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/pas/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-45": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mar/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-190": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/argamasilla-de-alba/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-49": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/poblete/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-173": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/trenillo-de-la-calza/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-133": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/minas-de-san-quintin/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-196": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/guadiato-y-pedroches-fuenteobejuna/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-167": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/tren-petit/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-148": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ferrocarriles-vascongados/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-60": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mutiloa-ormaiztegi/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-64": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/molinos-del-agua/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_stage": "CNT503_000.0",
+      "elevation_archive_id": 494
+    },
+    "FFE-62": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/guadiana/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false,
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_stage": "CNT501_000.0",
+      "elevation_archive_id": 492
+    },
+    "FFE-182": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/rio-tinto/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-134": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/canfranero/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-67": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/aceite/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-72": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/rio-oja/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-77": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/esla/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-161": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/rincon-de-la-victoria/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-87": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mazarron/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-164": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/salnes/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-183": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/camino-de-hierro/",
+      "surface": "Traviesas de madra y entariamado",
+      "multipart_checked": false
+    },
+    "FFE-141": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ruta-de-la-plata-salamanca-alba-tormes/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false,
+      "elevation_source": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/via-de-la-plata/tramo-carbajosa",
+      "track_archive": "via-de-la-plata__tramo-carbajosa--0619_2_vplata_tramo2_cicloetapa.gpx"
+    },
+    "FFE-97": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/el-ronquillo/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-96": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/sierra-norte-sevilla/",
+      "surface": "A partir del km. 4 asfalto",
+      "multipart_checked": false
+    },
+    "FFE-178": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/delta-del-ebre-aldea/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    },
+    "FFE-165": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ruta-de-la-plata-barcial-pobladura/",
+      "surface": "Tierra compactada",
+      "multipart_checked": false
+    }
+  },
+  "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+}

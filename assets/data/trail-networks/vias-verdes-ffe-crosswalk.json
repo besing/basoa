@@ -1,0 +1,16 @@
+{
+  "published": {
+    "46": "VV:IGN-670000200006",
+    "55": "VV:IGN-670000200066",
+    "69": "VV:IGN-670000200053",
+    "75": "VV:IGN-670000200036",
+    "90": "VV:IDENA-7400047",
+    "101": "VV:IGN-670000200007-north, VV:IGN-670000200007-south",
+    "107": "VV:IGN-670000200021",
+    "109": "VV:IGN-670000200064",
+    "189": "VV:IGN-670000200015"
+  },
+  "hold": {
+    "154": "FFE describes a loop, but its trailheads and IGN line describe an open route."
+  }
+}

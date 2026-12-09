@@ -1,0 +1,398 @@
+{
+  "source_url": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+  "source_date": null,
+  "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+  "attribution": "Derived from IGN/CNIG data by Consorcio Camino del Cid, CC BY 4.0",
+  "routes": {
+    "SEN0101": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0211": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0102": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0103": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0104": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0105": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0106": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0107": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0108": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0109": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0213": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0110": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0111": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0112": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0113": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0114": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0115": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0201": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0202": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0203": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0204": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0205": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0206": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0207": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0208": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0209": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0210": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0212": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0401": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0402": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0403": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0404": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0405": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0409": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0406": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0407": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0410": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0411": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0412": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0502": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0503": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0505": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0510": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0507": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0508": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0509": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0511": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "SEN0602": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0603": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0601": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0702": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0701": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0306": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0311": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0314": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0313": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0310": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0301": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0308": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0304": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0302": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0303": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0305": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0309": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    },
+    "SEN0312": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminoDelCid/MapServer/1"
+    }
+  }
+}

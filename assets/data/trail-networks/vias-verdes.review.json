@@ -1,0 +1,13 @@
+{
+  "source_url": "https://geoportal.navarra.es/es/idena/descargar",
+  "source_date": "2026-09-28",
+  "attribution": "Derived from IDENA / Gobierno de Navarra · CC BY 4.0",
+  "routes": {
+    "IDENA-7400047": {
+      "use": "shared",
+      "surface": "Compacted earth with some loose gravel",
+      "evidence": "https://www.visitnavarra.es/es/accesibilidad-visual-en-turismo-de-navarra"
+    }
+  },
+  "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+}

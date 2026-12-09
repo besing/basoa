@@ -1,0 +1,1375 @@
+{
+  "source_url": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+  "source_date": null,
+  "attribution": "Derived from Caminos Naturales, © Ministerio de Agricultura, Pesca y Alimentación",
+  "routes": {
+    "CNT228_031.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT112_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT508_003.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT242_008.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT104_003.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT119_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT238_003.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_005.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_011.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT233_001.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_004.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT239_004.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_027.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT102_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/sendas-abalo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT614_006.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT235_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT601_006.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/riaza",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT614_006.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT209_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT239_001.2": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT229_002.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT233_002.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT601_002.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/riaza",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT204_002.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_023.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT508_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT219_001.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT103_006.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT122_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_016.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT103_002.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT103_009.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT220_001.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_010.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_025.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT243_001.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_004.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT202_005.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT601_005.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/riaza",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT239_002.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_020.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT704_005.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT218_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT101_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ecologicas-catoira",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT229_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT233_016.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_001.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT213_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT210_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT239_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT303_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_027.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT242_005.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT101_002.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ecologicas-catoira",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_013.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_022.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT220_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_018.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT228_042.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT214_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT238_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT238_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT204_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_007.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT134_024.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT301_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT220_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_017.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT202_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT103_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT303_002.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_006.2": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT228_040.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_006.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT223_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_020.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT704_004.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_005.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT211_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT703_016.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT601_004.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/riaza",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_004.2": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT219_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT233_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT229_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_012.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT243_001.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT704_014.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_004.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT104_005.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_026.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT233_017.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT239_003.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT234_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_004.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT103_007.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT239_002.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT215_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT601_001.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/riaza",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT119_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_016.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT104_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT103_008.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT233_015.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_008.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT220_001.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT704_008.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT213_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_016.2": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT242_003.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT103_003.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_016.3": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_021.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT102_003.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/sendas-abalo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT102_002.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/sendas-abalo",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_002.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_002.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_014.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT242_007.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT206_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_011.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_009.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT103_004.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT202_004.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_003.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT230_001.3": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT240_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT242_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT134_005.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_018.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT104_006.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_011.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_013.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_019.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_026.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT704_012.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_014.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT242_007.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/hoya-de-huesca",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT104_007.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT229_003.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT239_001.1": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/muntanyes-prades",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT202_006.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_007.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT201_000.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_006.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT223_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT202_008.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_009.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT228_042.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT601_002.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/riaza",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT704_010.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT211_002.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT704_016.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_023.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_015.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT217_001.3": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT223_001.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT235_001.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_024.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_025.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_010.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT103_005.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/dos-arrieiros",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_019.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT104_004.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT104_001.0": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "elevation_source": "https://www.mapa.gob.es/es/cartografia-y-sig/ide/descargas/desarrollo-rural/red-caminos-naturales",
+      "source_date": null
+    },
+    "CNT120_027.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_024.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_025.1": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    },
+    "CNT120_011.0": {
+      "use": "unreviewed",
+      "include_unverified_use": true,
+      "evidence": "https://caminosnaturales.es/es/red-de-caminos-naturales",
+      "geometry_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosNaturales/MapServer/1",
+      "source_date": null
+    }
+  }
+}

@@ -1,0 +1,742 @@
+stage_id,itinerary,stage,decision,official_page
+CNT310_002.0,Camino Natural de l'Antic Trenet,Ramal a Benifairó de la Valldigna. Senderista,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/antic_trenet
+CNT108_002.0,Camino Natural de la Mirada Circular: Ancares Leoneses de Guimará a Balboa,Etapa 2: Pereda de Ancares - Burbia (itinerario senderista),Copernicus retained,
+CNT230_004.3,Camino Natural de Sort i La Vall d'Àssua,Ramal: Ermita de Santa Ana,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT228_031.0,Camino Natural del Ebro,Etapa 31: Escatrón - Chiprana,no verified equivalent publisher track,
+CNT228_028.0,Camino Natural del Ebro,Etapa 28: Pina de Ebro - Velilla de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT112_000.0,Camino Natural de Sarón - La Penilla,Sarón - La Penilla,no verified equivalent publisher track,
+CNT402_003.0,Camino Natural Camí de Cavalls,Etapa 3: Cabo de Favàritx - Arenal d'en Castell,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa3
+CNT704_022.0,Camino Natural de Fuerteventura,Etapa M: PR-FV 56: El Puertito - Caleta de La Madera - El Puertito,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa22
+CNT614_036.1,Camino Natural del Guadiana,Ramal del Caia,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT614_026.0,Camino Natural del Guadiana,Etapa 26: Valdivia - Villanueva de la Serena,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT508_003.0,Camino Natural Vía Verde del Aceite,Vía Verde del Aceite: Moriles - Campo Real,no verified equivalent publisher track,
+CNT228_012.0,Camino Natural del Ebro,Etapa 12: Miranda de Ebro - Haro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT244_013.0,Camino Natural de Matarraña - Algars,Etapa 13: Arnés - Beceite (itinerario senderista),Copernicus retained,
+CNT242_008.0,Camino Natural de la Hoya de Huesca,Etapa 8: Casbas - Bierge,no verified equivalent publisher track,
+CNT104_003.0,Camino Natural de la Ribeira Sacra,Ruta de Arcos,no verified equivalent publisher track,
+CNT207_000.0,Camino Natural Vía Verde del río Oja,Río Oja,no verified equivalent publisher track,
+CNT119_002.0,Camino Natural del Carballeda de Avia,Ramal a Pena Corneira,no verified equivalent publisher track,
+CNT121_042.0,Camino Natural Senda del Duero,Etapa 42: La Fregeneta - Vega Terrón,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT238_003.0,Camino Natural del Glorieta,Camino de la acequia del Mas de Forès,no verified equivalent publisher track,
+CNT233_011.0,Camino Natural Senda del Pastoreo,Etapa 11: Okina - Antoñana,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa11
+CNT242_005.0,Camino Natural de la Hoya de Huesca,Etapa 5: Arguis - Nocito,no verified equivalent publisher track,
+CNT107_000.0,Camino Natural de Muñigo - Covadonga,Muñigo - Covadonga,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/munigo-covadonga
+CNT134_016.0,Camino Natural del Santander - Mediterráneo,Tramo Término municipal de Calatayud,no verified equivalent publisher track,
+CNT120_011.2,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 11,no verified equivalent publisher track,
+CNT402_007.0,Camino Natural Camí de Cavalls,Etapa 7: Els Alocs - Playa de Algaiarens,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa7
+CNT233_001.1,Camino Natural Senda del Pastoreo,Etapa 1.1: Ramal Leintz-Gatzaga,no verified equivalent publisher track,
+CNT613_003.0,Camino Natural de Las Villuercas,Etapa 3: Collado de Gaitanejos - Guadalupe (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villuercas
+CNT237_001.0,Camino Natural de Les Mines,Itinerario principal (itinerario senderista),Copernicus retained,
+CNT120_004.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 4: Benia de Onís - Cangas de Onís,no verified equivalent publisher track,
+CNT233_014.0,Camino Natural Senda del Pastoreo,Etapa 14: Urbasa - Artaza,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa14
+CNT402_006.0,Camino Natural Camí de Cavalls,Etapa 6: Binimel.là - Els Alocs,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa6
+CNT239_004.0,Camino Natural de las Muntanyes de Prades,Camino Vell de Montblanc,no verified equivalent publisher track,
+CNT614_037.1,Camino Natural del Guadiana,Ramal embarcadero Villarreal,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT120_027.2,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 27,no verified equivalent publisher track,
+CNT102_001.0,Camino Natural de las sendas en Abalo,Senda del Camino Real,no verified equivalent publisher track,
+CNT228_024.1,Camino Natural del Ebro,Etapa 24.1: Alternativa Mirador del Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_005.0,Camino Natural del Ebro,Etapa 5: Orbaneja del Castillo - Valdelateja - Pesquera de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT610_005.0,Camino Natural Vía Verde de la sierra de Alcaraz,Tramo Reolid a límite provincial Albacete - Jaén,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/renacimiento
+CNT230_003.1,Camino Natural de Sort i La Vall d'Àssua,Ramal: Fuente de Libeto,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT228_009.1,Camino Natural del Ebro,Etapa 9.1: Puente de Valdecastro - Cillaperlata,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT615_028.0,Camino Natural del Tajo,Etapa 28: Aldeanueva de Barbarroya - Puente del Arzobispo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT603_001.5,Camino Natural del Valle del Lozoya,Ramal a Canencia (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT244_005.0,Camino Natural de Matarraña - Algars,Etapa 5: Valdeltormo - Mazaleón (itinerario senderista),Copernicus retained,
+CNT701_004.1,Camino Natural de La Palma,GR-130 Etapa 4: Alternativa por Buracas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT615_011.0,Camino Natural del Tajo,Etapa 11: Mantiel - Alocén,no verified equivalent publisher track,
+CNT228_042.1,Camino Natural del Ebro,Etapa 42.1: Ramal Ermita de L'Aldea,ambiguous source ID,
+CNT614_006.2,Camino Natural del Guadiana,Ramal al Puente Nuevo,no verified equivalent publisher track,
+CNT134_006.1,Camino Natural del Santander - Mediterráneo,Tramo Villarmero - Burgos - Cojóbar (itinerario senderista),Copernicus retained,
+CNT134_006.2,Camino Natural del Santander - Mediterráneo,Tramo Villarmero - Burgos - Cojóbar (itinerario ciclista),cycling variant,
+CNT618_001.0,Camino Natural de la Cañada Real Soriana Oriental,Madrid desde l.p. Guadalajara hasta l.p. Toledo (itinerario senderista),Copernicus retained; local track diverges,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-oriental
+CNT618_002.0,Camino Natural de la Cañada Real Soriana Oriental,Madrid desde l.p. Guadalajara hasta l.p. Toledo (itinerario ciclista),cycling variant,
+CNT402_018.0,Camino Natural Camí de Cavalls,Etapa 18: Binissafúller - Punta Prima,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa18
+CNT614_039.3,Camino Natural del Guadiana,Ramal Cheles - camino a embarcadero,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT106_003.1,Camino Natural de la Senda del Oso,Ramal Parque de la Prehistoria,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/senda-del-oso
+CNT235_002.0,Camino Natural de l’Anell Verd,Ramal de la Font de Golbes,no verified equivalent publisher track,
+CNT614_029.0,Camino Natural del Guadiana,Etapa 29: Valdetorres - Valverde de Mérida,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT230_001.2,Camino Natural de Sort i La Vall d'Àssua,Alternativa: Conexión circuito sur de Sort con la fuente de la Matraca,ambiguous source ID,
+CNT601_006.0,Camino Natural de los hayedos y robledales de Riaza,Senda 6: Camino de La Tejera,no verified equivalent publisher track,
+CNT603_001.6,Camino Natural del Valle del Lozoya,Ramal a la Ermita de Ntra. Sra. de los Prados (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT614_006.1,Camino Natural del Guadiana,Ramal a Ojos del Guadiana,no verified equivalent publisher track,
+CNT209_000.0,Camino Natural del embalse de Lanuza,Embalse de Lanuza,no verified equivalent publisher track,
+CNT615_043.0,Camino Natural del Tajo,Etapa 43: Herrera de Alcántara - Cedillo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT239_001.2,Camino Natural de las Muntanyes de Prades,Roca de Gringol,no verified equivalent publisher track,
+CNT604_005.0,Camino Natural del río Rivera de Acebo,Senda nº 5: Puerto de Castilla Sur,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT615_020.0,Camino Natural del Tajo,Etapa 20: Aranjuez - Villamejor,no verified equivalent publisher track,
+CNT229_002.1,Camino Natural del Somontano de Barbastro,Ramal Ermita de la Virgen de la Viña,no verified equivalent publisher track,
+CNT228_011.1,Camino Natural del Ebro,Etapa 11.1: Puentalarrá/Larrazubi - Miranda de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT233_002.0,Camino Natural Senda del Pastoreo,Etapa 2: Arlaban - Urkiola,no verified equivalent publisher track,
+CNT601_005.4,Camino Natural de los hayedos y robledales de Riaza,Senda 5.4: El Muyo - Collado Infantes - Serracín. Ramal collado,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/hayedos-y-robledales-riaza
+CNT217_001.2,Camino Natural del río Segre y pantano de Utxesa,Ramal La Fonteneta,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/rio-segre-pantano-utxesa
+CNT139_001.0,Camino Natural Vía Nova,Tramo 1: Portela - Santa Comba (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/via-nova
+CNT119_013.0,Camino Natural del Carballeda de Avia,Tramo: Barcial del Barco - Maire de Castroponce,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/via-de-la-plata/barcial-del-barco
+CNT228_019.0,Camino Natural del Ebro,Etapa 19.3: Ramal conexión etapa 19.2,ambiguous source ID,
+CNT614_009.1,Camino Natural del Guadiana,Ramal a Laguna La Posadilla,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT601_002.1,Camino Natural de los hayedos y robledales de Riaza,Senda 2.1: Ramal de la ermita de Hontanares,no verified equivalent publisher track,
+CNT204_002.1,Camino Natural Vía Verde del Ferrocarril Vasco-Navarro,Ramal Ermita de Ntra. Sra. de Arquijas,no verified equivalent publisher track,
+CNT614_031.0,Camino Natural del Guadiana,Etapa 31: La Zarza - Mérida,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT134_023.0,Camino Natural del Santander - Mediterráneo,Tramo CN VV Ojos Negros: Santa Eulalia - Puerto Escandón,no verified equivalent publisher track,
+CNT121_012.1,Camino Natural Senda del Duero,Ramal a Quintanilla de Arriba,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT607_000.0,Camino Natural Vía Verde de La Jara,Vía Verde de La Jara,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/jara
+CNT129_000.0,Camino Natural de la Ruta de la Conquista,(itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-conquista
+CNT310_001.0,Camino Natural de l'Antic Trenet,Ramal a Alzira. Senderista,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/antic_trenet
+CNT310_003.0,Camino Natural de l'Antic Trenet,Ramal a playa de Tavernes de la Valldigna,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/antic_trenet
+CNT310_000.1,Camino Natural de l'Antic Trenet,Itinerario principal. Ciclista,cycling variant,
+CNT310_003.1,Camino Natural de l'Antic Trenet,Ramal a playa de Tavernes de la Valldigna. Ciclista,cycling variant,
+CNT508_002.0,Camino Natural Vía Verde del Aceite,Vía Verde de la Subbética,no verified equivalent publisher track,
+CNT614_026.1,Camino Natural del Guadiana,Alternativa margen derecho río Guadiana,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT310_002.1,Camino Natural de l'Antic Trenet,Ramal a Benifairó de la Valldigna. Ciclista,cycling variant,
+CNT230_006.0,Camino Natural de Sort i La Vall d'Àssua,Etapa 6: De Les Bordes de Llessui al Pas de Mainera,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT219_001.1,Camino Natural Vía Verde del Ferro i el Carbó,Ramal 1.1,no verified equivalent publisher track,
+CNT615_014.1,Camino Natural del Tajo,Ramal Etapa 14,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT228_016.0,Camino Natural del Ebro,Etapa 16: Oyón/Oion - Mendavia,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT601_003.0,Camino Natural de los hayedos y robledales de Riaza,Senda 3: Camino de Riofrío de Riaza,no verified equivalent publisher track,
+CNT601_005.3,Camino Natural de los hayedos y robledales de Riaza,Senda 5.3: Madriguera - El Muyón - Serracín. Ramal El Negredo,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/hayedos-y-robledales-riaza/senda5-2
+CNT614_002.0,Camino Natural del Guadiana,Etapa 2: Ruidera - Argamasilla de Alba,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT615_025.0,Camino Natural del Tajo,Etapa 25: Malpica de Tajo - Talavera de la Reina,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT230_001.0,Camino Natural de Sort i La Vall d'Àssua,Etapa 1: De Sort a Olp,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT113_002.0,Camino Natural del Valle de Toranzo,Ruta de Corvera,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/valle-de-toranzo
+CNT103_006.0,Camino Natural dos Arrieiros,Alternativa por Mesego,no verified equivalent publisher track,
+CNT615_024.0,Camino Natural del Tajo,Etapa 24: Puebla de Montalbán - Malpica de Tajo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT615_029.0,Camino Natural del Tajo,Etapa 29: Puente del Arzobispo - Valdelacasa de Tajo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT228_021.0,Camino Natural del Ebro,Etapa 21: Tudela-Buñuel,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT122_000.0,Camino Natural del Paisaje Agrario Sayagués,Paisaje Agrario Sayagués,no verified equivalent publisher track,
+CNT615_012.0,Camino Natural del Tajo,Etapa 12: Alocén - Sacedón,no verified equivalent publisher track,
+CNT233_004.0,Camino Natural Senda del Pastoreo,Etapa 4: Arraba - Izarra,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa4
+CNT706_001.0,Camino Natural Costas de La Gomera,Etapa 1: San Sebastián de La Gomera - Hermigua,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa1
+CNT705_003.0,Camino Natural Cumbres de La Gomera,Etapa 3: Chipude - Vallehermoso,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/cumbres-gomera/etapa3
+CNT120_016.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 16: Villanueva - Villamayor,no verified equivalent publisher track,
+CNT703_007.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 3: Camino de los Pastores - Julán,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT703_009.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 5: El Pinar - Las Casas - Las Playas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT228_033.0,Camino Natural del Ebro,Etapa 33: Caspe - Mas de la Punta,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT225_003.0,Camino Natural Vía Verde de la Val de Zafán,Tramo Teruel,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/val-de-zafan/valdeagorfa-arnes-lledo
+CNT225_002.0,Camino Natural Vía Verde de la Val de Zafán,Tramo Terra Alta,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/val-de-zafan/terra-alta
+CNT244_002.0,Camino Natural de Matarraña - Algars,Etapa 2: Beceite - Valderrobles (itinerario senderista),Copernicus retained,
+CNT228_002.1,Camino Natural del Ebro,Etapa 2.1: Aldea de Ebro - San Martín de Elines,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT244_004.0,Camino Natural de Matarraña - Algars,Etapa 4: Torre del Compté - Valdeltormo (itinerario senderista),Copernicus retained,
+CNT115_000.0,Camino Natural de la Sierra de la Demanda,Sierra de la Demanda,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/sierra-demanda
+CNT103_002.0,Camino Natural dos Arrieiros,Ramal área recreativa Porto de Eguas,no verified equivalent publisher track,
+CNT103_009.0,Camino Natural dos Arrieiros,Ramal a Penedo,no verified equivalent publisher track,
+CNT220_001.2,Camino Natural Vía Verde del Carrilet I,Alternativa carril bici,no verified equivalent publisher track,
+CNT134_010.0,Camino Natural del Santander - Mediterráneo,Tramo San Leonardo de Yagüe - Abejar,no verified equivalent publisher track,
+CNT228_008.0,Camino Natural del Ebro,Etapa 8: Puente Arenas - Trespaderne,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_001.0,Camino Natural del Ebro,Etapa 1: Fontibre - Montes Claros,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_002.0,Camino Natural del Ebro,Etapa 2: Montes Claros - Villanueva de la Nía,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT127_001.0,Camino Natural Románico Palentino,Ruta del Carbón de Cok. Etapa 1: Alar del Rey - Cozuelos de Ojeda (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/romanico-palentino
+CNT121_016.0,Camino Natural Senda del Duero,Etapa 16: Tordesillas - Castronuño,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT120_025.2,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal Etapa 25,no verified equivalent publisher track,
+CNT402_019.0,Camino Natural Camí de Cavalls,Etapa 19: Punta Prima - Cala Sant Esteve,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa19
+CNT615_031.0,Camino Natural del Tajo,Etapa 31: Peraleda de San Román - Mesas de Ibor,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT243_001.1,Camino Natural de Loreto y el Canfranero,Ramal de Alerre,no verified equivalent publisher track,
+CNT228_014.0,Camino Natural del Ebro,Etapa 14: San Vicente de la Sonsierra - El Ciego/Etziego,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT202_003.0,Camino Natural del Plazaola,Tramo: Estación de Plazaola - Estación de Lekunberri,no verified equivalent publisher track,
+CNT242_004.1,Camino Natural de la Hoya de Huesca,Etapa 4.2: Ruta circular por Bolea,no verified equivalent publisher track,
+CNT614_001.0,Camino Natural del Guadiana,Etapa 1: Laguna Blanca - Ruidera,no verified equivalent publisher track,
+CNT228_018.1,Camino Natural del Ebro,Etapa 18.1: Alcanadre - San Adrián,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT703_008.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 4: Tacorón - El Pinar,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT310_001.1,Camino Natural de l'Antic Trenet,Ramal a Alzira. Ciclista,cycling variant,
+CNT614_004.0,Camino Natural del Guadiana,Etapa 4: Alameda de Cervera - Villarta de San Juan,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT202_005.0,Camino Natural del Plazaola,Tramo: Área de Descanso San Migeltxo - Área de Descanso Kaxarna,no verified equivalent publisher track,
+CNT601_005.1,Camino Natural de los hayedos y robledales de Riaza,Senda 5.1: Madriguera - El Muyón - Serracín,no verified equivalent publisher track,
+CNT614_008.0,Camino Natural del Guadiana,Etapa 8: Peralvillo - Las Casas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT121_029.0,Camino Natural Senda del Duero,Etapa 29: Mámoles - Fornillos de Fermoselle,official closure notice,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT603_001.2,Camino Natural del Valle del Lozoya,Ramal a la Ermita de Santa Ana (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT614_007.0,Camino Natural del Guadiana,Etapa 7: Santuario de la Encarnación - Peralvillo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT243_001.0,Camino Natural de Loreto y el Canfranero,Itinerario principal,no verified equivalent publisher track,
+CNT230_004.1,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Sauri a Altrón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT604_007.0,Camino Natural del río Rivera de Acebo,Senda nº 7: Arroyo de la Jara del Rey,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT239_002.1,Camino Natural de las Muntanyes de Prades,Pou de Gel del Dineral,no verified equivalent publisher track,
+CNT127_002.0,Camino Natural Románico Palentino,Ruta del Carbón de Cok. Etapa 2: Cozuelos de Ojeda - Vado (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/romanico-palentino
+CNT105_000.0,Camino Natural del río Nalón (Fuso a Tuñón),Fuso de La Reina-Tuñon,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-nalon
+CNT228_015.1,Camino Natural del Ebro,Etapa 15.1: Cenicero - Logroño,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT604_002.0,Camino Natural del río Rivera de Acebo,Senda nº 2: Mirador de La Ventosa,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT127_003.0,Camino Natural Románico Palentino,Ruta del Carbón de Cok. Etapa 3: Vado - Conexión con GR-1 (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/romanico-palentino
+CNT121_033.0,Camino Natural Senda del Duero,Etapa 33: Trabanca - Villarino de los Aires,official closure notice,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT614_022.0,Camino Natural del Guadiana,Etapa 22: Puerto Peña - Casas de Don Pedro,no verified equivalent publisher track,
+CNT614_041.0,Camino Natural del Guadiana,Etapa 41: Cuartel Cañaveral - Sanlúcar de Guadiana,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT228_036.1,Camino Natural del Ebro,Etapa 36.1: Mequinenza - Fayón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_038.0,Camino Natural del Ebro,Etapa 38: Flix - Móra d'Ebre,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT244_004.2,Camino Natural de Matarraña - Algars,Etapa 4.2: Alternativa Yacimientos Íberos (itinerario senderista),Copernicus retained,
+CNT120_020.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 20,no verified equivalent publisher track,
+CNT121_002.0,Camino Natural Senda del Duero,Etapa 2: Vinuesa - Soria,no verified equivalent publisher track,
+CNT704_005.0,Camino Natural de Fuerteventura,Etapa 5: Betancuria - Pájara,no verified equivalent publisher track,
+CNT704_009.0,Camino Natural de Fuerteventura,Etapa 9: Morro Jable - Punta de Jandía,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa9
+CNT706_008.0,Camino Natural Costas de La Gomera,Etapa 8: Playa de Santiago - San Sebastián de La Gomera,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa8
+CNT705_002.0,Camino Natural Cumbres de La Gomera,Etapa 2: Degollada de Peraza - Chipude,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/cumbres-gomera/etapa2
+CNT614_007.2,Camino Natural del Guadiana,Alternativa etapa 7,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT617_001.0,Camino Natural Vía Verde valle del Eresma,Etapa 1: Segovia (Puente de Hierro) - Estación de Yanguas,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-eresma/etapa1
+CNT233_004.2,Camino Natural Senda del Pastoreo,Etapa 4.2: Ramal a Garrastatxu,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa4
+CNT108_004.0,Camino Natural de la Mirada Circular: Ancares Leoneses de Guimará a Balboa,Etapa 4: Campo del Agua - Balboa (itinerario senderista),Copernicus retained,
+CNT228_036.0,Camino Natural del Ebro,Etapa 36: Mequinenza - Almatret,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_037.0,Camino Natural del Ebro,Etapa 37: Almatret - Flix,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT218_000.0,Camino Natural de la Sèquia,La Sèquia,no verified equivalent publisher track,
+CNT704_021.0,Camino Natural de Fuerteventura,Etapa L. PR-FV 55: Gran Valle - Degollada del Cofete - Cofete,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa21
+CNT101_001.0,Camino Natural de las rutas ecológicas del río Catoira,Ruta del río Catoira,no verified equivalent publisher track,
+CNT614_033.0,Camino Natural del Guadiana,Etapa 33: La Garrovilla - Lobón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT621_008.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 8: Riaza - Ayllón (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa8
+CNT233_013.0,Camino Natural Senda del Pastoreo,Etapa 13: San Vicente de Arana - Urbasa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa13
+CNT229_001.0,Camino Natural del Somontano de Barbastro,Etapa 1: Alquézar - Colungo - Alquézar,no verified equivalent publisher track,
+CNT233_016.0,Camino Natural Senda del Pastoreo,Etapa 16: Lizarraga - Uharte Arakil,no verified equivalent publisher track,
+CNT702_003.0,Camino Natural de Anaga - Chasna,Etapa 3: El Portillo - Parador de Las Cañadas del Teide,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/anaga-chasna
+CNT116_006.0,Camino Natural del río Barbantiño,Ramal: San Fiz,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT614_039.0,Camino Natural del Guadiana,Etapa 39: San Benito de la Contienda - Villanueva del Fresno,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT611_001.0,Camino Natural del Agua Soriano. Camino Antonino,Etapa 1: Soria - Arancón (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/agua-soriano
+CNT121_026.0,Camino Natural Senda del Duero,Etapa 26: Badilla - Cozcurrita,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT614_024.0,Camino Natural del Guadiana,Etapa 24: Puebla de Alcocer - Orellana la Vieja,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT109_000.0,Camino Natural de Cacabelos - Quilós,Cacabelos - Quilós,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/cacabelos-quilos
+CNT128_005.0,Camino Natural de la Ruta del Cantábrico,Etapa 5: San Cibrao - Viveiro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico/etapa5
+CNT128_002.0,Camino Natural de la Ruta del Cantábrico,Etapa 2: As Catedrais - Foz,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico/etapa2
+CNT128_001.0,Camino Natural de la Ruta del Cantábrico,Etapa 1: Ribadeo - As Catedrais,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico/etapa1
+CNT212_000.0,Camino Natural del sifón de Albelda,El sifón de Albelda,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sifon-albelda
+CNT128_007.1,Camino Natural de la Ruta del Cantábrico,Ramal: Casa da Vela,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT116_004.0,Camino Natural del río Barbantiño,Ramal: Fervenza I,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT102_002.0,Camino Natural de las sendas en Abalo,Senda de Souta da Vila,no verified equivalent publisher track,
+CNT623_005.0,Camino Natural de los Humedales de La Mancha,Etapa 5: Pedro Muñoz - Las Mesas (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa5
+CNT621_003.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 3: Embalse del Pontón Alto - Collado Hermoso (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa3
+CNT621_001.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 1: El Espinar -  Otero de Herreros (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa1
+CNT623_003.0,Camino Natural de los Humedales de La Mancha,Etapa 3: Villafranca de los Caballeros - Alcázar de San Juan (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa3
+CNT623_004.0,Camino Natural de los Humedales de La Mancha,Etapa 4: Alcázar de San Juan - Pedro Muñoz (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa4
+CNT128_004.0,Camino Natural de la Ruta del Cantábrico,Etapa 4: Burela - San Cibrao,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico/etapa4
+CNT128_003.0,Camino Natural de la Ruta del Cantábrico,Etapa 3: Foz - Burela,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico/etapa3
+CNT128_006.0,Camino Natural de la Ruta del Cantábrico,Etapa 6: Viveiro - O Vicedo,no verified equivalent publisher track,
+CNT128_007.0,Camino Natural de la Ruta del Cantábrico,Etapa 7: O Vicedo - Ladrido,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico/etapa7
+CNT230_002.1,Camino Natural de Sort i La Vall d'Àssua,Ramal: Ermita de S. Josep,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT217_001.0,Camino Natural del río Segre y pantano de Utxesa,Itinerario principal,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/rio-segre-pantano-utxesa
+CNT244_009.0,Camino Natural de Matarraña - Algars,Etapa 9: Nonaspe - Fayón (itinerario senderista),Copernicus retained,
+CNT121_003.0,Camino Natural Senda del Duero,Etapa 3: Soria - Ituero,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT242_001.1,Camino Natural de la Hoya de Huesca,Etapa 1.1: Ramal Iglesia de San Salvador,no verified equivalent publisher track,
+CNT614_039.1,Camino Natural del Guadiana,Ramal Alconchel,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT128_006.1,Camino Natural de la Ruta del Cantábrico,Alternativa Etapa 6: Viveiro - O Vicedo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT120_002.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 2: Alles - Carreña,no verified equivalent publisher track,
+CNT615_016.0,Camino Natural del Tajo,Etapa 16: Almoguera - Estremera,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT213_002.0,Camino Natural de Castejón de Monegros,Recorrido a la Fuente Madre,no verified equivalent publisher track,
+CNT228_010.0,Camino Natural del Ebro,Etapa 10: Quintana Martín Galíndez - Baños de Sobrón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT210_000.0,Camino Natural de Pedro Saputo,Pedro Saputo,no verified equivalent publisher track,
+CNT510_000.0,Camino Natural Vía Verde Valle del Almanzora,El Hijate - Olula del Río,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/guadix-almendricos/elhijate-olula
+CNT615_009.0,Camino Natural del Tajo,Etapa 9: Valtablado del Río - Trillo (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT614_005.0,Camino Natural del Guadiana,Etapa 5: Villarta de San Juan - Villarrubia de los Ojos,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT623_001.1,Camino Natural de los Humedales de La Mancha,Ramal de la Laguna Larga (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa1
+CNT239_001.0,Camino Natural de las Muntanyes de Prades,Camino principal,no verified equivalent publisher track,
+CNT614_016.0,Camino Natural del Guadiana,Etapa 16: Refugio de Valhondillo - Villarta de los Montes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT303_001.0,Camino Natural Vía Verde del Noroeste,Etapa 1: Murcia - Baños de Mula,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/noroeste/murcia-mula
+CNT506_000.0,Camino Natural de la Sierra,La Sierra,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/la-sierra
+CNT303_002.0,Camino Natural Vía Verde del Noroeste,Etapa 2: Baños de Mula - Caravaca de la Cruz,no verified equivalent publisher track,
+CNT233_019.0,Camino Natural Senda del Pastoreo,Etapa 19: Mikeleten Etxea - Arantzazu,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa19
+CNT228_023.0,Camino Natural del Ebro,Etapa 23: Gallur - Alagón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT504_001.0,Camino Natural Vía Verde Entre Ríos,Vía Verde de Rota,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/entre-rios/tramo-rota
+CNT614_027.1,Camino Natural del Guadiana,Etapa 27.1: Alternativa Medellín,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT120_027.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal Etapa 27 Chao San Martín,no verified equivalent publisher track,
+CNT242_005.1,Camino Natural de la Hoya de Huesca,Etapa 5.1: Ramal Ermita Soldevilla,no verified equivalent publisher track,
+CNT613_005.0,Camino Natural de Las Villuercas,Etapa 5: Alía - Puerto de San Vicente (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villuercas
+CNT615_015.1,Camino Natural del Tajo,Ramal Etapa 15,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT603_001.0,Camino Natural del Valle del Lozoya,Camino principal (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT101_002.0,Camino Natural de las rutas ecológicas del río Catoira,Ruta del río Cibrán,no verified equivalent publisher track,
+CNT120_013.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal Etapa 13,no verified equivalent publisher track,
+CNT305_000.0,Camino Natural Ruta dels Molins d'Aigua,Els Molins d'Aigua,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/molins-daigua
+CNT202_001.1,Camino Natural del Plazaola,Ramal Parque de Olazar,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/plazaola/andoain-leitza
+CNT110_000.0,Camino Natural del Esla,Esla,no verified equivalent publisher track,
+CNT402_005.0,Camino Natural Camí de Cavalls,Etapa 5: Cala Tiran t- Binimel.là,Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls
+CNT230_001.6,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Olp a Pujalt,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT703_011.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 7: Isora - Tiñor - Puerto de La Estaca,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT120_022.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 22: Onón - Corias,no verified equivalent publisher track,
+CNT220_002.0,Camino Natural Vía Verde del Carrilet I,Tramo Girona a Saint Feliu de Guíxols,no verified equivalent publisher track,
+CNT402_017.0,Camino Natural Camí de Cavalls,Etapa 17: Cala en Porter - Binissafúller,Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls
+CNT216_001.1,Camino Natural del Riu,Ruta 1. Ramal parque deportivo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/riu
+CNT228_039.0,Camino Natural del Ebro,Etapa 39: Móra d'Ebre - Benifallet,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_035.0,Camino Natural del Ebro,Etapa 35: Vall de Freixes - Mequinenza,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_037.1,Camino Natural del Ebro,Etapa 37: Ramal Estación Riba Roja,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT120_018.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 18,no verified equivalent publisher track,
+CNT228_042.2,Camino Natural del Ebro,Etapa 42.2: Ruta Vía Buda,no verified equivalent publisher track,
+CNT244_005.1,Camino Natural de Matarraña - Algars,Etapa 5.1: Alternativa San Cristóbal (itinerario senderista),Copernicus retained,
+CNT244_006.1,Camino Natural de Matarraña - Algars,Etapa 6.1: Alternativa área de descanso Las Cherizas (itinerario senderista),Copernicus retained,
+CNT228_025.1,Camino Natural del Ebro,Etapa 25.1: Alternativa Parque del Agua,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT214_000.0,Camino Natural del Port de Vielha,El Port de Vielha,no verified equivalent publisher track,
+CNT231_000.0,Camino Natural de la Muga,La Muga,no verified equivalent publisher track,
+CNT238_001.0,Camino Natural del Glorieta,Camino real de Alcover a Mont-ral,no verified equivalent publisher track,
+CNT402_008.0,Camino Natural Camí de Cavalls,Etapa 8: Playas de Algaiarens - Cala Morell,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa8
+CNT238_002.0,Camino Natural del Glorieta,Camino del molino del Glorieta,no verified equivalent publisher track,
+CNT204_001.0,Camino Natural Vía Verde del Ferrocarril Vasco-Navarro,Tramo: Estella - Murieta,no verified equivalent publisher track,
+CNT134_007.0,Camino Natural del Santander - Mediterráneo,Tramo Cojóbar - Cascajares de la Sierra,no verified equivalent publisher track,
+CNT307_001.0,Camino Natural Turia - Cabriel,Etapa 1: Turia - Siete Aguas (itinerario senderista),new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/turia-cabriel/turia-siete-aguas
+CNT244_010.0,Camino Natural de Matarraña - Algars,Etapa 10: Nonaspe - Caseres (itinerario senderista),"new official ArcGIS geometry, Copernicus fallback",
+CNT244_012.1,Camino Natural de Matarraña - Algars,Etapa 12.2: Alternativa Arens de Lledó - Arnés (itinerario senderista),Copernicus retained,
+CNT244_010.1,Camino Natural de Matarraña - Algars,Etapa 10: Ramal a ermita de Sant Joan (itinerario senderista),Copernicus retained,
+CNT134_024.1,Camino Natural del Santander - Mediterráneo,Tramo CN VV Ojos Negros: Alternativa Altura,"new official KML geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/santander-mediterraneo/caudiel-altura
+CNT139_002.0,Camino Natural Vía Nova,Tramo 2: Sainza - Santa Comba (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/via-nova
+CNT134_024.0,Camino Natural del Santander - Mediterráneo,Tramo CN VV Ojos Negros: Puerto Escandón - Algímia d'Alfara,no verified equivalent publisher track,
+CNT228_003.1,Camino Natural del Ebro,Etapa 3.1: Ramal a Ponientes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_031.1,Camino Natural del Ebro,Etapa 31.1: Ramal Saladas de Chiprana,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT609_003.0,Camino Natural del Canal de Mª Cristina y sus ramales,Ramal del Canal del Salobral,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canal-cristina
+CNT128_006.2,Camino Natural de la Ruta del Cantábrico,Alternativa Etapa 6: Viveiro - O Vicedo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT121_035.0,Camino Natural Senda del Duero,Etapa 35: Pereña de la Ribera - Masueco,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT704_015.0,Camino Natural de Fuerteventura,Etapa F: SL-FV 29: Betancuria - Degollada Vieja - Antigua,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa15
+CNT402_010.0,Camino Natural Camí de Cavalls,Etapa 10: Punta Nati - Ciutadella,Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls
+CNT515_000.0,Camino Natural Vía Verde de Lucainena de las Torres a Agua Amarga,Tramo Vía Verde,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/lucainena
+CNT228_003.0,Camino Natural del Ebro,Etapa 3: Villanueva de la Nía - Polientes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT121_024.0,Camino Natural Senda del Duero,Etapa 24: Torregamones - Gamones,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT704_018.0,Camino Natural de Fuerteventura,Etapa I: SL-FV 31: Tiscamanita - Vega del Río Palmas,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa18
+CNT614_019.0,Camino Natural del Guadiana,Etapa 19: Poblado de Guadisa - Castilblanco,no verified equivalent publisher track,
+CNT301_000.0,Camino Natural Vía Verde de la Safor,La Safor,no verified equivalent publisher track,
+CNT705_003.1,Camino Natural Cumbres de La Gomera,Ramal: Vallehermoso - Playa de Vallehermoso,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/cumbres-gomera/ramal
+CNT220_001.0,Camino Natural Vía Verde del Carrilet I,Tramo Olot a Girona,no verified equivalent publisher track,
+CNT704_007.0,Camino Natural de Fuerteventura,Etapa 7: La Pared - Casas de Risco del Paso,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa7
+CNT615_035.0,Camino Natural del Tajo,Etapa 35: Villarreal de San Carlos - Serradilla,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT120_017.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 17: Villamayor - Dolia,no verified equivalent publisher track,
+CNT228_042.1,Camino Natural del Ebro,Etapa 42.1: Deltebre - Camarles,ambiguous source ID,
+CNT202_001.0,Camino Natural del Plazaola,Tramo: Andoain - Leitzaran,no verified equivalent publisher track,
+CNT228_019.1,Camino Natural del Ebro,Etapa 19.1:  San Adrián - Rincón del Soto,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT103_001.0,Camino Natural dos Arrieiros,Itinerario principal,no verified equivalent publisher track,
+CNT504_002.0,Camino Natural Vía Verde Entre Ríos,Entre Ríos,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/entre-rios/tramo-entre-rios
+CNT244_004.1,Camino Natural de Matarraña - Algars,Etapa 4.1: Alternativa Estación Valdetormo (itinerario senderista),Copernicus retained,
+CNT614_035.0,Camino Natural del Guadiana,Etapa 35: Pueblonuevo del Guadiana - Badajoz,no verified equivalent publisher track,
+CNT615_026.1,Camino Natural del Tajo,Ramal Etapa 26,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT303_002.1,Camino Natural Vía Verde del Noroeste,Ramal a Santuario del Niño Jesús de Balate.,no verified equivalent publisher track,
+CNT621_007.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 7: Villarejo - Riaza (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa7
+CNT106_001.0,Camino Natural de la Senda del Oso,Tramo: Presa Valdemurrio - Santa Marina,Copernicus retained,
+CNT623_004.2,Camino Natural de los Humedales de La Mancha,Ramal de la Ermita de San Isidro (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha
+CNT604_006.0,Camino Natural del río Rivera de Acebo,Senda nº 6: Las piscinas de Rivera de Acebo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT230_004.0,Camino Natural de Sort i La Vall d'Àssua,Etapa 4: De Sauri a Llessui,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT228_029.1,Camino Natural del Ebro,Etapa 29.1: Alborge-Sástago,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT121_012.0,Camino Natural Senda del Duero,Etapa 12: Peñafiel - Quintanilla de Onésimo,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT244_012.2,Camino Natural de Matarraña - Algars,Etapa 12.1: Ramal a Horta de Sant Joan (itinerario senderista),Copernicus retained,
+CNT614_023.0,Camino Natural del Guadiana,Etapa 23: Casas de Don Pedro - Puebla de Alcocer,no verified equivalent publisher track,
+CNT242_006.2,Camino Natural de la Hoya de Huesca,Etapa 6.2: Ramal ermita Virgen de Sescún.,no verified equivalent publisher track,
+CNT228_016.2,Camino Natural del Ebro,Etapa 16.2: Ramal a Mendavía,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_040.0,Camino Natural del Ebro,Etapa 40: Benifallet - Tortosa,no verified equivalent publisher track,
+CNT242_006.1,Camino Natural de la Hoya de Huesca,Etapa 6.1: Alternativa por barrio de San Pedro,no verified equivalent publisher track,
+CNT704_019.0,Camino Natural de Fuerteventura,Etapa J: SL-FV 53: Montaña Cardón - El Tanquito,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa19
+CNT615_036.1,Camino Natural del Tajo,Ramal Etapa 36,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT223_002.0,Camino Natural del río Guadalaviar,Tramo superior. Vista panorámica,no verified equivalent publisher track,
+CNT614_023.1,Camino Natural del Guadiana,Alternativa por carretera etapa 23,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT233_006.0,Camino Natural Senda del Pastoreo,Etapa 6: Villalba de Losa - Bóveda,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa6
+CNT120_020.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 20: Boinás - Tuña,no verified equivalent publisher track,
+CNT128_001.2,Camino Natural de la Ruta del Cantábrico,Alternativa Etapa 1: Ribadeo - As Catedrais,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT704_004.0,Camino Natural de Fuerteventura,Etapa 4: Tefía - Betancuria,no verified equivalent publisher track,
+CNT228_017.0,Camino Natural del Ebro,Etapa 17: Mendavia - Lodosa,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT703_017.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 13: Jinama - El Golfo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT615_018.0,Camino Natural del Tajo,Etapa 18: Villamanrique de Tajo - Colmenar de Oreja,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT120_005.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 5: Cangas de Onís - Villamayor,no verified equivalent publisher track,
+CNT608_000.0,Camino Natural Vía Verde del Trenillo. Villacañas a Quintanar,El Trenillo. Villacañas-Quintanar,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villacanas-quintanar-orden
+CNT703_019.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 15: Camino Canal - Sabinosa - Pozo de la Salud,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT601_001.0,Camino Natural de los hayedos y robledales de Riaza,Senda 1: Camino de la Pradera de San Benito,no verified equivalent publisher track,
+CNT615_003.0,Camino Natural del Tajo,Etapa 3: Ermita de San Lorenzo - Peralejos de las Truchas (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT121_030.0,Camino Natural Senda del Duero,Etapa 30: Fornillos de Fermoselle - Pinilla de Fermoselle,official closure notice,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT230_005.0,Camino Natural de Sort i La Vall d'Àssua,Etapa 5: De Llessui a les Bordes de Llessui,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT615_026.0,Camino Natural del Tajo,Etapa 26: Talavera de la Reina - Calera y Chozas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT230_001.4,Camino Natural de Sort i La Vall d'Àssua,Alternativa: A Bressui y regreso a Sort por el norte,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT614_011.0,Camino Natural del Guadiana,Etapa 11: Corral de Calatrava - Los Pozuelos de Calatrava,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT211_001.0,Camino Natural de la Sierra de San Quílez,Tramo Sierra de San Quílez,no verified equivalent publisher track,
+CNT703_016.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 12: Ermita Virgen de la Peña - San Andrés - Jinama,no verified equivalent publisher track,
+CNT121_034.0,Camino Natural Senda del Duero,Etapa 34: Villarino de los Aires - Pereña de la Ribera,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT609_005.0,Camino Natural del Canal de Mª Cristina y sus ramales,Ramal del Canal de La Estacadilla,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canal-cristina
+CNT601_004.0,Camino Natural de los hayedos y robledales de Riaza,Senda 4: Camino de La Hiruela y La Cuerda,no verified equivalent publisher track,
+CNT228_028.1,Camino Natural del Ebro,Etapa 28.1: Pina de Ebro - Gelsa,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT614_020.0,Camino Natural del Guadiana,Etapa 20: Castilblanco - Herrera del Duque,no verified equivalent publisher track,
+CNT623_005.1,Camino Natural de los Humedales de La Mancha,Ramal del Complejo Lagunar de Manjavacas (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa5
+CNT615_006.0,Camino Natural del Tajo,Etapa 6: Zaorejas - Villar de Cobeta (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT116_007.0,Camino Natural del río Barbantiño,Ramal: O Viñao,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT242_004.2,Camino Natural de la Hoya de Huesca,Etapa 4.2: Ruta circular por Bolea,no verified equivalent publisher track,
+CNT219_001.0,Camino Natural Vía Verde del Ferro i el Carbó,Tramo 1,no verified equivalent publisher track,
+CNT102_004.0,Camino Natural de las sendas en Abalo,Senda del Río Freixeiro,no verified equivalent publisher track,
+CNT228_024.0,Camino Natural del Ebro,Etapa 24: Alagón - Utebo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT230_001.2,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Sort a la fuente de la Matraca,ambiguous source ID,
+CNT228_020.0,Camino Natural del Ebro,Etapa 20: Milagro - Tudela,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT208_000.0,Camino Natural Vía Verde del río Cidacos,Río Cidacos,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/rio-cidacos
+CNT611_002.0,Camino Natural del Agua Soriano. Camino Antonino,Etapa 2: Arancón - Masegoso (itinerario senderista),Copernicus retained,
+CNT233_001.0,Camino Natural Senda del Pastoreo,Etapa 1: Arantzazu - Arlaban,no verified equivalent publisher track,
+CNT229_002.0,Camino Natural del Somontano de Barbastro,Etapa 2: Alquézar - Las Almunias,no verified equivalent publisher track,
+CNT603_001.1,Camino Natural del Valle del Lozoya,Ramal al Monasterio de Santa María del Paular (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT623_002.0,Camino Natural de los Humedales de La Mancha,Etapa 2: Quero - Villafranca de los Caballeros (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa2
+CNT230_001.1,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Sort a Rialp,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT704_017.0,Camino Natural de Fuerteventura,Etapa H: SL-FV 28: Agua de Bueyes - Vega del Río Palmas,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa17
+CNT615_014.0,Camino Natural del Tajo,Etapa 14: Sayatón - Zorita de los Canes,no verified equivalent publisher track,
+CNT613_001.0,Camino Natural de Las Villuercas,Etapa 1: Logrosan - Cañamero (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villuercas
+CNT615_034.0,Camino Natural del Tajo,Etapa 34: Serrejón - Villarreal de San Carlos,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT120_012.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 12: Santibáñez - Campomanes,no verified equivalent publisher track,
+CNT601_005.0,Camino Natural de los hayedos y robledales de Riaza,Senda 5: Camino de los pueblos rojos y negros. Madriguera-Becerril,"new official KML geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/hayedos-y-robledales-riaza/senda5-1
+CNT243_001.2,Camino Natural de Loreto y el Canfranero,Ramal de la Alberca de Loreto,no verified equivalent publisher track,
+CNT704_014.0,Camino Natural de Fuerteventura,Etapa E: PR-FV 15: Tefía - Casillas - Tefía,no verified equivalent publisher track,
+CNT230_001.5,Camino Natural de Sort i La Vall d'Àssua,Alternativa: A Castellviny,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT134_004.0,Camino Natural del Santander - Mediterráneo,Tramo Castellanos de Bureba - Quintanarruz,no verified equivalent publisher track,
+CNT117_001.1,Camino Natural del Interior o San Rosendo,Ramal a yacimiento Aquis Querquennis (itinerario senderista),Copernicus retained,
+CNT614_014.0,Camino Natural del Guadiana,Etapa 14: Albergue juvenil Puente de Retama - Puebla de Don Rodrigo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT104_005.0,Camino Natural de la Ribeira Sacra,Ramal 2: Monaterio de Santo Estevo - Ermita Virxen do Monte,no verified equivalent publisher track,
+CNT703_015.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 11: Echedo - Ermita Virgen de la Peña,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT228_004.0,Camino Natural del Ebro,Etapa 4: Polientes - Orbaneja del Castillo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT502_000.0,Camino Natural Vía Verde del Litoral,Vía Verde del Litoral,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/litoral
+CNT603_001.3,Camino Natural del Valle del Lozoya,Ramal a la Ermita de Ntra. Sra. de la Concepción (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT703_006.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 2: El Sabinar - Ermita Virgen de los Reyes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT402_012.0,Camino Natural Camí de Cavalls,Etapa 12: Cabo de Artrutx - Cala en Turqueta,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa12
+CNT233_005.0,Camino Natural Senda del Pastoreo,Etapa 5: Izarra - Villalba de Losa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa5
+CNT216_002.0,Camino Natural del Riu,Ruta 2. Itinerario principal,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/riu
+CNT117_003.0,Camino Natural del Interior o San Rosendo,Tramo Mondoñedo a Foz (itinerario senderista),no verified equivalent publisher track,
+CNT228_013.1,Camino Natural del Ebro,Etapa 13.1: Haro - Briones - San Vicente de la Sonsierra,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT120_026.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 26,no verified equivalent publisher track,
+CNT402_020.0,Camino Natural Camí de Cavalls,Etapa 20: Cala Sant Esteve - Maó,Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls
+CNT233_017.0,Camino Natural Senda del Pastoreo,Etapa 17: Uharte Arakil - Lizarrusti,no verified equivalent publisher track,
+CNT239_003.0,Camino Natural de las Muntanyes de Prades,Camino del Pics,no verified equivalent publisher track,
+CNT701_008.0,Camino Natural de La Palma,GR-130 Etapa 8: Villa de Mazo - Santa Cruz de La Palma,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT234_000.0,Camino Natural Vía Verde Montes de Hierro,Tramo de Galdames a Sopuerta,no verified equivalent publisher track,
+CNT611_003.0,Camino Natural del Agua Soriano. Camino Antonino,Etapa 3: Masegoso - Muro (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/agua-soriano/etapa3
+CNT244_012.0,Camino Natural de Matarraña - Algars,Etapa 12: Arens de Lledó - Arnés (itinerario senderista),Copernicus retained,
+CNT615_004.0,Camino Natural del Tajo,Etapa 4: Peralejos de las Truchas - Poveda de la Sierra (itinerario senderista),Copernicus retained,
+CNT706_006.0,Camino Natural Costas de La Gomera,Etapa 6: La Dama - Alajeró,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa6
+CNT610_003.0,Camino Natural Vía Verde de la sierra de Alcaraz,Tramo El Jardín a Santuario de Cortés,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/renacimiento
+CNT615_013.0,Camino Natural del Tajo,Etapa 13: Sacedón - Sayatón,no verified equivalent publisher track,
+CNT614_007.1,Camino Natural del Guadiana,Ramal  Malagón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT703_018.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 14: El Golfo - Lagartario - Camino Canal,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT707_005.0,Camino Natural de Órzola a Playa Blanca,Etapa 5: Yaiza - Playa Blanca,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/orzola-playa-blanca/etapa5
+CNT242_004.0,Camino Natural de la Hoya de Huesca,Etapa 4: Bolea - Arguis,no verified equivalent publisher track,
+CNT614_012.0,Camino Natural del Guadiana,Etapa 12: Los Pozuelos de Calatrava - Luciana,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT614_009.0,Camino Natural del Guadiana,Etapa 9: Las Casas - Valverde,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT706_003.1,Camino Natural Costas de La Gomera,Etapa 3.1: Las Rosas - Chorros de Epina,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa31
+CNT614_028.0,Camino Natural del Guadiana,Etapa 28: Medellín - Valdetorres,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT701_005.0,Camino Natural de La Palma,GR-130 Etapa 5: Tijarafe - Los Llanos de Aridane,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT103_007.0,Camino Natural dos Arrieiros,Ramal a Iglesia de Mesedo,no verified equivalent publisher track,
+CNT621_002.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 2: Otero de Herreros - Embalse del Pontón Alto (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa2
+CNT614_030.0,Camino Natural del Guadiana,Etapa 30: Valverde de Mérida - La Zarza,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT228_014.1,Camino Natural del Ebro,Etapa 14.1: Baños de Ebro/Mañueta - Cenicero,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT239_002.0,Camino Natural de las Muntanyes de Prades,Camino de la Serra del Bosc (o del's Quatre Termes),no verified equivalent publisher track,
+CNT233_003.1,Camino Natural Senda del Pastoreo,Etapa 3.1: Alternativa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa3
+CNT215_000.0,Camino Natural del Camí de l'Aigua,Tramo Del Pont de Suert a Caldes de Boí,no verified equivalent publisher track,
+CNT127_002.1,Camino Natural Románico Palentino,Ruta del Carbón de Cok. Alternativa por Barrios de San Pedro y Santa Marí (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/romanico-palentino
+CNT134_001.0,Camino Natural del Santander - Mediterráneo,Tramo Túnel de La Engaña - Santelices (Las Merindades),"new official KML geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/santander-mediterraneo/ramal-las-merindades
+CNT706_004.0,Camino Natural Costas de La Gomera,Etapa 4: Alojera - Valle Gran Rey,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa4
+CNT127_004.0,Camino Natural Románico Palentino,Ruta 1. Santibáñez de Ecla a Payo de Ojeda (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/romanico-palentino
+CNT601_001.1,Camino Natural de los hayedos y robledales de Riaza,Senda 1.1: Ramal a Riofrío de Riaza,no verified equivalent publisher track,
+CNT614_015.0,Camino Natural del Guadiana,Etapa 15: Puebla de Don Rodrigo - Refugio de Valhondillo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT621_009.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 0: Estación El Espinar - El Espinar (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa0
+CNT237_001.1,Camino Natural de Les Mines,Ramal del Funicular y el río Arfa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/les-mines
+CNT119_001.0,Camino Natural del Carballeda de Avia,Itinerario principal: A Veronza-A Portela,no verified equivalent publisher track,
+CNT611_005.0,Camino Natural del Agua Soriano. Camino Antonino,Etapa 5: Vozmediano - Tarazona (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/agua-soriano/etapa5
+CNT121_019.0,Camino Natural Senda del Duero,Etapa 19: Zamora - Pereruela,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT120_016.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 16,no verified equivalent publisher track,
+CNT121_011.0,Camino Natural Senda del Duero,Etapa 11: Roa - Peñafiel,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT233_010.0,Camino Natural Senda del Pastoreo,Etapa 10: Nanclares de la Oca - Okina,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa10
+CNT614_037.0,Camino Natural del Guadiana,Etapa 37: San Francisco de Olivenza - Villarreal,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT228_025.2,Camino Natural del Ebro,Etapa 25.2: Alternativa margen derecha,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT609_001.0,Camino Natural del Canal de Mª Cristina y sus ramales,Ramal principal o del Canal de Mª Cristina,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canal-cristina
+CNT104_002.0,Camino Natural de la Ribeira Sacra,Ruta 2: Meiroás - Melón Baixo,no verified equivalent publisher track,
+CNT121_001.0,Camino Natural Senda del Duero,Etapa 1. Fuente del Duero - Vinuesa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT615_032.0,Camino Natural del Tajo,Etapa 32: Mesas de Ibor - Higuera de Albalat,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT228_022.0,Camino Natural del Ebro,Etapa 22: Buñuel - Gallur,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_012.1,Camino Natural del Ebro,Etapa 12.1: Miranda de Ebro - Puente de Briñas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_009.0,Camino Natural del Ebro,Etapa 9: Trespaderne - Quintana Martín Galíndez,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT615_017.0,Camino Natural del Tajo,Etapa 17: Estremera - Villamanrique de Tajo,no verified equivalent publisher track,
+CNT121_025.0,Camino Natural Senda del Duero,Etapa 25: Gamones - Badilla,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT204_002.0,Camino Natural Vía Verde del Ferrocarril Vasco-Navarro,Tramo: Murieta - Ermita Santo Toribio,no verified equivalent publisher track,
+CNT121_040.0,Camino Natural Senda del Duero,Etapa 40: Saucelle - Hinojosa de Duero,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT116_001.0,Camino Natural del río Barbantiño,Itinerario Principal,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT134_017.0,Camino Natural del Santander - Mediterráneo,Tramo Murero - Villanueva de Jiloca (Comarca Campo de Daroca),no verified equivalent publisher track,
+CNT703_005.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 1: Verodal - El Sabinar,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT121_020.0,Camino Natural Senda del Duero,Etapa 20: Pereruela - Moral de Sayago,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT216_002.1,Camino Natural del Riu,Ruta 2. Ramal Canal de Sèros,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/riu
+CNT704_003.0,Camino Natural de Fuerteventura,Etapa 3: La Oliva - Tefía,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa3
+CNT103_008.0,Camino Natural dos Arrieiros,Ramal a A Fraga,no verified equivalent publisher track,
+CNT117_001.0,Camino Natural del Interior o San Rosendo,Tramo Porto Quintela a Celanova (itinerario senderista),Copernicus retained,
+CNT702_005.0,Camino Natural de Anaga - Chasna,Etapa 5: Vilaflor - Arona,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/anaga-chasna
+CNT402_016.0,Camino Natural Camí de Cavalls,Etapa 16: Son Bou - Cala en Porter,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa16
+CNT230_003.0,Camino Natural de Sort i La Vall d'Àssua,Etapa 3: De Altrón a Sauri,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT613_004.0,Camino Natural de Las Villuercas,Etapa 4: Collado de Gaitanejos - Alía (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villuercas
+CNT121_010.0,Camino Natural Senda del Duero,Etapa 10: Aranda de Duero - Roa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT402_014.0,Camino Natural Camí de Cavalls,Etapa 14: Cala Galdana - Playa de Santo Tomás,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa14
+CNT611_004.0,Camino Natural del Agua Soriano. Camino Antonino,Etapa 4: Muro - Vozmediano (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/agua-soriano/etapa4
+CNT116_002.0,Camino Natural del río Barbantiño,Ramal: Sta. María,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT615_027.0,Camino Natural del Tajo,Etapa 27: Calera y Chozas - Aldeanueva de Barbarroya,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT614_042.0,Camino Natural del Guadiana,Etapa 42: Sanlúcar de Guadiana - San Silvestre de Guzmán,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT615_039.0,Camino Natural del Tajo,Etapa 39: Mata de Alcántara - Alcántara,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT505_000.0,Camino Natural de La Campiña,La Campiña,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/la-campina
+CNT501_000.0,Camino Natural Vía Verde del Guadiana,Senda del embalse,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/vv-guadiana
+CNT121_021.0,Camino Natural Senda del Duero,Etapa 21: Moral de Sayago - Villadepera,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT116_003.0,Camino Natural del río Barbantiño,Ramal: O Burguete,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT233_015.0,Camino Natural Senda del Pastoreo,Etapa 15: Artaza - Lizarraga,no verified equivalent publisher track,
+CNT121_031.0,Camino Natural Senda del Duero,Etapa 31: Pinilla de Fermoselle - Fermoselle,official closure notice,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT402_011.0,Camino Natural Camí de Cavalls,Etapa 11: Ciutadella - Cabo de Artrutx,Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls
+CNT230_003.2,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Bernui a Sauri,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT612_000.0,Camino Natural del Eresma,Eresma,no verified equivalent publisher track,
+CNT615_019.0,Camino Natural del Tajo,Etapa 19: Colmenar de Oreja - Aranjuez,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT121_041.0,Camino Natural Senda del Duero,Etapa 41: Hinojosa de Duero - La Fregeneta,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT121_039.0,Camino Natural Senda del Duero,Etapa 39: Vilvestre - Saucelle,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT228_010.1,Camino Natural del Ebro,Etapa 10.1: Barcina de Barco - San Martín de Don,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT120_008.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 8: Fresnedal - Los Melendreros,no verified equivalent publisher track,
+CNT228_027.0,Camino Natural del Ebro,Etapa 27: El Burgo de Ebro - Pina de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_011.0,Camino Natural del Ebro,Etapa 11: Baños de Sobrón - Miranda de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT220_001.1,Camino Natural Vía Verde del Carrilet I,Ramal Sant Roc,no verified equivalent publisher track,
+CNT704_008.0,Camino Natural de Fuerteventura,Etapa 8: Casas de Risco del Paso - Morro Jable,no verified equivalent publisher track,
+CNT614_017.0,Camino Natural del Guadiana,Etapa 17: Villarta de los Montes - Helechosa de los Montes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT614_010.0,Camino Natural del Guadiana,Etapa 10: Valverde - Corral de Calatrava,no verified equivalent publisher track,
+CNT623_005.2,Camino Natural de los Humedales de La Mancha,Ramal de la Laguna del Taray Chico (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa5
+CNT703_013.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 9: La Caleta - Tamaduste,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT701_007.0,Camino Natural de La Palma,GR-130 Etapa 7: Los Canarios - Villa de Mazo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT217_001.1,Camino Natural del río Segre y pantano de Utxesa,Ramal Mirador Compuertas,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/rio-segre-pantano-utxesa
+CNT213_001.0,Camino Natural de Castejón de Monegros,Recorrido circular,no verified equivalent publisher track,
+CNT128_007.2,Camino Natural de la Ruta del Cantábrico,Ramal: Ruta Circular Ladrido,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT228_016.1,Camino Natural del Ebro,Etapa 16.1: Logroño - Agoncillo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT121_022.0,Camino Natural Senda del Duero,Etapa 22: Villadepera - Villardiegua de la Ribera,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT601_005.2,Camino Natural de los hayedos y robledales de Riaza,Senda 5.2: El Muyo - Collado de los Infantes - Serracín,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/hayedos-y-robledales-riaza/senda5-3
+CNT120_016.2,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal 1 Etapa 16,no verified equivalent publisher track,
+CNT121_037.0,Camino Natural Senda del Duero,Etapa 37: Adeadávila de la Ribera - Mieza,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT614_006.0,Camino Natural del Guadiana,Etapa 6: Villarrubia de los Ojos - Santuario de la Encarnación,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT121_004.0,Camino Natural Senda del Duero,Etapa 4: Ituero - Almazán,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT707_001.0,Camino Natural de Órzola a Playa Blanca,Etapa 1: Órzola - Haría,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/orzola-playa-blanca/etapa1
+CNT242_003.0,Camino Natural de la Hoya de Huesca,Etapa 3: Loarre - Bolea,no verified equivalent publisher track,
+CNT706_002.0,Camino Natural Costas de La Gomera,Etapa 2: Hermigua - Playa de Vallehermoso,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa2
+CNT614_039.4,Camino Natural del Guadiana,Ramal Cheles - camino a playa,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT615_023.0,Camino Natural del Tajo,Etapa 23: Albarreal de Tajo - Puebla de Montalbán,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT103_003.0,Camino Natural dos Arrieiros,Ramal a Partovía,no verified equivalent publisher track,
+CNT402_002.0,Camino Natural Camí de Cavalls,Etapa 2: Es Grau - Cabo de Favàritx,Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls
+CNT237_001.3,Camino Natural de Les Mines,Sendero Arfa-La Freitaa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/les-mines
+CNT621_006.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 6: Arcones - Villarejo (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa6
+CNT228_023.1,Camino Natural del Ebro,Etapa 23.1: Gallur - Alagón. Ramal a barca de paso,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT121_036.0,Camino Natural Senda del Duero,Etapa 36: Masueco - Adeadávila de la Ribera,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT120_016.3,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal 2 Etapa 16,no verified equivalent publisher track,
+CNT244_003.0,Camino Natural de Matarraña - Algars,Etapa 3: Valderrobles - Torre del Compté (itinerario senderista),Copernicus retained,
+CNT614_025.1,Camino Natural del Guadiana,Alternativa etapa 25,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT614_030.1,Camino Natural del Guadiana,Ramal etapa 30,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT120_021.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 21: Tuña - Onón,no verified equivalent publisher track,
+CNT601_007.0,Camino Natural de los hayedos y robledales de Riaza,Senda 7: Circuito ciclista y deportivo,cycling variant,
+CNT704_013.0,Camino Natural de Fuerteventura,Etapa D: PR-FV 15.1: Tefía - Valle de Tetir - Tetir,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa13
+CNT121_028.0,Camino Natural Senda del Duero,Etapa 28: Fariza - Mámoles,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT139_003.0,Camino Natural Vía Nova,Tramo 3: Biobra - Petín (itinerario senderista),new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/via-nova
+CNT108_003.0,Camino Natural de la Mirada Circular: Ancares Leoneses de Guimará a Balboa,Etapa 3: Burbia - Campo del Agua (itinerario senderista),Copernicus retained,
+CNT233_009.0,Camino Natural Senda del Pastoreo,Etapa 9: Espejo - Nanclares de la Oca,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa9
+CNT102_003.0,Camino Natural de las sendas en Abalo,Senda de Los Molinos de Viento de Abalo,no verified equivalent publisher track,
+CNT615_001.1,Camino Natural del Tajo,Ramal Etapa 1,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT102_002.1,Camino Natural de las sendas en Abalo,Senda de Souta da Vila. Ramal Petroglifos,no verified equivalent publisher track,
+CNT615_042.0,Camino Natural del Tajo,Etapa 42: Santiado de Alcántara - Herrera de Alcántara,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT614_032.0,Camino Natural del Guadiana,Etapa 32: Mérida - La Garrovilla,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT242_002.1,Camino Natural de la Hoya de Huesca,Etapa 2.1: Ramal ermita de la Virgen de Marcuello,no verified equivalent publisher track,
+CNT601_006.1,Camino Natural de los hayedos y robledales de Riaza,Senda 6.1: Ramal a Alquite,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/hayedos-y-robledales-riaza/senda6
+CNT605_001.2,Camino Natural del corredor Cáceres-Badajoz,Ruta 1. Etapa 2,no verified equivalent publisher track,
+CNT242_002.0,Camino Natural de la Hoya de Huesca,Etapa 2: Riglos - Loarre,no verified equivalent publisher track,
+CNT503_000.0,Camino Natural de los Molinos del Agua,Los Molinos del Agua,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/los-molinos-del-agua
+CNT611_004.1,Camino Natural del Agua Soriano. Camino Antonino,Ramal a Mirador (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/agua-soriano/etapa4
+CNT228_032.0,Camino Natural del Ebro,Etapa 32: Chiprana - Caspe,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT701_001.0,Camino Natural de La Palma,GR-130 Etapa 1: Santa Cruz de La Palma - San Juan de Puntallana,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT120_014.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 14: Llanuces - Bárzana,no verified equivalent publisher track,
+CNT701_004.0,Camino Natural de La Palma,GR-130 Etapa 4: Santo Domingo de Garafía - Tijarafe,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT242_007.0,Camino Natural de la Hoya de Huesca,Etapa 7: Santa Eulalia la Mayor - Casbas,no verified equivalent publisher track,
+CNT615_036.0,Camino Natural del Tajo,Etapa 36: Serradilla - Cañaveral,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT703_002.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero GR-131. Tramo 2: Puerto de la Estaca - Valverde,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT603_001.4,Camino Natural del Valle del Lozoya,Ramal a la Ermita de Ntra. Sra. de la Fuensanta (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-lozoya
+CNT614_044.0,Camino Natural del Guadiana,Etapa 44: Villablanca - Ayamonte,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT609_006.0,Camino Natural del Canal de Mª Cristina y sus ramales,Ramal a Tinajeros,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canal-cristina
+CNT216_001.0,Camino Natural del Riu,Ruta 1. Itinerario principal,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/riu
+CNT206_000.0,Camino Natural Vía Verde del Tarazonica,Vía Verde del Tarazonica,no verified equivalent publisher track,
+CNT619_007.0,Camino Natural Vía de la Plata,Tramo: Carbajosa de la Sagrada - Alba de Tormes,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/via-de-la-plata/tramo-carbajosa
+CNT225_001.0,Camino Natural Vía Verde de la Val de Zafán,Tramo Baix Ebre,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/val-de-zafan/baix-ebre
+CNT611_006.0,Camino Natural del Agua Soriano. Camino Antonino,Etapa 6: Tarazona - Tudela (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/agua-soriano
+CNT614_003.0,Camino Natural del Guadiana,Etapa 3: Argamasilla de Alba - Alameda de Cervera,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT614_041.1,Camino Natural del Guadiana,Ramal El Granado,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT615_002.0,Camino Natural del Tajo,Etapa 2: Villar del Cobo - Ermita de San Lorenzo (itinerario senderista),"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT706_007.0,Camino Natural Costas de La Gomera,Etapa 7: Alajeró - Playa de Santiago,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa7
+CNT706_003.0,Camino Natural Costas de La Gomera,Etapa 3: Playa de Vallehermoso - Alojera,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa3
+CNT614_021.0,Camino Natural del Guadiana,Etapa 21: Herrera del Duque - Puerto Peña,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT623_001.0,Camino Natural de los Humedales de La Mancha,Etapa 1: Villacañas - Quero (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa1
+CNT134_011.0,Camino Natural del Santander - Mediterráneo,Tramo Abejar - Soria,no verified equivalent publisher track,
+CNT134_009.0,Camino Natural del Santander - Mediterráneo,Tramo Hontoria del Pinar - San Leonardo de Yagüe,no verified equivalent publisher track,
+CNT121_018.0,Camino Natural Senda del Duero,Etapa 18: Toro - Zamora,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT704_011.0,Camino Natural de Fuerteventura,Etapa B: SL-FV 2: Calderón Hondo - Lajares,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa11
+CNT103_004.0,Camino Natural dos Arrieiros,Ramal a Refoxo,no verified equivalent publisher track,
+CNT202_004.0,Camino Natural del Plazaola,Tramo: Estación de Lekunberri - Mugiro - Área de Descanso San Migeltxo,no verified equivalent publisher track,
+CNT233_003.0,Camino Natural Senda del Pastoreo,Etapa 3: Urkiola - Arraba,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa3
+CNT120_003.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 3: Carreña - Benia de Onís,no verified equivalent publisher track,
+CNT230_001.3,Camino Natural de Sort i La Vall d'Àssua,Alternativa: Circuito al Sur de Sort,no verified equivalent publisher track,
+CNT121_009.0,Camino Natural Senda del Duero,Etapa 9: Langa de Duero - Aranda de Duero,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT619_003.0,Camino Natural Vía de la Plata,Tramo: Baños de Montemayor - Béjar,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/via-de-la-plata/bejar-banos-de-montemayor
+CNT402_015.0,Camino Natural Camí de Cavalls,Etapa 15: Playa de Santo Tomás - Son Bou,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa15
+CNT228_006.0,Camino Natural del Ebro,Etapa 6: Pesquera de Ebro - Manzanedo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_030.0,Camino Natural del Ebro,Etapa 30: Sástago - Escatrón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT620_000.0,Camino Natural Vía Verde de La Jayona,La Jayona,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/la-jayona
+CNT240_000.0,Camino Natural de Montfalcó al Congost de Mont-rebei,Montfalcó al Congost de Mont-rebei,no verified equivalent publisher track,
+CNT242_001.0,Camino Natural de la Hoya de Huesca,Etapa 1: Agüero - Riglos,no verified equivalent publisher track,
+CNT134_005.0,Camino Natural del Santander - Mediterráneo,Tramo Quintanarruz - Quintanilla Vivar,no verified equivalent publisher track,
+CNT228_018.0,Camino Natural del Ebro,Etapa 18: Sartaguda - San Adrián,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT703_004.1,Camino Natural por los senderos tradicionales de El Hierro,Sendero GR-131. Tramo 4. Ramal Meridiano 0,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT120_018.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 18: Dolia - Belmonte,no verified equivalent publisher track,
+CNT615_010.0,Camino Natural del Tajo,Etapa 10: Trillo - Mantiel,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT104_006.0,Camino Natural de la Ribeira Sacra,Ruta de San Xoán de Cachón,no verified equivalent publisher track,
+CNT310_000.0,Camino Natural de l'Antic Trenet,Itinerario principal. Senderista,Copernicus retained,
+CNT606_000.0,Camino Natural Vía Verde Vegas del Guadiana,Vía Verde Vegas del Guadiana,no verified equivalent publisher track,
+CNT233_018.0,Camino Natural Senda del Pastoreo,Etapa 18: Lizarrusti - Mikeleten Etxea,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa18
+CNT613_006.0,Camino Natural de Las Villuercas,Etapa 6: Puerto de San Vicente - Estación de Santa Quiteria (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villuercas
+CNT120_011.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal Etapa 11,no verified equivalent publisher track,
+CNT704_020.0,Camino Natural de Fuerteventura,Etapa K: PR-FV 54: Morro Jable - Pico de la Zarza,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa20
+CNT703_012.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 8: Puerto de La Estaca - Valverde - La Caleta,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT120_013.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 13: Campomanes - Llanuces,no verified equivalent publisher track,
+CNT228_019.2,Camino Natural del Ebro,Etapa 19.2: Rincón del Soto - Castejón de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_028.2,Camino Natural del Ebro,Etapa 28.2: Ramal a Quinto,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT614_013.0,Camino Natural del Guadiana,Etapa 13: Luciana - Albergue juvenil Puente de Retama,no verified equivalent publisher track,
+CNT621_005.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 5: Navafría - Arcones (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa5
+CNT120_019.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 19,no verified equivalent publisher track,
+CNT701_003.0,Camino Natural de La Palma,GR-130 Etapa 3: Barlovento - Santo Domingo de Garafía,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT120_026.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 26: Grandas - Castro,no verified equivalent publisher track,
+CNT121_038.0,Camino Natural Senda del Duero,Etapa 38: Mieza - Vilvestre,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT139_002.1,Camino Natural Vía Nova,Ramal tramo 2: Sainza - Santa Comba (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/via-nova/tramo2
+CNT617_002.0,Camino Natural Vía Verde valle del Eresma,Etapa 2: Estación de Yanguas - Nava de la Asunción,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-eresma/etapa2
+CNT113_001.0,Camino Natural del Valle de Toranzo,Ruta de Ontaneda,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/valle-de-toranzo
+CNT615_007.0,Camino Natural del Tajo,Etapa 7: Villar de Cobeta - Huertapelayo (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT704_012.0,Camino Natural de Fuerteventura,Etapa C: PR-FV 9: Tindaya - Vallebrón - Tefía,no verified equivalent publisher track,
+CNT228_034.0,Camino Natural del Ebro,Etapa 34: Mas de la Punta - Vall de Freixes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT402_013.0,Camino Natural Camí de Cavalls,Etapa 13: Cala en Turqueta - Cala Galdana,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa13
+CNT706_005.0,Camino Natural Costas de La Gomera,Etapa 5: La Calera (Valle Gran Rey) - La Dama,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/costas-gomera/etapa5
+CNT121_027.0,Camino Natural Senda del Duero,Etapa 27: Cozcurrita - Fariza,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT615_030.0,Camino Natural del Tajo,Etapa 30: Valdelacasa de Tajo - Peraleda de San Román,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT120_014.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Ramal Etapa 14,no verified equivalent publisher track,
+CNT116_005.0,Camino Natural del río Barbantiño,Ramal: Fervenza II,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/rio-barbantino
+CNT701_006.0,Camino Natural de La Palma,GR-130 Etapa 6: Los Llanos de Aridane - Fuencaliente,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT707_003.0,Camino Natural de Órzola a Playa Blanca,Etapa 3: Teguise - San Bartolomé,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/orzola-playa-blanca/etapa3
+CNT242_007.1,Camino Natural de la Hoya de Huesca,Etapa 7.1: Alternativa Ermita de la Virgen del Viñedo.,no verified equivalent publisher track,
+CNT302_000.0,Camino Natural Vía Verde del Maigmó,El Maigmó,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/maigmo
+CNT233_004.1,Camino Natural Senda del Pastoreo,Etapa 4.1: Alternativa Garrastatxu,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa4
+CNT104_007.0,Camino Natural de la Ribeira Sacra,Ruta 1: Parada do Sil al Monasterio de Santa Cristina,no verified equivalent publisher track,
+CNT615_033.0,Camino Natural del Tajo,Etapa 33: Higuera de Albalat - Serrejón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT615_015.0,Camino Natural del Tajo,Etapa 15: Zorita de los Canes - Almoguera,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT703_010.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 6: Las Playas - Isora,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT229_003.0,Camino Natural del Somontano de Barbastro,Etapa 3: Las Almunias - Salto de Bierge,no verified equivalent publisher track,
+CNT128_006.3,Camino Natural de la Ruta del Cantábrico,Alternativa Etapa 6: Viveiro - O Vicedo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT604_001.0,Camino Natural del río Rivera de Acebo,Senda nº 1: Embalse del Prado de las Monjas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT228_028.3,Camino Natural del Ebro,Etapa 28.3: Alternativa,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_026.0,Camino Natural del Ebro,Etapa 26: Zaragoza - El Burgo de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT707_002.0,Camino Natural de Órzola a Playa Blanca,Etapa 2: Haría - Teguise,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/orzola-playa-blanca/etapa2
+CNT239_001.1,Camino Natural de las Muntanyes de Prades,Tossal de la Baltasana,no verified equivalent publisher track,
+CNT233_007.0,Camino Natural Senda del Pastoreo,Etapa 7: Bóveda - San Millán de San Zadornil,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa7
+CNT604_003.0,Camino Natural del río Rivera de Acebo,Senda nº 3: Los Puentecitos de La Cervigona,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT121_006.0,Camino Natural Senda del Duero,Etapa 6: Andaluz - Gormaz,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT244_006.0,Camino Natural de Matarraña - Algars,Etapa 6: Mazaleón - Maella (itinerario senderista),Copernicus retained,
+CNT609_004.0,Camino Natural del Canal de Mª Cristina y sus ramales,Ramal del Canal de los ojos de San Jorge,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canal-cristina
+CNT121_023.0,Camino Natural Senda del Duero,Etapa 23: Villardiegua de la Ribera - Torregamones,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT111_000.0,Camino Natural de Villaescusa,Villaescusa,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/pas
+CNT121_005.0,Camino Natural Senda del Duero,Etapa 5: Almazán - Andaluz,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT615_005.0,Camino Natural del Tajo,Etapa 5: Poveda de la Sierra - Zaorejas (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT202_006.0,Camino Natural del Plazaola,Tramo: Irurtzun - Sarasa,no verified equivalent publisher track,
+CNT128_003.1,Camino Natural de la Ruta del Cantábrico,Alternativa Etapa 3: Foz - Burela,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT244_001.0,Camino Natural de Matarraña - Algars,Etapa 1: El Parrizal - Beceite (itinerario senderista),Copernicus retained,
+CNT233_012.0,Camino Natural Senda del Pastoreo,Etapa 12: Antoñana - San Vicente de Arana,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa12
+CNT228_017.1,Camino Natural del Ebro,Etapa 17.1: Agoncillo - Alcanadre,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT228_005.1,Camino Natural del Ebro,Etapa 5.1: Orbaneja del Castillo - Turzo - Pesquera de Ebro,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT619_002.0,Camino Natural Vía de la Plata,Tramo: Casas del Monte - Hervás,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/via-de-la-plata/hervas-casas
+CNT228_019.0,Camino Natural del Ebro,Etapa 19: San Adrián - Milagro,ambiguous source ID,
+CNT621_004.0,Camino Natural de la Cañada Real Soriana Occidental,Etapa 4: Collado Hermoso - Navafría (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canada-real-soriana-occidental/etapa4
+CNT244_007.0,Camino Natural de Matarraña - Algars,Etapa 7: Maella - Fabara (itinerario senderista),Copernicus retained,
+CNT609_002.0,Camino Natural del Canal de Mª Cristina y sus ramales,Ramal del Canal de Acequión,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/canal-cristina
+CNT228_029.0,Camino Natural del Ebro,Etapa 29: Velilla de Ebro - Sástago,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT120_007.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 7: Espinaredo - Fresnedal,no verified equivalent publisher track,
+CNT201_000.0,Camino Natural Vía Verde Montes de Hierro,Tramo de Atxuriaga a Gallarta,no verified equivalent publisher track,
+CNT120_006.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 6: Villamayor - Espinaredo,no verified equivalent publisher track,
+CNT233_008.0,Camino Natural Senda del Pastoreo,Etapa 8: San Millán de San Zadormil - Espejo,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/senda-del-pastoreo/etapa8
+CNT228_015.0,Camino Natural del Ebro,Etapa 15: El Ciego/Eltziego - Oyón/Oion,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT131_000.0,Camino Natural Vía Verde del Tren Secundario de Castilla,Tren Secundario de Castilla,no verified equivalent publisher track,
+CNT244_001.1,Camino Natural de Matarraña - Algars,Etapa 1.1: Alternativa Masía Sant Miquel (itinerario senderista),Copernicus retained,
+CNT614_036.2,Camino Natural del Guadiana,Ramal área de descanso,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT401_000.0,Camino Natural de Son Juny,Son Juny,"new official KML geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/son-juny
+CNT223_001.0,Camino Natural del río Guadalaviar,Itinerario principal,no verified equivalent publisher track,
+CNT705_001.0,Camino Natural Cumbres de La Gomera,Etapa 1: San Sebastián de La Gomera - Degollada de Peraza,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/cumbres-gomera/etapa1
+CNT703_014.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero Circular. Tramo 10: Tamaduste - Echedo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT242_006.0,Camino Natural de la Hoya de Huesca,Etapa 6: Nocito - Santa Eulalia la Mayor,no verified equivalent publisher track,
+CNT702_001.0,Camino Natural de Anaga - Chasna,Etapa 1: La Esperanza - La Caldera,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/anaga-chasna
+CNT244_008.0,Camino Natural de Matarraña - Algars,Etapa 8: Fabara - Nonaspe (itinerario senderista),Copernicus retained,
+CNT614_018.0,Camino Natural del Guadiana,Etapa 18: Helechosa de los Montes - Poblado de Guadisa,no verified equivalent publisher track,
+CNT614_025.0,Camino Natural del Guadiana,Etapa 25: Orellana la Vieja - Valdivia,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT402_004.0,Camino Natural Camí de Cavalls,Etapa 4: Arenal d'en Castell - Cala Tirant,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa4
+CNT121_007.0,Camino Natural Senda del Duero,Etapa 7: Gormaz - San Esteban de Gormaz,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT615_021.0,Camino Natural del Tajo,Etapa 21: Villamejor - Toledo,no verified equivalent publisher track,
+CNT228_025.0,Camino Natural del Ebro,Etapa 25: Utebo - Zaragoza,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT202_008.0,Camino Natural del Plazaola,Tramo: Trinitarios,no verified equivalent publisher track,
+CNT512_000.0,Camino Natural Vía Verde del Guadalimar,Vía Verde del Guadalimar,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/renacimiento
+CNT230_002.0,Camino Natural de Sort i La Vall d'Àssua,Etapa 2: De Olp a Altrón,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT120_001.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 1: Panes - Alles,no verified equivalent publisher track,
+CNT120_009.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 9: Los Melendreros - Entralgo,no verified equivalent publisher track,
+CNT228_042.0,Camino Natural del Ebro,Etapa 42: Amposta - Riumar,no verified equivalent publisher track,
+CNT230_004.2,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Llessui a Sorre,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT121_017.0,Camino Natural Senda del Duero,Etapa 17: Castronuño - Toro,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT508_001.0,Camino Natural Vía Verde del Aceite,Vía Verde del Aceite: Jaén - Río Guadajoz,no verified equivalent publisher track,
+CNT614_034.0,Camino Natural del Guadiana,Etapa 34: Lobón - Pueblonuevo del Guadiana,no verified equivalent publisher track,
+CNT601_002.0,Camino Natural de los hayedos y robledales de Riaza,Senda 2: Camino de la ermita de Hontanares y mnirador de Piedras Llanas,no verified equivalent publisher track,
+CNT604_004.0,Camino Natural del río Rivera de Acebo,Senda nº 4: Puerto de Castilla Norte,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/rivera-acebo
+CNT108_001.0,Camino Natural de la Mirada Circular: Ancares Leoneses de Guimará a Balboa,Etapa 1: Guímara - Pereda de Ancares (itinerario senderista),Copernicus retained,
+CNT121_014.0,Camino Natural Senda del Duero,Etapa 14: Tudela de Duero - Puente Duero,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT704_001.0,Camino Natural de Fuerteventura,Etapa 1: Isla de Lobos,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa1
+CNT704_010.0,Camino Natural de Fuerteventura,Etapa A: PR-FV 1: Playa del Esquinzo - Barranco del Jable,no verified equivalent publisher track,
+CNT128_001.1,Camino Natural de la Ruta del Cantábrico,Ramal: Ribadeo - Muiño das Aceas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/ruta-del-cantabrico
+CNT702_004.0,Camino Natural de Anaga - Chasna,Etapa 4: Parador de Las Cañadas del Teide - Vilaflor,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/anaga-chasna
+CNT614_039.2,Camino Natural del Guadiana,Ramal Cheles,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT701_002.0,Camino Natural de La Palma,GR-130 Etapa 2: San Juan de Puntallana - Barlovento,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT304_000.0,Camino Natural Vía Verde de Dénia,Dénia,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/denia
+CNT615_008.0,Camino Natural del Tajo,Etapa 8: Huertapelayo - Valtablado del Río (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT614_040.0,Camino Natural del Guadiana,Etapa 40: Circuito Villanueva del Fresno,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT611_002.1,Camino Natural del Agua Soriano. Camino Antonino,Ramal a la Omeñaca (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/agua-soriano/etapa2
+CNT614_036.0,Camino Natural del Guadiana,Etapa 36: Badajoz - San Francisco de Olivenza,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT610_001.0,Camino Natural Vía Verde de la sierra de Alcaraz,Tramo: Albacete a Balazote,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/renacimiento
+CNT230_001.7,Camino Natural de Sort i La Vall d'Àssua,Alternativa: De Pujalt a Sort,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/sort-vall-assua
+CNT614_038.0,Camino Natural del Guadiana,Etapa 38: Villarreal - San Benito de la Contienda,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT614_040.1,Camino Natural del Guadiana,Alternativa por Mirador del Castillo de Cuncos,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT211_002.0,Camino Natural de la Sierra de San Quílez,Ramal Canal de Zaidín,no verified equivalent publisher track,
+CNT623_004.1,Camino Natural de los Humedales de La Mancha,Ramal de la Laguna del Pueblo (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha
+CNT617_003.0,Camino Natural Vía Verde valle del Eresma,Etapa 3: Nava de la Asunción - Olmedo,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/valle-del-eresma/etapa3
+CNT216_001.2,Camino Natural del Riu,Ruta 1. Ramal orilla derecha,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/riu
+CNT704_016.0,Camino Natural de Fuerteventura,Etapa G: SL-FV 27: Vega del Río Palmas - Presa de las Peñitas,no verified equivalent publisher track,
+CNT703_001.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero GR-131. Tramo 1: Tamaduste - Valverde,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT702_002.0,Camino Natural de Anaga - Chasna,Etapa 2: La Caldera - El Portillo,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/anaga-chasna
+CNT106_002.0,Camino Natural de la Senda del Oso,Tramo: Santa Marina – Ricabo,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/senda-del-oso
+CNT614_027.0,Camino Natural del Guadiana,Etapa 27: Villanueva de la Serena - Medellín,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT127_005.0,Camino Natural Románico Palentino,Ruta 2. Perazancas de Ojeda a Dehesa de Montejo (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/romanico-palentino
+CNT402_009.0,Camino Natural Camí de Cavalls,Etapa 9: Cala Morell - Punta Nati,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa9
+CNT615_022.0,Camino Natural del Tajo,Etapa 22: Toledo - Albarreal de Tajo,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT623_003.1,Camino Natural de los Humedales de La Mancha,Ramal de la Junta de los Ríos (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/humedales-de-la-mancha/etapa3
+CNT121_013.0,Camino Natural Senda del Duero,Etapa 13: Quintanilla de Onésimo - Tudela de Duero,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT613_002.0,Camino Natural de Las Villuercas,Etapa 2: Cañamero - Collado de Gaitanejos (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/villuercas
+CNT120_023.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 23: Corias - Besullo,no verified equivalent publisher track,
+CNT120_015.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 15: Bárzana - Villanueva,no verified equivalent publisher track,
+CNT106_003.0,Camino Natural de la Senda del Oso,Tramo Entrago - Cueva Huerta,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/senda-del-oso
+CNT228_041.0,Camino Natural del Ebro,Etapa 41: Tortosa - Amposta,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT130_000.0,Camino Natural de Villablino a Villaseca,Villablino a Villaseca,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/laciana
+CNT228_007.0,Camino Natural del Ebro,Etapa 7: Manzanedo - Puente Arenas,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT402_001.0,Camino Natural Camí de Cavalls,Etapa 1: Maó - Es Grau,official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-balear/cami-de-cavalls/etapa1
+CNT624_000.0,Camino Natural Vía Verde de Monfragüe,Monfragüe,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/monfrague
+CNT237_001.2,Camino Natural de Les Mines,Ramal de Les Mines,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/les-mines
+CNT707_004.0,Camino Natural de Órzola a Playa Blanca,Etapa 4: San Bartolomé - Yaiza,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/orzola-playa-blanca/etapa4
+CNT217_001.3,Camino Natural del río Segre y pantano de Utxesa,Ramal entre observatorios,no verified equivalent publisher track,
+CNT514_000.0,Camino Natural Vía Verde de Segura,Segura,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/renacimiento
+CNT223_001.1,Camino Natural del río Guadalaviar,Ramal Fuente de la señorita,no verified equivalent publisher track,
+CNT602_000.0,Camino Natural de Campo Azálvaro, Campo Azálvaro,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/campo-azalvaro
+CNT614_043.0,Camino Natural del Guadiana,Etapa 43: San Silvestre de Guzmán - Villablanca,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-sur/../sector-centro/guadiana
+CNT228_013.0,Camino Natural del Ebro,Etapa 13: Haro - Puente de Briñas - San Vicente de la Sonsierra,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/../sector-noreste/ebro
+CNT244_011.0,Camino Natural de Matarraña - Algars,Etapa 11: Caseres - Arens de Lledó (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/matarranya-algars/etapa11
+CNT307_002.0,Camino Natural Turia - Cabriel,Etapa 2: Siete Aguas - Jaraguas (itinerario senderista),"new official ArcGIS geometry, Copernicus fallback",
+CNT134_012.0,Camino Natural del Santander - Mediterráneo,Tramo Soria (Valcorba) - Ciria,official track found; walking evidence unresolved,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/santander-mediterraneo/soria-cabrejas
+CNT307_003.0,Camino Natural Turia - Cabriel,Etapa 3: Jaraguas - Cabriel (itinerario senderista),official GPX elevation replaced Copernicus,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-este/turia-cabriel/jaraguas-cabriel
+CNT235_001.0,Camino Natural de l’Anell Verd,Itinerario principal,no verified equivalent publisher track,
+CNT120_024.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 24,no verified equivalent publisher track,
+CNT117_002.0,Camino Natural del Interior o San Rosendo,Tramo Celanova a Ourense (itinerario senderista),"new official ArcGIS geometry, Copernicus fallback",
+CNT108_004.1,Camino Natural de la Mirada Circular: Ancares Leoneses de Guimará a Balboa,Ramal (itinerario senderista),Copernicus retained,
+CNT703_003.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero GR-131. Tramo 3: Valverde - Ermita Virgen de Los Reyes,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT120_025.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 25: Berducedo - Grandas,no verified equivalent publisher track,
+CNT120_010.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 10: Entralgo - Beyo,no verified equivalent publisher track,
+CNT103_005.0,Camino Natural dos Arrieiros,Ramal a As Caldas,no verified equivalent publisher track,
+CNT120_019.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 19: Belmonte - Boinás,no verified equivalent publisher track,
+CNT104_004.0,Camino Natural de la Ribeira Sacra,Ramal 1: Monaterio de Santo Estevo - Ermita Virxen do Monte,no verified equivalent publisher track,
+CNT104_001.0,Camino Natural de la Ribeira Sacra,Ruta principal: Monasterio de Santo Estevo - Ermita Virxen do Monte (itinerario senderista),no verified equivalent publisher track,
+CNT121_015.0,Camino Natural Senda del Duero,Etapa 15: Puente Duero - Tordesillas,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT615_001.0,Camino Natural del Tajo,Etapa 1: Albarracín - Villar del Cobo (itinerario senderista),Copernicus retained; publisher GPX lacks usable Z,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT701_009.0,Camino Natural de La Palma,GR-131 Etapa 1: Puerta de Tazacorte - Roque de los Muchachos,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT701_010.0,Camino Natural de La Palma,GR-131 Etapa 2: Roque de los Muchachos - Refugio de El Pilar,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT701_011.0,Camino Natural de La Palma,GR-131 Etapa 3: Refugio de El Pilar - Faro de Fuencaliente,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/la-palma/la-palma-gr130
+CNT703_004.0,Camino Natural por los senderos tradicionales de El Hierro,Sendero GR-131. Tramo 4: Ermita Virgen de Los Reyes - Faro de Orchilla,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro
+CNT704_002.0,Camino Natural de Fuerteventura,Etapa 2: Corralejo - La Oliva,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa2
+CNT704_006.0,Camino Natural de Fuerteventura,Etapa 6: Pájara - La Pared,new official GPX,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/fuerteventura/etapa6
+CNT120_027.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 27: Castro - Santa Eulalia de Oscos,no verified equivalent publisher track,
+CNT120_024.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 24: Besullo - Berducedo,no verified equivalent publisher track,
+CNT120_025.1,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Alternativa Etapa 25,no verified equivalent publisher track,
+CNT121_032.0,Camino Natural Senda del Duero,Etapa 32: Fermoselle - Trabanca,official closure notice,https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noroeste/duero
+CNT605_001.1,Camino Natural del corredor Cáceres-Badajoz,Ruta 1. Etapa 1,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/caceres-badajoz
+CNT120_011.0,Camino Natural de la Cordillera Cantábrica. Asturias Interior,Etapa 11: Beyo - Santibáñez,no verified equivalent publisher track,
+CNT615_037.0,Camino Natural del Tajo,Etapa 37: Cañaveral - Garrovillas de Alconétar,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT615_038.0,Camino Natural del Tajo,Etapa 38: Garrovillas de Alconétar - Mata de Alcántara,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT615_040.0,Camino Natural del Tajo,Etapa 40: Alcántara - Membrio,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT615_041.0,Camino Natural del Tajo,Etapa 41: Membrio - Santiago de Alcántara,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-noreste/../sector-centro/tajo
+CNT605_002.3,Camino Natural del corredor Cáceres-Badajoz,Ruta 2. Etapa 3,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/caceres-badajoz
+CNT605_002.1,Camino Natural del corredor Cáceres-Badajoz,Ruta 2. Etapa 1,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/caceres-badajoz
+CNT605_002.4,Camino Natural del corredor Cáceres-Badajoz,Ruta 2. Etapa 4,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/caceres-badajoz
+CNT605_002.2,Camino Natural del corredor Cáceres-Badajoz,Ruta 2. Etapa 2,"new official GPX geometry, Copernicus fallback",https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-centro/caceres-badajoz

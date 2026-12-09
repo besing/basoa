@@ -1,0 +1,590 @@
+{
+  "source_url": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+  "source_date": null,
+  "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+  "attribution": "Derived from IGN/CNIG data by Red de Cooperación Caminos a Guadalupe, CC BY 4.0",
+  "routes": {
+    "CAG_17_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_17_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_17_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_17_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_10_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_06_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_06_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_15a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_13a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_06_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_06_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_06_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_10_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_10_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_16a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_10_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_18a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_13_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_19a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_17a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_12_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_17_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_17_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_07_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_07_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_12a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_09_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_09_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_03b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_08_07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_08_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_08_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_02b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_01b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_11a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_08_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_01_04b": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_10a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_09a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_02_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_08_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_03_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_03_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_04_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_04_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_12_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_04_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_04_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_04_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_04_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_09_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_07a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_11_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_12_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_12_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_12_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_10_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_10_02a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_09_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_09_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_14_05a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_09_06a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_16_08a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_05_03a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_05_01a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    },
+    "CAG_05_04a": {
+      "use": "walking",
+      "evidence": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1",
+      "multipart_checked": false,
+      "elevation_source": "https://nco.ign.es/server/rest/services/nco/CaminosGuadalupe/MapServer/1"
+    }
+  }
+}

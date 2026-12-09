@@ -1,0 +1,877 @@
+{
+  "source_url": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+  "source_date": null,
+  "attribution": "Derived from Vías Verdes, © Fundación de los Ferrocarriles Españoles (FFE), distributed by CNIG, CC BY 4.0",
+  "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+  "routes": {
+    "FFE-192": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/fc-baeza-utiel-reolid-segura/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-7": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/denia/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-14": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/maigmo/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "track_archive": "maigmo--camino-natural-via-verde-del-maigmo-0.gpx",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03"
+    },
+    "FFE-181": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/benidorm/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-12": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/alcoi/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-15": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/torrevieja/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-16": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/xixarra/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-152": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/guadix-almendricos-baza-almanzora/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-124": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/guadix-almendricos-huercal-overa/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-23": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/fuso/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-22": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/la-camocha/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-32": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/rioturbio/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-33": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/eo/",
+      "surface": "Tierra compactada (7 km) y asfalto (5,5 km)",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-30": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ferrocarril-estrategico/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-31": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/valle-de-loredo/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-29": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/valle-del-turon/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-136": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mina-la-jayona/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "track_archive": "la-jayona--s6_20gpx_451459.zip",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03"
+    },
+    "FFE-34": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/llobregat/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-126": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/nicolau/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-146": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/valles/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-35": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/sierra-de-la-demanda/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-36": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/santander-mediterraneo-burgos/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-137": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/monfrague/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-38": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/vegas-del-guadiana/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-39": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/sierra/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-116": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/entre-rios/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-118": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/matagorda/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-117": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/puerto-real-san-fernando/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-41": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/castro-traslaviña/",
+      "surface": "Tierra compactada y asfalto",
+      "multipart_checked": true
+    },
+    "FFE-140": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/besaya/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-44": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/piquillo/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-135": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/dicido/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "IGN-670000200006": {
+      "use": "shared",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/ojos-negros-c.valenciana/",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-45": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mar/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-190": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/argamasilla-de-alba/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-49": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/poblete/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "IGN-670000200015": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/campo-de-calatrava/",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "multipart_checked": true
+    },
+    "FFE-173": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/trenillo-de-la-calza/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-133": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/minas-de-san-quintin/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-154": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/cerco/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-115": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/guadiato-y-los-pedroches/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-196": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/guadiato-y-pedroches-fuenteobejuna/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-123": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/peñarroya-pueblonuevo/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-53": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/carrilet-girona-sant-feliu/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-167": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/tren-petit/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-148": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ferrocarriles-vascongados/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-60": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mutiloa-ormaiztegi/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-59": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/urola/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-157": {
+      "use": "walking",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tunel-de-morlans/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-64": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/molinos-del-agua/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "elevation_stage": "CNT503_000.0",
+      "elevation_archive_id": 494,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03"
+    },
+    "FFE-62": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/guadiana/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "elevation_stage": "CNT501_000.0",
+      "elevation_archive_id": 492,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03"
+    },
+    "FFE-186": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tharsis-odiel/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-134": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/canfranero/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-67": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/aceite/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-68": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/guadalimar/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "IGN-670000200053": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/linares/",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "multipart_checked": true
+    },
+    "FFE-74": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/cidacos/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "IGN-670000200036": {
+      "use": "shared",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/el-cortijo/",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "multipart_checked": true
+    },
+    "FFE-77": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/esla/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-85": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/gasolina/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-81": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/rio-guadarrama/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-84": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tajuña/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-83": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tren-40-dias/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-161": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/rincon-de-la-victoria/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-121": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/manacor-arta/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-88": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/noroeste/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-187": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/floracion-de-cieza/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-87": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/mazarron/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-129": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/barrio-del-peral/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-86": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/campo-de-cartagena/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-172": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/chicharra-cieza/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-188": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/chicharra-yecla/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-145": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tren-burra/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-184": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/vigo-redondela/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-164": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/salnes/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-141": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ruta-de-la-plata-salamanca-alba-tormes/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "track_archive": "via-de-la-plata__tramo-carbajosa--0619_2_vplata_tramo2_cicloetapa.gpx",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03"
+    },
+    "FFE-95": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/italica/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-97": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/el-ronquillo/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-96": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/sierra-norte-sevilla/",
+      "surface": "A partir del km. 4 asfalto",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-147": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/las-lagunas/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-176": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/santander-mediterraneo-valcorba-ciria/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-98": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/moncayo/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-169": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/carrilet-de-la-cava/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-178": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/delta-del-ebre-aldea/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "IGN-670000200007-north": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/ojos-negros-teruel/",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "multipart_checked": true
+    },
+    "IGN-670000200007-south": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/ojos-negros-teruel/",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-170": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/santander-mediterraneo-daroca-jiloca/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-103": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/la-jara/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-193": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/toledo/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-105": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/la-safor/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-194": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/alfara/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-144": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/liria/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-191": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/ribera-costera/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-106": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/xurra/",
+      "surface": "Asfalto y tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-104": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tierra-de-campos/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-131": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tren-burra-zaratan/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "IGN-670000200064": {
+      "use": "shared",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/montes-de-hierro/",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "IGN-670000200021": {
+      "use": "walking",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/arrazola/",
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes",
+      "multipart_checked": true
+    },
+    "FFE-108": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/atxuri/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-138": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/la-orkonera/",
+      "surface": "Asfalto",
+      "multipart_checked": true
+    },
+    "FFE-165": {
+      "use": "shared",
+      "evidence": "https://viasverdes.com/itinerarios/ruta-de-la-plata-barcial-pobladura/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true,
+      "geometry_source": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+      "geometry_attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+      "source_date": "2026-12-03",
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/vias-verdes"
+    },
+    "FFE-112": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/tarazonica/",
+      "surface": "Tierra compactada",
+      "multipart_checked": true
+    },
+    "FFE-27": {
+      "use": "shared",
+      "include_unverified_use": false,
+      "evidence": "https://viasverdes.com/itinerarios/senda-del-oso/",
+      "surface": "Asfalto (cemento)",
+      "multipart_checked": true
+    }
+  }
+}

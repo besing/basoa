@@ -1,0 +1,2077 @@
+{
+  "source_url": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+  "attribution": "Obra derivada de Rutas Parques Nacionales 2021-2024 CC-BY 4.0 ign.es",
+  "source_date": null,
+  "routes": {
+    "1-102": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-103": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-105": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-107": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-109": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-332": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-333": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-397": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-56": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-57": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-58": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-60": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-61": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-63": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-65": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-66": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-68": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-70": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-71": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-72": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-73": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-74": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-75": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-76": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-78": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-79": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-80": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-81": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-83": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-84": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-85": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-86": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-87": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-88": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-89": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-92": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "1-93": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-94": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "1-95": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-247": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-248": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-249": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-251": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-252": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-254": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-255": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-257": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-260": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-261": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-265": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-266": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-342": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "10-343": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "11-240": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "11-242": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "11-246": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-268": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-269": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-270": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-271": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-272": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-273": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-274": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-275": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-276": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-277": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-278": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "12-279": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-211": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-213": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-214": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-215": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-216": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-217": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-218": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-219": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-220": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-221": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-222": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-223": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-224": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-225": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-226": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-227": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-229": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-438": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "13-439": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "14-280": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "14-281": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "14-282": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "14-283": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-232": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-233": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-234": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-235": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-236": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-237": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-238": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "15-239": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-404": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-405": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-406": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-407": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-408": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-409": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-410": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-411": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-413": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-414": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-415": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-416": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-417": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-418": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-419": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-420": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-422": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-423": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-424": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-425": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "16-426": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-427": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-429": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-430": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-431": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "16-432": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-179": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-180": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-181": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "2-182": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-183": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-184": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-185": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-186": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-187": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "2-188": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-189": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-190": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-191": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-192": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-193": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "2-194": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-284": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-285": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-286": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-287": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-288": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-289": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-291": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "3-292": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-110": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-111": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-112": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-113": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-114": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-115": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-116": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-117": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-118": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-119": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-120": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-121": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-122": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-123": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-124": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-125": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-126": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-127": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-129": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-130": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-131": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-132": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-133": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-134": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-135": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-136": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-137": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-138": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-139": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-140": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-141": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-142": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-143": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-145": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-146": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-334": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-335": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-338": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-339": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-340": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-388": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "4-389": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-33": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-34": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-35": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-36": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-37": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-38": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-39": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-40": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-42": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-43": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-44": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-45": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-46": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-47": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-48": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-49": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "5-50": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-1": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-10": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-11": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-12": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "6-13": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-14": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-15": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-16": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-17": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-18": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-19": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-2": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-21": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-22": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-23": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-24": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-25": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-26": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-27": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "6-28": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-29": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-3": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-30": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-31": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "6-319": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-32": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-320": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-321": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-322": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-323": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-324": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-325": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "6-327": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-328": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-329": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-330": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-331": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-336": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-394": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-395": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-396": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-399": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-4": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+    },
+    "6-400": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-401": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-402": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-5": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-6": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-7": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-8": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "6-9": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-163": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-164": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-165": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-167": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-168": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-169": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-170": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-171": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-172": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-173": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-174": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-175": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-176": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-177": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-178": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-312": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-313": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-314": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-315": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-316": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-317": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "7-398": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-434": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-435": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-436": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-437": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-51": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-52": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-53": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "8-54": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-196": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-198": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-201": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-202": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-205": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-206": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-207": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-210": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-294": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-295": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-296": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-300": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-303": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-304": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-306": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-310": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-344": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-345": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-346": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-347": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-348": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-350": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-351": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-352": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-353": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-354": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-355": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-356": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-357": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-358": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-359": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-360": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-361": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-362": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-363": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-364": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-365": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-366": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-367": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-368": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-369": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-370": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-372": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-374": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-375": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-377": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-378": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-379": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-380": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-381": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-382": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-383": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-384": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-385": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-386": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    },
+    "9-387": {
+      "use": "walking",
+      "evidence": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales",
+      "multipart_checked": false,
+      "elevation_source": "https://centrodedescargas.cnig.es/CentroDescargas/rutas-parques-nacionales"
+    }
+  }
+}

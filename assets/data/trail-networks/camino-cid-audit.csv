@@ -1,0 +1,71 @@
+stage_id,route,stage,country,sections,decision
+SEN0101,EL DESTIERRO,Vivar del Cid - Burgos,ES,1,validated official profile
+SEN0211,TIERRAS DE FRONTERA,Ariza - Alhama de Aragón,ES,1,validated official profile
+SEN0102,EL DESTIERRO,Burgos - Modúbar de San Cibrián,ES,1,validated Copernicus fallback
+SEN0103,EL DESTIERRO,Modúbar de San Cibrián - Covarrubias,ES,1,validated Copernicus fallback
+SEN0501,LA DEFENSA DEL SUR,Valencia - Almussafes,ES,1,constant official elevation
+SEN0104,EL DESTIERRO,Covarrubias - Santo Domingo de Silos,ES,1,validated official profile
+SEN0105,EL DESTIERRO,Santo Domingo de Silos - Huerta de Rey,ES,1,validated official profile
+SEN0106,EL DESTIERRO,Huerta de Rey - Alcubilla de Avellaneda,ES,1,validated official profile
+SEN0107,EL DESTIERRO,Alcubilla de Avellaneda - Langa de Duero,ES,1,validated official profile
+SEN0108,EL DESTIERRO,Langa de Duero - Castillejo de Robledo,ES,1,validated official profile
+SEN0109,EL DESTIERRO,Castillejo de Robledo - Miño de San Esteban,ES,1,validated official profile
+SEN0213,TIERRAS DE FRONTERA,Ateca - Calatayud,ES,1,validated official profile
+SEN0110,EL DESTIERRO,Miño de San Esteban - San Esteban de Gormaz,ES,1,validated official profile
+SEN0111,EL DESTIERRO,San Esteban de Gormaz - El Burgo de Osma - Ciudad de Osma,ES,1,validated official profile
+SEN0112,EL DESTIERRO,El Burgo de Osma - Ciudad de Osma - Gormaz,ES,1,validated official profile
+SEN0113,EL DESTIERRO,Gormaz - Berlanga de Duero,ES,1,validated official profile
+SEN0114,EL DESTIERRO,Berlanga de Duero - Retortillo de Soria,ES,1,validated official profile
+SEN0115,EL DESTIERRO,Retortillo de Soria - Atienza,ES,1,validated official profile
+SEN0201,TIERRAS DE FRONTERA,Atienza - Hiendelaencina,ES,1,validated official profile
+SEN0202,TIERRAS DE FRONTERA,Hiendelaencina - Jadraque,ES,1,validated official profile
+SEN0203,TIERRAS DE FRONTERA,Jadraque - Mandayona,ES,1,validated official profile
+SEN0204,TIERRAS DE FRONTERA,Mandayona - Sigüenza,ES,1,validated official profile
+SEN0205,TIERRAS DE FRONTERA,Sigüenza - Alcolea del Pinar,ES,1,validated official profile
+SEN0206,TIERRAS DE FRONTERA,Alcolea del Pinar - Maranchón,ES,1,validated official profile
+SEN0207,TIERRAS DE FRONTERA,Maranchón - Medinaceli,ES,1,validated official profile
+SEN0208,TIERRAS DE FRONTERA,Medinaceli - Somaén,ES,1,validated official profile
+SEN0408,LA CONQUISTA DE VALENCIA,Caudiel - Altura,ES,1,constant official elevation
+SEN0209,TIERRAS DE FRONTERA,Somaén - Santa María de Huerta,ES,1,validated official profile
+SEN0210,TIERRAS DE FRONTERA,Santa María de Huerta - Ariza,ES,1,validated official profile
+SEN0212,TIERRAS DE FRONTERA,Alhama de Aragón - Ateca,ES,1,validated official profile
+SEN0401,LA CONQUISTA DE VALENCIA,Cella - Teruel,ES,1,validated Copernicus fallback
+SEN0402,LA CONQUISTA DE VALENCIA,Teruel - La Puebla de Valverde,ES,1,validated Copernicus fallback
+SEN0403,LA CONQUISTA DE VALENCIA,La Puebla de Valverde - Mora de Rubielos,ES,1,validated Copernicus fallback
+SEN0404,LA CONQUISTA DE VALENCIA,Mora de Rubielos - Rubielos de Mora,ES,1,validated Copernicus fallback
+SEN0405,LA CONQUISTA DE VALENCIA,Rubielos de Mora - Puebla de Arenoso,ES,1,validated Copernicus fallback
+SEN0409,LA CONQUISTA DE VALENCIA,Altura - Torres Torres,ES,1,validated Copernicus fallback
+SEN0406,LA CONQUISTA DE VALENCIA,Puebla de Arenoso - Montanejos,ES,1,validated Copernicus fallback
+SEN0407,LA CONQUISTA DE VALENCIA,Montanejos - Caudiel,ES,1,validated Copernicus fallback
+SEN0410,LA CONQUISTA DE VALENCIA,Torres Torres - Sagunto / Sagunt,ES,1,validated Copernicus fallback
+SEN0411,LA CONQUISTA DE VALENCIA,Sagunto / Sagunt - El Puig,ES,1,validated Copernicus fallback
+SEN0412,LA CONQUISTA DE VALENCIA,El Puig - Valencia,ES,1,validated Copernicus fallback
+SEN0502,LA DEFENSA DEL SUR,Almussafes - Alzira,ES,1,validated Copernicus fallback
+SEN0503,LA DEFENSA DEL SUR,Alzira - Xàtiva,ES,1,validated Copernicus fallback
+SEN0504,LA DEFENSA DEL SUR,Xàtiva - Ontinyent,ES,1,constant official elevation
+SEN0505,LA DEFENSA DEL SUR,Ontinyent - Banyeres de Mariola,ES,1,validated Copernicus fallback
+SEN0510,LA DEFENSA DEL SUR,Elx / Elche - Albatera,ES,1,validated Copernicus fallback
+SEN0506,LA DEFENSA DEL SUR,Banyeres de Mariola - Villena,ES,1,constant official elevation
+SEN0507,LA DEFENSA DEL SUR,Villena - Sax,ES,1,validated Copernicus fallback
+SEN0508,LA DEFENSA DEL SUR,Sax - Monforte del Cid,ES,1,validated Copernicus fallback
+SEN0509,LA DEFENSA DEL SUR,Monforte del Cid - Elx / Elche,ES,1,validated Copernicus fallback
+SEN0511,LA DEFENSA DEL SUR,Albatera - Orihuela,ES,1,validated Copernicus fallback
+SEN0602,RAMAL DE ÁLVAR FÁÑEZ,Valfermoso de las Monjas - Hita,ES,1,validated official profile
+SEN0603,RAMAL DE ÁLVAR FÁÑEZ,Hita - Guadalajara,ES,1,validated official profile
+SEN0601,RAMAL DE ÁLVAR FÁÑEZ,Villaseca de Henares - Valfermoso de las Monjas,ES,1,validated official profile
+SEN0702,ANILLO DE GALLOCANTA,Gallocanta - Daroca,ES,1,validated official profile
+SEN0701,ANILLO DE GALLOCANTA,Daroca - Gallocanta,ES,1,validated official profile
+SEN0306,LAS TRES TAIFAS,Calamocha - Monreal del Campo,ES,1,validated official profile
+SEN0311,LAS TRES TAIFAS,Megina - Checa,ES,1,validated official profile
+SEN0314,LAS TRES TAIFAS,Albarracín - Cella,ES,1,validated official profile
+SEN0313,LAS TRES TAIFAS,Bronchales - Albarracín,ES,1,validated official profile
+SEN0310,LAS TRES TAIFAS,Tierzo - Megina,ES,1,validated official profile
+SEN0301,LAS TRES TAIFAS,Calatayud - Ateca,ES,1,validated official profile
+SEN0308,LAS TRES TAIFAS,El Pobo de Dueñas - Molina de Aragón,ES,1,validated official profile
+SEN0304,LAS TRES TAIFAS,Acered - Daroca,ES,1,validated official profile
+SEN0302,LAS TRES TAIFAS,Ateca - Munébrega,ES,1,validated official profile
+SEN0303,LAS TRES TAIFAS,Munébrega - Acered,ES,1,validated official profile
+SEN0305,LAS TRES TAIFAS,Daroca - Calamocha,ES,1,validated official profile
+SEN0307,LAS TRES TAIFAS,Monreal del Campo - El Pobo de Dueñas,ES,1,track points over 500 m apart
+SEN0309,LAS TRES TAIFAS,Molina de Aragón - Tierzo,ES,1,validated official profile
+SEN0312,LAS TRES TAIFAS,Checa - Bronchales,ES,1,validated official profile

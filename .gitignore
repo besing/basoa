@@ -35,3 +35,6 @@ frontend/test-results/
 /PUBLIC-TRANSPORT-OPERATIONS.md
 /RENAMING.md
 /output/
+
+# Trail network snapshots are published as catalogue release assets.
+/assets/data/trail-networks/*.geojson.gz

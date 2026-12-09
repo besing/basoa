@@ -1,0 +1,69 @@
+{
+  "source_url": "https://certiserviciosgis.ign.es/servicios/rest/services/RT/igr_rt_viario/MapServer/9",
+  "source_date": "2026-12-03",
+  "attribution": "Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es",
+  "routes": {
+    "IGN-670000200015": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/campo-de-calatrava/"
+    },
+    "IGN-670000200021": {
+      "use": "walking",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/arrazola/"
+    },
+    "IGN-670000200036": {
+      "use": "shared",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/el-cortijo/"
+    },
+    "IGN-670000200053": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/linares/"
+    },
+    "IGN-670000200066": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/sierra-nevada/"
+    },
+    "IGN-670000200071": {
+      "use": "shared",
+      "surface": "Asphalt",
+      "evidence": "https://viasverdes.com/itinerarios/itinerario.asp?id=123",
+      "chiefly_paved_cycleway": true,
+      "note": "Fully asphalted mixed walking/cycling route, held out of the first hiking batch."
+    },
+    "IGN-670000990007": {
+      "use": "unreviewed",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/cerco/",
+      "note": "FFE describes a circular route, while the sheet coordinates and IGN track yield distinct endpoints."
+    },
+    "IGN-670000200064": {
+      "use": "shared",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/montes-de-hierro/",
+      "multipart_checked": true
+    },
+    "IGN-670000200006": {
+      "use": "shared",
+      "surface": "Asphalt and compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/ojos-negros-c.valenciana/",
+      "multipart_checked": true
+    },
+    "IGN-670000200007-north": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/ojos-negros-teruel/"
+    },
+    "IGN-670000200007-south": {
+      "use": "shared",
+      "surface": "Compacted earth",
+      "evidence": "https://viasverdes.com/itinerarios/ojos-negros-teruel/",
+      "multipart_checked": true
+    }
+  },
+  "elevation_source": "https://doi.org/10.5270/ESA-c5d3d65"
+}
