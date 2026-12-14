@@ -129,7 +129,7 @@ const pageUrl = (page: number) => {
 };
 ---
 
-<Base>
+<Base noindex={Astro.url.search !== ""} shareMetadata>
   <section class="home-hero" aria-labelledby="home-title">
     <h1 id="home-title">Get out there!</h1>
     <img

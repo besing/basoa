@@ -8,7 +8,7 @@ from django.urls import path, re_path
 from django.views.static import serve
 from trails import views
 from trails.api import views as api
-from trails.api import locations, transport
+from trails.api import discovery, locations, transport
 from drf_spectacular.views import SpectacularAPIView
 
 from basoa.version import version
@@ -37,6 +37,9 @@ urlpatterns = [
     path("api/schema/", SpectacularAPIView.as_view(), name="api-schema"),
     path("api/v1/origins/", api.origins),
     path("api/v1/outings/", api.search),
+    path("api/v1/trail-directory/", discovery.catalogue),
+    path("api/v1/trail-directory/ids/", discovery.trail_ids),
+    path("api/v1/trail-directory/province/<slug:group>/", discovery.catalogue),
     path("api/v1/map-tracks/", api.map_tracks),
     path("api/v1/transport-stops/", transport.stops),
     path("api/v1/outings/<int:pk>/", api.detail, name="outing-detail"),

@@ -34,9 +34,28 @@ const qualityFlags = (outing?.quality_flags ?? []).filter(
 );
 const measurement = (value: any, suffix = " m") =>
   value == null ? "Unknown" : String(value) + suffix;
+const trailLabel = outing && [outing.route_code, outing.name].filter(Boolean).join(" · ");
+const title = outing
+  ? [trailLabel, outing.province, "Basoa"].filter(Boolean).join(" | ")
+  : error;
+const description = outing
+  ? [
+      `${trailLabel}${outing.province ? ` in ${outing.province}` : ""}.`,
+      `${(outing.walking_distance_m / 1000).toFixed(2)} km ${outing.route_shape === "network" ? "of mapped trails" : "walking distance"}.`,
+      outing.route_shape !== "network" && outing.elevation.ascent != null
+        ? `${outing.elevation.ascent} m ascent.`
+        : "",
+      "See the trailhead, map, and official sources.",
+    ].filter(Boolean).join(" ")
+  : undefined;
 ---
 
-<Base title={outing?.name || error}>
+<Base
+  title={title}
+  description={description}
+  canonicalPath={outing ? `/outings/${outing.id}/` : undefined}
+  noindex={Astro.response.status === 404}
+>
   {error && <p role="alert">{error}</p>}
   {outing && (
     <>

@@ -3,12 +3,14 @@ import "../styles/site.css";
 const {
   title = "Basoa - Discover official hiking trails in Spain",
   noindex = false,
+  shareMetadata = !noindex,
+  description = "Find official hiking trails in Spain. Compare distances, elevation, route shapes, and public transport near the trailhead.",
+  canonicalPath = Astro.url.pathname,
 } = Astro.props;
-const description = "Discover official hiking trails in Spain.";
-const shareUrl = new URL(Astro.url.pathname, Astro.site);
+const shareUrl = new URL(canonicalPath, Astro.site);
 const shareImage = new URL("/images/basoa-share.png", Astro.site);
 const shareImageAlt = "Basoa wordmark with a fir tree";
-const showShareMetadata = !noindex && (Astro.response.status ?? 200) < 400;
+const showShareMetadata = shareMetadata && (Astro.response.status ?? 200) < 400;
 Astro.response.headers.set("Cache-Control", "no-store");
 // Runtime settings keep development and preview hosts out of analytics.
 const analyticsToken = process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
@@ -25,7 +27,8 @@ const analyticsEnabled =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f3eb" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && showShareMetadata && <link rel="canonical" href={shareUrl.href} />}
     {showShareMetadata && (
       <>
         <meta name="description" content={description} />
@@ -79,6 +82,7 @@ const analyticsEnabled =
         "<i lang="eu">Basoa</i>" (<i>basque</i>): "The forest"
       </p>
       <nav class="footer-legal" aria-label="Legal information">
+        <a href="/trails/">Browse trails by province</a>
         <a href="/legal/">Legal notice</a>
         <a href="/privacy/">Privacy</a>
       </nav>

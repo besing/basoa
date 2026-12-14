@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import { api } from "../../server/django-api";
+
+const province = Astro.params.province;
+let title = "Hiking trails in Spain by province";
+let groups: { slug: string; name: string; count: number }[] = [];
+let trails: { id: number; name: string; code: string }[] = [];
+let error = "";
+let canonicalPath = "/trails/";
+
+try {
+  const path = province ? `province/${encodeURIComponent(province)}/` : "";
+  const response = await api(`/api/v1/trail-directory/${path}`);
+  if (response.status === 404) {
+    Astro.response.status = 404;
+    error = "Trail province not found.";
+  } else if (!response.ok) {
+    throw Error("Trail directory unavailable");
+  } else {
+    const data = await response.json();
+    if (province) {
+      canonicalPath = `/trails/${data.slug}/`;
+      if (province !== data.slug) return Astro.redirect(canonicalPath, 301);
+      title =
+        province === "other" ? data.name : `Hiking trails in ${data.name}`;
+      trails = data.trails;
+    } else {
+      groups = data.groups;
+    }
+  }
+} catch {
+  Astro.response.status = 503;
+  error = "The trail directory is temporarily unavailable.";
+}
+---
+
+<Base
+  title={`${error || title} | Basoa`}
+  description={`${title}. Find trail maps, distances, elevation, and official sources.`}
+  canonicalPath={canonicalPath}
+  noindex={Astro.response.status === 404}
+>
+  <section class="text-page">
+    {province && (
+      <p>
+        <a href="/trails/">All provinces</a>
+      </p>
+    )}
+    <h1>{error || title}</h1>
+    {!error && (
+      <ul>
+        {groups.map(({ slug, name, count }) => (
+          <li>
+            <a href={`/trails/${slug}/`}>{name}</a> ({count})
+          </li>
+        ))}
+        {trails.map(({ id, name, code }) => (
+          <li>
+            <a href={`/outings/${id}/`}>
+              {name}
+              {code && ` · ${code}`}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>

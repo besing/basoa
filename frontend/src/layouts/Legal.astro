@@ -5,7 +5,7 @@ const { title } = Astro.props;
 ---
 
 <Base title={`${title} · Basoa`} noindex={legalDraft}>
-  <article class="legal-page">
+  <article class="text-page">
     <h1>{title}</h1>
     <p class="legal-updated">Last updated: {legalUpdated}</p>
     {legalDraft && (

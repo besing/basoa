@@ -1604,26 +1604,26 @@ details.transport-websites > span {
   align-items: center;
   min-height: 24px;
 }
-.legal-page {
+.text-page {
   max-width: 70ch;
   margin-inline: auto;
   overflow-wrap: anywhere;
 }
-.legal-page h1 {
+.text-page h1 {
   font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.2;
   margin-block: 0 12px;
 }
-.legal-page h2 {
+.text-page h2 {
   font-size: 1.25rem;
   line-height: 1.4;
   margin-block: 32px 12px;
 }
-.legal-page p,
-.legal-page li {
+.text-page p,
+.text-page li {
   margin-block: 0 16px;
 }
-.legal-page ul {
+.text-page ul {
   padding-inline-start: 24px;
 }
 .legal-updated {
