@@ -1,7 +1,7 @@
 import re
 import unicodedata
 
-from django.db.models import Q
+from django.db.models import BooleanField, F, Func, Q
 from django.utils import timezone
 from trails.models import AccessNotice
 from trails.elevation_data import elevation_attribution, track_elevation_summary
@@ -49,8 +49,23 @@ def active_notices():
     )
 
 
+def with_matching_track(records):
+    # PostGIS geometry equality compares coordinates and their order. Compute
+    # it in the database so metadata requests need not download either track.
+    return records.annotate(geometry_matches_trail=Func(
+        F("geometry"), F("trail__geometry"), arg_joiner=" = ",
+        template="(%(expressions)s)", output_field=BooleanField(),
+    ))
+
+
+def outing_matches_track(outing):
+    if hasattr(outing, "geometry_matches_trail"):
+        return outing.geometry_matches_trail
+    return outing.geometry == outing.trail.geometry
+
+
 def outing_elevation(outing):
-    use_track_elevation = outing.geometry == outing.trail.geometry
+    use_track_elevation = outing_matches_track(outing)
     ascent, descent, low, high = track_elevation_summary(outing.trail)
     elevation = {
         "ascent": ascent if use_track_elevation else outing.ascent_m,

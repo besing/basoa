@@ -1,5 +1,6 @@
 """Elevation samples in source-track order, without invented links across segments."""
 from trails.elevation_data import placeholder_profile
+from trails.services import outing_matches_track
 from math import asin, cos, isfinite, radians, sin, sqrt
 
 
@@ -7,7 +8,7 @@ def elevation_profile(outing):
     geometry = outing.geometry
     profiles = outing.trail.track_point_elevations_m
     unavailable = {'status': 'unavailable', 'segments': [], 'distance_m': 0}
-    if geometry != outing.trail.geometry or len(profiles) != len(geometry):
+    if not outing_matches_track(outing) or len(profiles) != len(geometry):
         return unavailable
     for line, heights in zip(geometry, profiles):
         if len(line) != len(heights) or any(not isinstance(z, (int, float)) or not isfinite(z) for z in heights):

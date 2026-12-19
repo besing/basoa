@@ -216,7 +216,7 @@ class OutingTests(TestCase):
 
         from django.utils import timezone
         from .models import ForecastSnapshot
-        from .weather import forecast_locations
+        from .weather import FRESH_FOR, forecast_locations
 
         trail = self.outing.trail
         trail.track_point_elevations_m = [[100, 600, 100]]
@@ -245,7 +245,7 @@ class OutingTests(TestCase):
         fetch.assert_called_once()
         snapshot = ForecastSnapshot.objects.get(outing=self.outing)
         self.assertEqual(snapshot.forecasts, forecasts)
-        snapshot.fetched_at = timezone.now() - timedelta(hours=4)
+        snapshot.fetched_at = timezone.now() - FRESH_FOR - timedelta(minutes=1)
         snapshot.attempted_at = snapshot.fetched_at
         snapshot.save()
         with patch("trails.weather.fetch_forecast", side_effect=OSError):

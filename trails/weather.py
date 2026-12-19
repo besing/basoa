@@ -10,6 +10,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from .models import ForecastSnapshot, GeocodeBudget
+from .services import outing_matches_track
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 FIELDS = {
@@ -35,7 +36,7 @@ def forecast_locations(outing):
     }
     locations = [start]
     profiles = outing.trail.track_point_elevations_m
-    if outing.geometry != outing.trail.geometry or len(profiles) != len(outing.geometry):
+    if not outing_matches_track(outing) or len(profiles) != len(outing.geometry):
         return locations
     points = []
     for line, heights in zip(outing.geometry, profiles):

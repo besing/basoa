@@ -7,11 +7,15 @@ from django.utils.text import slugify
 from django.views.decorators.http import require_safe
 from .elevation_data import elevation_attribution
 from .models import Outing
-from .services import active_notices
+from .services import active_notices, outing_matches_track, with_matching_track
 
 
 def get_outing(pk):
-    return get_object_or_404(Outing.objects.select_related("trail"), pk=pk)
+    records = with_matching_track(Outing.objects.select_related("trail").only(
+        "name", "geometry", "elevation_source", "trail__source_url",
+        "trail__attribution", "trail__track_point_elevations_m",
+    ))
+    return get_object_or_404(records, pk=pk)
 
 
 @require_safe
@@ -24,7 +28,7 @@ def gpx(request, pk):
     })
     metadata = ET.SubElement(root, "metadata")
     ET.SubElement(metadata, "name").text = outing.name
-    elevations = outing.trail.track_point_elevations_m if outing.geometry == outing.trail.geometry else []
+    elevations = outing.trail.track_point_elevations_m if outing_matches_track(outing) else []
     credits = [(outing.trail.source_url, outing.trail.attribution)]
     credits.extend(outing.trail.equivalent_sources.values_list("source_url", "attribution"))
     if elevations and (attribution := elevation_attribution(outing.elevation_source)):

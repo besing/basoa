@@ -64,3 +64,31 @@ class ElevationProfileTests(TestCase):
         self.trail.save()
         self.assertEqual(self.client.get(f'/api/v1/outings/{self.outing.pk}/elevation/').json()['status'], 'available')
         self.assertEqual(self.client.get(f'/api/v1/outings/{self.outing.pk}/').json()['elevation']['ascent'], 0)
+
+    def test_metadata_uses_ordered_track_comparison_without_loading_geometry(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        from trails.api.views import detail_outings
+
+        reversed_geometry = MultiLineString(
+            LineString([(-2.89, 43.2), (-2.9, 43.2)]),
+            LineString([(-2.5, 43.2), (-2.49, 43.2)]), srid=4326,
+        )
+        self.outing.geometry = reversed_geometry
+        self.outing.ascent_m = 123
+        self.outing.save()
+
+        record = detail_outings().get(pk=self.outing.pk)
+        self.assertFalse(record.geometry_matches_trail)
+        self.assertIn("geometry", record.get_deferred_fields())
+        self.assertIn("geometry", record.trail.get_deferred_fields())
+        self.assertIn("track_point_elevations_m", record.trail.get_deferred_fields())
+
+        with CaptureQueriesContext(connection) as queries:
+            response = self.client.get(f"/api/v1/outings/{self.outing.pk}/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["elevation"]["ascent"], 123)
+        selects = [query["sql"] for query in queries if query["sql"].startswith("SELECT")]
+        self.assertEqual(len(selects), 3)  # Detail, equivalent sources, access notices.
+        self.assertTrue(all('"trails_province"."boundary"' not in sql for sql in selects))
+        self.assertEqual(self.client.get(f"/api/v1/outings/{self.outing.pk}/elevation/").json()["status"], "unavailable")

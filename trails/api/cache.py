@@ -42,7 +42,7 @@ def _put(key, body, headers):
     with _lock:
         if key in _store:
             _size -= len(_store.pop(key)[0])
-        while _store and (_size + len(body) > MAX_BYTES or len(_store) >= 8):
+        while _store and (_size + len(body) > MAX_BYTES or len(_store) >= 64):
             _size -= len(_store.popitem(last=False)[1][0])
         _store[key] = body, headers, time.monotonic() + TTL
         _size += len(body)

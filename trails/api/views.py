@@ -18,7 +18,7 @@ from trails.elevation_data import track_elevation_summary
 from trails.models import Outing
 from trails.services import (
     active_notices, nearby_outings, outing_elevation, outing_name, outing_networks,
-    with_equivalent_sources,
+    with_equivalent_sources, with_matching_track,
 )
 from trails.weather import weather_for
 from trails.transport.presentation import with_transport_hash, filter_transport, outing_transport, catalogue_status
@@ -131,17 +131,26 @@ def search(request):
     return Response(SearchResponseSerializer(payload).data)
 
 
-def get_outing(pk, *, include_sources=False):
-    records = with_transport_hash(Outing.objects.select_related("trail__start_province"))
-    if include_sources:
-        records = with_equivalent_sources(records)
-    return get_object_or_404(records, pk=pk)
+def detail_outings():
+    records = Outing.objects.select_related("trail__start_province").only(
+        "id", "name", "trail", "walking_start", "walking_length_m", "route_shape",
+        "quality_flags", "public_transport", "photos", "ascent_m", "descent_m",
+        "elevation_min_m", "elevation_max_m", "elevation_source", "difficulty",
+        "surface", "duration_label", "trail__route_code", "trail__category",
+        "trail__source_id", "trail__track_ascent_m", "trail__track_descent_m",
+        "trail__track_elevation_min_m", "trail__track_elevation_max_m",
+        "trail__published_surface", "trail__walking_use", "trail__source_url",
+        "trail__attribution", "trail__source_date", "trail__start_province__name",
+        "trail__start_province__community",
+    )
+    return with_equivalent_sources(with_matching_track(with_transport_hash(records)))
 
 
 @extend_schema(responses=DetailSerializer)
+@public_json_cache
 @api_view(["GET"])
 def detail(request, pk):
-    outing = get_outing(pk, include_sources=True)
+    outing = get_object_or_404(detail_outings(), pk=pk)
     result = present(outing)
     result["public_transport"] = outing_transport(outing, detail=True)
     result["public_transport"]["map_features"] = station_features([(outing.pk, result["public_transport"])])
@@ -152,7 +161,6 @@ def detail(request, pk):
         "elevation": outing_elevation(outing), "difficulty": outing.difficulty or None,
         "surface": outing.surface or outing.trail.published_surface or None, "duration": outing.duration_label or None,
         "walking_use": outing.trail.walking_use or None,
-        "notices": list(active_notices().filter(trail=outing.trail).values("summary", "source_url")),
         "source": {"url": outing.trail.source_url, "attribution": outing.trail.attribution,
                    "id": outing.trail.source_id, "edited_on": outing.trail.source_date},
         "additional_sources": [
@@ -166,6 +174,7 @@ def detail(request, pk):
     return Response(DetailSerializer(result).data)
 
 
+@public_json_cache
 @api_view(["GET"])
 def map_tracks(request):
     try:
@@ -195,21 +204,29 @@ def map_tracks(request):
 
 
 @extend_schema(responses=TrackSerializer)
+@public_json_cache
 @api_view(["GET"])
 def track(request, pk):
-    shape = get_outing(pk).geometry
+    shape = get_object_or_404(Outing.objects.only("geometry"), pk=pk).geometry
     return Response(TrackSerializer({"type": "MultiLineString", "coordinates": shape.coords}).data)
 
 
 @extend_schema(responses=WeatherSerializer)
 @api_view(["GET"])
 def weather(request, pk):
-    forecast = weather_for(get_outing(pk))
+    records = with_matching_track(Outing.objects.select_related("trail").only(
+        "geometry", "walking_start", "trail__track_point_elevations_m",
+    ))
+    forecast = weather_for(get_object_or_404(records, pk=pk))
     return Response(WeatherSerializer({"status": ("stale" if forecast["stale"] else "fresh") if forecast else "unavailable", "forecast": forecast}).data)
 
 
 @extend_schema(responses=ElevationProfileSerializer)
+@public_json_cache
 @api_view(["GET"])
 def elevation_profile(request, pk):
     from trails.elevation import elevation_profile as build_profile
-    return Response(ElevationProfileSerializer(build_profile(get_outing(pk))).data)
+    records = with_matching_track(Outing.objects.select_related("trail").only(
+        "geometry", "trail__track_point_elevations_m",
+    ))
+    return Response(ElevationProfileSerializer(build_profile(get_object_or_404(records, pk=pk))).data)
